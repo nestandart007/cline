@@ -93,15 +93,55 @@ function resolveTsProtoPlugin() {
 	if (!isWindows) {
 		return pluginJs
 	}
+	// cmd.exe parses .cmd files using the system ANSI codepage, so absolute paths
+	// containing non-ASCII characters (e.g. non-English user profile directories)
+	// are mangled and the module cannot be found. Prefer the 8.3 short path, which
+	// is guaranteed ASCII, when the file system provides one.
+	const pluginJsForWrapper = getShortPath(pluginJs, "file") ?? pluginJs
 	const wrapperDir = path.resolve("dist-standalone")
 	fsSync.mkdirSync(wrapperDir, { recursive: true })
 	const wrapperPath = path.join(wrapperDir, "protoc-gen-ts_proto.cmd")
 	// %* forwards protoc's plugin args/stdio to the JS entry run under node.
-	fsSync.writeFileSync(wrapperPath, `@echo off\r\nnode "${pluginJs}" %*\r\n`)
-	return wrapperPath
+	fsSync.writeFileSync(wrapperPath, `@echo off\r\nnode "${pluginJsForWrapper}" %*\r\n`)
+	// Return the short path so protoc's own (codepage-bound) argument handling
+	// never has to round-trip a non-ASCII path.
+	return getShortPath(wrapperPath, "file") ?? wrapperPath
+}
+
+// Returns the 8.3 short path for `targetPath` (a file or directory), or null when
+// unavailable. Uses PowerShell's Scripting.FileSystemObject COM API, which is
+// Unicode-safe; `cmd /c for %~sI` mangles non-ASCII paths because cmd.exe parses
+// command lines with the system ANSI codepage.
+function getShortPath(targetPath, kind) {
+	if (!isWindows) {
+		return null
+	}
+	try {
+		const escaped = targetPath.replace(/'/g, "''")
+		const getter = kind === "dir" ? "GetFolder" : "GetFile"
+		const expression = `(New-Object -ComObject Scripting.FileSystemObject).${getter}('${escaped}').ShortPath`
+		const out = execFileSync("powershell.exe", ["-NoProfile", "-Command", expression], {
+			encoding: "utf8",
+			windowsHide: true,
+		})
+		const shortPath = out.trim()
+		return shortPath && !shortPath.includes("\n") && shortPath !== targetPath ? shortPath : null
+	} catch {
+		return null
+	}
 }
 
 const TS_PROTO_PLUGIN = resolveTsProtoPlugin()
+
+// The grpc-tools prebuilt protoc for Windows resolves well-known types
+// (google/protobuf/*.proto) relative to its own executable directory. That
+// lookup breaks when the executable path contains non-ASCII characters, so pass
+// the include directory explicitly (as an ASCII 8.3 short path) when present.
+const PROTOC_INCLUDE_DIR = path.resolve(GRPC_TOOLS_DIR, "include")
+const PROTOC_EXTRA_PROTO_PATHS =
+	isWindows && fsSync.existsSync(PROTOC_INCLUDE_DIR)
+		? [`--proto_path=${getShortPath(PROTOC_INCLUDE_DIR, "dir") ?? PROTOC_INCLUDE_DIR}`]
+		: []
 
 const TS_PROTO_OPTIONS = [
 	"env=both",
@@ -129,19 +169,27 @@ async function compileProtos() {
 		await fs.mkdir(dir, { recursive: true })
 	}
 
+	// protoc resolves --proto_path and writes --descriptor_set_out itself, parsing
+	// arguments with the system ANSI codepage on Windows. Non-ASCII user profile
+	// directories therefore need ASCII 8.3 short paths. Output directories consumed
+	// only by the (Unicode-safe) node plugin are left as-is.
+	const protoDir = getShortPath(PROTO_DIR, "dir") ?? PROTO_DIR
+	const descriptorOutDir = getShortPath(DESCRIPTOR_OUT_DIR, "dir") ?? DESCRIPTOR_OUT_DIR
+
 	// Process all proto files
 	const protoFiles = await globby("**/*.proto", { cwd: PROTO_DIR, realpath: true })
 	console.log(chalk.cyan(`Processing ${protoFiles.length} proto files from`), PROTO_DIR)
 
-	tsProtoc(TS_OUT_DIR, protoFiles, TS_PROTO_OPTIONS)
+	tsProtoc(TS_OUT_DIR, protoDir, protoFiles, TS_PROTO_OPTIONS)
 	// grpc-js is used to generate service impls for the ProtoBus service.
-	tsProtoc(GRPC_JS_OUT_DIR, protoFiles, ["outputServices=grpc-js", ...TS_PROTO_OPTIONS])
+	tsProtoc(GRPC_JS_OUT_DIR, protoDir, protoFiles, ["outputServices=grpc-js", ...TS_PROTO_OPTIONS])
 	// nice-js is used for the Host Bridge client impls because it uses promises.
-	tsProtoc(NICE_JS_OUT_DIR, protoFiles, ["outputServices=nice-grpc,useExactTypes=false", ...TS_PROTO_OPTIONS])
+	tsProtoc(NICE_JS_OUT_DIR, protoDir, protoFiles, ["outputServices=nice-grpc,useExactTypes=false", ...TS_PROTO_OPTIONS])
 
-	const descriptorFile = path.join(DESCRIPTOR_OUT_DIR, "descriptor_set.pb")
+	const descriptorFile = path.join(descriptorOutDir, "descriptor_set.pb")
 	const descriptorProtocArgs = [
-		`--proto_path=${PROTO_DIR}`,
+		`--proto_path=${protoDir}`,
+		...PROTOC_EXTRA_PROTO_PATHS,
 		`--descriptor_set_out=${descriptorFile}`,
 		"--include_imports",
 		...protoFiles,
@@ -159,11 +207,14 @@ async function compileProtos() {
 	log_verbose(chalk.green(`TypeScript files generated in: ${TS_OUT_DIR}`))
 }
 
-function tsProtoc(outDir, protoFiles, protoOptions) {
+function tsProtoc(outDir, protoDir, protoFiles, protoOptions) {
+	// protoc forwards plugin parameters through codepage-bound narrow strings on
+	// Windows; ASCII 8.3 short paths survive that round-trip intact.
 	const args = [
-		`--proto_path=${PROTO_DIR}`,
+		`--proto_path=${protoDir}`,
+		...PROTOC_EXTRA_PROTO_PATHS,
 		`--plugin=protoc-gen-ts_proto=${TS_PROTO_PLUGIN}`,
-		`--ts_proto_out=${outDir}`,
+		`--ts_proto_out=${getShortPath(outDir, "dir") ?? outDir}`,
 		`--ts_proto_opt=${protoOptions.join(",")}`,
 		...protoFiles,
 	]
