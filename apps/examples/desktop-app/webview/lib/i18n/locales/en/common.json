@@ -1,0 +1,59 @@
+{
+	"settings": {
+		"title": "Settings",
+		"description": "Manage desktop preferences for this browser and CLI environment.",
+		"general": {
+			"language": {
+				"title": "Display language",
+				"description": "Choose the language of the desktop interface."
+			},
+			"darkMode": {
+				"title": "Dark mode",
+				"description": "Keep the desktop interface in dark mode on this browser."
+			},
+			"fontSize": {
+				"title": "Font size",
+				"description": "Adjust the size of text and interface elements throughout the app.",
+				"decrease": "Decrease font size",
+				"increase": "Increase font size",
+				"selected": "Selected font size",
+				"pixels": "{{size}} pixels"
+			},
+			"accent": {
+				"title": "Accent color",
+				"description": "Tint buttons, links, and highlights across the app.",
+				"violet": "Violet",
+				"graphite": "Graphite",
+				"cyan": "Cyan",
+				"pink": "Pink",
+				"espresso": "Espresso",
+				"ember": "Ember"
+			},
+			"appIcon": {
+				"title": "App icon",
+				"description": "Pick the icon Cline shows in the {{location}}.",
+				"location": {
+					"dock": "Dock",
+					"taskbar": "Taskbar",
+					"desktop": "desktop"
+				},
+				"failed": "Failed to change app icon: {{error}}"
+			},
+			"cliUpdates": {
+				"title": "Keep CLI up to date",
+				"description": "Automatically update the cline terminal command, which shares your sessions and settings with this app. The app itself updates separately.",
+				"failed": "Failed to update CLI auto-update setting: {{error}}"
+			},
+			"telemetry": {
+				"title": "Telemetry",
+				"description": "Enable error and usage reports to help improve Cline.",
+				"failed": "Failed to update telemetry setting: {{error}}"
+			},
+			"newUserExperience": {
+				"title": "New user experience",
+				"description": "Replay the first-run experience new users see when they open Cline for the first time.",
+				"replay": "Replay"
+			}
+		}
+	}
+}

@@ -1,6 +1,7 @@
 import { Switch } from "@cline/ui";
 import { Minus, Plus, RotateCcw } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -85,6 +86,7 @@ import { RemoteEnvironmentsContent } from "./remote-environments-view";
 import { RoutineSchedulesContent } from "./routine-view";
 import type { SettingsSection } from "./sections";
 import { toSettingsPatch } from "./settings-patch";
+import { UiLanguageSetting } from "./ui-language-setting";
 import { VoiceInputContent } from "./voice-input-view";
 
 // Nav categories live in ./sections so the always-mounted sidebar can import
@@ -696,16 +698,17 @@ export function SettingsView({
  * light-mode primary (see the [data-cline-accent] blocks in globals.css);
  * violet reads the live brand token so it always matches the default theme.
  */
-const ACCENT_OPTIONS: { id: HubAccent; label: string; swatch: string }[] = [
-	{ id: "violet", label: "Violet", swatch: "var(--brand-violet)" },
-	{ id: "graphite", label: "Graphite", swatch: "oklch(0.27 0.012 248)" },
-	{ id: "cyan", label: "Cyan", swatch: "oklch(0.6 0.12 222)" },
-	{ id: "pink", label: "Pink", swatch: "oklch(0.75 0.1 354)" },
-	{ id: "espresso", label: "Espresso", swatch: "oklch(0.36 0.035 35)" },
-	{ id: "ember", label: "Ember", swatch: "oklch(0.6 0.19 33)" },
+const ACCENT_OPTIONS: { id: HubAccent; swatch: string }[] = [
+	{ id: "violet", swatch: "var(--brand-violet)" },
+	{ id: "graphite", swatch: "oklch(0.27 0.012 248)" },
+	{ id: "cyan", swatch: "oklch(0.6 0.12 222)" },
+	{ id: "pink", swatch: "oklch(0.75 0.1 354)" },
+	{ id: "espresso", swatch: "oklch(0.36 0.035 35)" },
+	{ id: "ember", swatch: "oklch(0.6 0.19 33)" },
 ];
 
 function GeneralSettingsContent() {
+	const { t } = useTranslation();
 	const [theme, setTheme] = useState<HubTheme>(() => {
 		if (typeof window === "undefined") return "light";
 		return readStoredHubTheme() ?? readSystemHubTheme();
@@ -850,37 +853,49 @@ function GeneralSettingsContent() {
 		resetOnboarding();
 	};
 
+	const appIconLocationKey =
+		appIconLocation === "Dock"
+			? "dock"
+			: appIconLocation === "Taskbar"
+				? "taskbar"
+				: "desktop";
+
 	return (
 		<PageFrame>
 			<PageHeader
-				description="Manage desktop preferences for this browser and CLI environment."
-				title="Settings"
+				description={t("settings.description")}
+				title={t("settings.title")}
 			/>
 			<section className="max-w-344">
 				<NotificationSettings />
+				<UiLanguageSetting />
 				<div className="flex py-4 items-center justify-between gap-5 border-b max-[720px]:flex-col max-[720px]:items-stretch max-[720px]:py-4">
 					<div className="flex flex-col gap-1">
-						<p className="text-base font-semibold text-foreground">Dark mode</p>
+						<p className="text-base font-semibold text-foreground">
+							{t("settings.general.darkMode.title")}
+						</p>
 						<p className="text-sm text-muted-foreground">
-							Keep the desktop interface in dark mode on this browser.
+							{t("settings.general.darkMode.description")}
 						</p>
 					</div>
 					<Switch
-						aria-label="Dark mode"
+						aria-label={t("settings.general.darkMode.title")}
 						checked={theme === "dark"}
 						onCheckedChange={updateTheme}
 					/>
 				</div>
 				<div className="flex items-center justify-between gap-5 border-b py-4 max-[720px]:flex-col max-[720px]:items-stretch">
 					<div className="flex flex-col gap-1">
-						<p className="text-base font-semibold text-foreground">Font size</p>
+						<p className="text-base font-semibold text-foreground">
+							{t("settings.general.fontSize.title")}
+						</p>
 						<p className="text-sm text-muted-foreground">
-							Adjust the size of text and interface elements throughout the app.
+							{t("settings.general.fontSize.description")}
 						</p>
 					</div>
 					<div className="flex w-64 shrink-0 items-center gap-3 max-[720px]:w-full">
 						<Button
-							aria-label="Decrease font size"
+							aria-label={t("settings.general.fontSize.decrease")}
 							className="size-7"
 							disabled={fontSize === MIN_APP_FONT_SIZE}
 							onClick={() => updateFontSizePreference(fontSize - 1)}
@@ -891,8 +906,10 @@ function GeneralSettingsContent() {
 							<Minus />
 						</Button>
 						<Slider
-							aria-label="Font size"
-							aria-valuetext={`${fontSize} pixels`}
+							aria-label={t("settings.general.fontSize.title")}
+							aria-valuetext={t("settings.general.fontSize.pixels", {
+								size: fontSize,
+							})}
 							max={MAX_APP_FONT_SIZE}
 							min={MIN_APP_FONT_SIZE}
 							onValueChange={updateFontSize}
@@ -900,7 +917,7 @@ function GeneralSettingsContent() {
 							value={[fontSize]}
 						/>
 						<Button
-							aria-label="Increase font size"
+							aria-label={t("settings.general.fontSize.increase")}
 							className="size-7"
 							disabled={fontSize === MAX_APP_FONT_SIZE}
 							onClick={() => updateFontSizePreference(fontSize + 1)}
@@ -911,7 +928,7 @@ function GeneralSettingsContent() {
 							<Plus />
 						</Button>
 						<output
-							aria-label="Selected font size"
+							aria-label={t("settings.general.fontSize.selected")}
 							className="w-10 shrink-0 text-right font-mono text-sm tabular-nums text-foreground"
 						>
 							{fontSize}px
@@ -921,16 +938,16 @@ function GeneralSettingsContent() {
 				<div className="flex py-4 items-center justify-between gap-5 border-b max-[720px]:flex-col max-[720px]:items-stretch max-[720px]:py-4">
 					<div className="flex flex-col gap-1">
 						<p className="text-base font-semibold text-foreground">
-							Accent color
+							{t("settings.general.accent.title")}
 						</p>
 						<p className="text-sm text-muted-foreground">
-							Tint buttons, links, and highlights across the app.
+							{t("settings.general.accent.description")}
 						</p>
 					</div>
 					<div className="flex shrink-0 items-center gap-2">
 						{ACCENT_OPTIONS.map((option) => (
 							<button
-								aria-label={option.label}
+								aria-label={t(`settings.general.accent.${option.id}`)}
 								aria-pressed={accent === option.id}
 								className={cn(
 									"size-7 rounded-full border border-foreground/10 transition-transform hover:scale-110",
@@ -940,7 +957,7 @@ function GeneralSettingsContent() {
 								key={option.id}
 								onClick={() => updateAccent(option.id)}
 								style={{ backgroundColor: option.swatch }}
-								title={option.label}
+								title={t(`settings.general.accent.${option.id}`)}
 								type="button"
 							/>
 						))}
@@ -948,13 +965,17 @@ function GeneralSettingsContent() {
 				</div>
 				<div className="flex items-center justify-between gap-5 border-b py-4 max-[720px]:flex-col max-[720px]:items-stretch">
 					<div className="flex flex-col gap-1">
-						<p className="text-base font-semibold text-foreground">App icon</p>
+						<p className="text-base font-semibold text-foreground">
+							{t("settings.general.appIcon.title")}
+						</p>
 						<p className="text-sm text-muted-foreground">
-							Pick the icon Cline shows in the {appIconLocation}.
+							{t("settings.general.appIcon.description", {
+								location: t(`settings.general.appIcon.location.${appIconLocationKey}`),
+							})}
 						</p>
 						{appIconError ? (
 							<p className="mt-2 text-xs text-destructive" role="alert">
-								Failed to change app icon: {appIconError}
+								{t("settings.general.appIcon.failed", { error: appIconError })}
 							</p>
 						) : null}
 					</div>
@@ -997,21 +1018,21 @@ function GeneralSettingsContent() {
 				<div className="flex py-4 items-center justify-between gap-5 border-b max-[720px]:flex-col max-[720px]:items-stretch max-[720px]:py-4">
 					<div className="flex flex-col gap-1">
 						<p className="text-base font-semibold text-foreground">
-							Keep CLI up to date
+							{t("settings.general.cliUpdates.title")}
 						</p>
 						<p className="text-sm text-muted-foreground">
-							Automatically update the cline terminal command, which shares your
-							sessions and settings with this app. The app itself updates
-							separately.
+							{t("settings.general.cliUpdates.description")}
 						</p>
 						{autoUpdateError ? (
 							<p className="mt-2 text-xs text-destructive" role="alert">
-								Failed to update CLI auto-update setting: {autoUpdateError}
+								{t("settings.general.cliUpdates.failed", {
+									error: autoUpdateError,
+								})}
 							</p>
 						) : null}
 					</div>
 					<Switch
-						aria-label="Keep CLI up to date"
+						aria-label={t("settings.general.cliUpdates.title")}
 						checked={autoUpdateEnabled}
 						disabled={autoUpdateLoading || autoUpdateSaving}
 						onCheckedChange={(checked) => void updateAutoUpdateEnabled(checked)}
@@ -1019,18 +1040,22 @@ function GeneralSettingsContent() {
 				</div>
 				<div className="flex py-4 items-center justify-between gap-5 border-b max-[720px]:flex-col max-[720px]:items-stretch max-[720px]:py-4">
 					<div className="flex flex-col gap-1">
-						<p className="text-base font-semibold text-foreground">Telemetry</p>
+						<p className="text-base font-semibold text-foreground">
+							{t("settings.general.telemetry.title")}
+						</p>
 						<p className="text-sm text-muted-foreground">
-							Enable error and usage reports to help improve Cline.
+							{t("settings.general.telemetry.description")}
 						</p>
 						{telemetryError ? (
 							<p className="mt-2 text-xs text-destructive" role="alert">
-								Failed to update telemetry setting: {telemetryError}
+								{t("settings.general.telemetry.failed", {
+									error: telemetryError,
+								})}
 							</p>
 						) : null}
 					</div>
 					<Switch
-						aria-label="Telemetry"
+						aria-label={t("settings.general.telemetry.title")}
 						checked={!telemetryOptOut}
 						disabled={telemetryLoading || telemetrySaving}
 						onCheckedChange={(checked) => void updateTelemetryOptOut(!checked)}
@@ -1039,11 +1064,10 @@ function GeneralSettingsContent() {
 				<div className="flex py-4 items-center justify-between gap-5 border-b max-[720px]:flex-col max-[720px]:items-stretch max-[720px]:py-4">
 					<div className="flex flex-col gap-1">
 						<p className="text-base font-semibold text-foreground">
-							New user experience
+							{t("settings.general.newUserExperience.title")}
 						</p>
 						<p className="text-sm text-muted-foreground">
-							Replay the first-run experience new users see when they open Cline
-							for the first time.
+							{t("settings.general.newUserExperience.description")}
 						</p>
 					</div>
 					<Button
@@ -1054,7 +1078,7 @@ function GeneralSettingsContent() {
 						variant="outline"
 					>
 						<RotateCcw className="size-3" />
-						Replay
+						{t("settings.general.newUserExperience.replay")}
 					</Button>
 				</div>
 				<HubPanel />
