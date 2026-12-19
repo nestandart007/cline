@@ -3,6 +3,15 @@
 		"uiLanguage": {
 			"title": "Display Language",
 			"description": "The language used for the Cline user interface."
+		},
+		"preferredLanguage": {
+			"title": "Preferred Language",
+			"description": "The language that Cline should use for communication."
+		},
+		"general": {
+			"telemetryTooltip": "This setting is managed by your organization's remote configuration",
+			"telemetryCheckbox": "Allow error and usage reporting",
+			"telemetryDescription": "Help improve Cline by sending usage data and error reports. Reports don't include your code or prompts, except for requests to the Cline and ClinePass providers. See our <0>telemetry overview</0> and <1>privacy policy</1> for more details."
 		}
 	}
 }
