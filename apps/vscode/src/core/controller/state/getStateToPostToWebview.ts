@@ -40,6 +40,7 @@ export async function getStateToPostToWebview(controller: {
 	const autoApprovalSettings = stateManager.getGlobalSettingsKey("autoApprovalSettings")
 	const browserSettings = stateManager.getGlobalSettingsKey("browserSettings")
 	const preferredLanguage = stateManager.getGlobalSettingsKey("preferredLanguage")
+	const uiLanguage = stateManager.getGlobalSettingsKey("uiLanguage")
 	const mode = stateManager.getGlobalSettingsKey("mode")
 	const useAutoCondense = stateManager.getGlobalSettingsKey("useAutoCondense")
 	const compactionStrategy = readCompactionStrategyGlobally()
@@ -121,6 +122,7 @@ export async function getStateToPostToWebview(controller: {
 		autoApprovalSettings,
 		browserSettings,
 		preferredLanguage,
+		uiLanguage,
 		mode,
 		useAutoCondense,
 		compactionStrategy,

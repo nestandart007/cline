@@ -1,0 +1,8 @@
+{
+	"settings": {
+		"uiLanguage": {
+			"title": "Display Language",
+			"description": "The language used for the Cline user interface."
+		}
+	}
+}

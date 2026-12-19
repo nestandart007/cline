@@ -48,6 +48,12 @@ export interface ExtensionState {
 	browserSettings: BrowserSettings
 	remoteBrowserHost?: string
 	preferredLanguage?: string
+	/**
+	 * Language code for the webview UI chrome (e.g. "en", "ru"). Independent from
+	 * `preferredLanguage`, which only steers the language of agent responses.
+	 * Defaults to "en" when unset or unsupported.
+	 */
+	uiLanguage?: string
 	mode: Mode
 	clineMessages: ClineMessage[]
 	checkpointRestoreInput?: {
