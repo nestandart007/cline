@@ -54,6 +54,103 @@
 				"description": "Повторите первый запуск, который видят новые пользователи при первом открытии Cline.",
 				"replay": "Повторить"
 			}
+		},
+		"sectionsAriaLabel": "Разделы настроек",
+		"comingSoon": "Настройки раздела «{{section}}» скоро появятся.",
+		"sections": {
+			"general": "Общие",
+			"account": "Аккаунт Cline",
+			"localModels": "Локальные",
+			"providers": "BYOK",
+			"voice": "Голос",
+			"keybindings": "Горячие клавиши",
+			"channels": "Каналы",
+			"schedules": "Расписания",
+			"import": "Импорт",
+			"remote": "Удалённые среды",
+			"debug": "Отладка",
+			"about": "О программе",
+			"installed": "Установлено",
+			"marketplace": "Маркетплейс",
+			"providerGroup": "Провайдер",
+			"voiceHint": "Настройте провайдера моделей, чтобы включить голосовой ввод"
+		},
+		"providers": {
+			"loading": "Загрузка провайдеров…",
+			"loadFailed": "Не удалось загрузить провайдеры: {{error}}",
+			"addTitle": "Добавить провайдера",
+			"addDescription": "Добавьте провайдера с поддержкой OpenAI и выберите доступные модели.",
+			"saveFailed": "Не удалось сохранить настройки провайдера {{provider}}: {{error}}",
+			"signInFailed": "Не удалось войти в {{provider}}: {{error}}"
+		},
+		"notifications": {
+			"title": "Уведомления на рабочем столе",
+			"description": "Уведомлять только когда окно Cline свёрнуто в фон. Щелчок по уведомлению открывает его сессию.",
+			"blocked": "Уведомления заблокированы в системных настройках.",
+			"allowedBySystem": "Разрешено системой",
+			"checking": "Проверка…",
+			"checkPermission": "Проверить разрешение",
+			"allow": "Разрешить уведомления",
+			"eventHeader": "Событие",
+			"notifyHeader": "Уведомлять",
+			"soundHeader": "Звук",
+			"notifySwitch": "Уведомления: {{label}}",
+			"soundSwitch": "Звук: {{label}}",
+			"events": {
+				"taskCompletion": {
+					"label": "Задача выполнена",
+					"description": "Когда Cline завершает задачу или ход."
+				},
+				"approvalNeeded": {
+					"label": "Нужно подтверждение",
+					"description": "Когда инструмент ждёт вашего подтверждения."
+				},
+				"questionAsked": {
+					"label": "Задан вопрос",
+					"description": "Когда Cline нужен ответ перед продолжением."
+				},
+				"sessionError": {
+					"label": "Ошибка сессии",
+					"description": "Когда задача останавливается из-за ошибки."
+				}
+			}
+		},
+		"hub": {
+			"description": "Перезапустите локальный hub, чтобы остановить активные сессии и переподключить клиентов.",
+			"restart": "Перезапустить Hub",
+			"restarting": "Перезапуск…",
+			"loading": "Загрузка hub…",
+			"connectedClients": "Подключённые клиенты",
+			"connectedAt": "Подключён {{date}}",
+			"noClients": "Нет подключённых клиентов.",
+			"recentEvents": "Последние события",
+			"noEvents": "Событий пока нет. Активность записывается, пока десктоп-приложение запущено.",
+			"confirmTitle": "Перезапустить Cline Hub?",
+			"confirmDescription": "Это остановит локальный hub и его активные сессии, затем запустит новый hub. Подключённые клиенты desktop, CLI и VS Code отключатся и переподключатся.",
+			"cancel": "Отмена"
+		},
+		"debug": {
+			"description": "Инструменты для устранения неполадок Cline.",
+			"diagnosticsTitle": "Диагностика",
+			"diagnosticsDescription": "Экспортируйте информацию о приложении, последние логи и метаданные выбранных сессий в файл, который можно приложить при сообщении о проблеме.",
+			"export": "Экспорт…"
+		},
+		"import": {
+			"description": "Перенесите историю диалогов из других инструментов разработки в Cline. Импортированные сессии появятся в истории, и их можно продолжить здесь.",
+			"importSessions": "Импортировать сессии",
+			"notDetected": "Не обнаружено на этом компьютере",
+			"noSessions": "Сессии не найдены",
+			"sessionsFound_one": "{{count}} сессия найдена",
+			"sessionsFound_few": "{{count}} сессии найдено",
+			"sessionsFound_many": "{{count}} сессий найдено",
+			"sessionsFound_other": "{{count}} сессии найдено",
+			"alreadyImported_one": "{{count}} уже импортирована",
+			"alreadyImported_few": "{{count}} уже импортировано",
+			"alreadyImported_many": "{{count}} уже импортировано",
+			"alreadyImported_other": "{{count}} уже импортировано",
+			"scanFailedLabel": "Сканирование не удалось",
+			"scanning": "Сканирование…",
+			"scanFailed": "Не удалось просканировать сессии: {{error}}"
 		}
 	}
 }

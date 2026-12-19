@@ -84,7 +84,7 @@ import {
 } from "./provider-list-view";
 import { RemoteEnvironmentsContent } from "./remote-environments-view";
 import { RoutineSchedulesContent } from "./routine-view";
-import type { SettingsSection } from "./sections";
+import { SETTINGS_SECTION_KEYS, type SettingsSection } from "./sections";
 import { toSettingsPatch } from "./settings-patch";
 import { UiLanguageSetting } from "./ui-language-setting";
 import { VoiceInputContent } from "./voice-input-view";
@@ -125,6 +125,7 @@ export function SettingsView({
 	onOpenSession?: (sessionId: string) => void | Promise<void>;
 }) {
 	const activeNav = section;
+	const { t } = useTranslation();
 	const { refreshAccount } = useAccount();
 	const [marketplaceInitialFilter, setMarketplaceInitialFilter] =
 		useState<MarketplaceTypeFilter | null>(null);
@@ -290,7 +291,12 @@ export function SettingsView({
 				return true;
 			} catch (error) {
 				const message = error instanceof Error ? error.message : String(error);
-				window.alert(`Failed to save provider settings for ${id}: ${message}`);
+				window.alert(
+					t("settings.providers.saveFailed", {
+						provider: id,
+						error: message,
+					}),
+				);
 				// The optimistic list update no longer matches disk: resync from
 				// the authoritative catalog. Retry when a concurrent edit
 				// superseded the in-flight response (that edit performs no
@@ -311,7 +317,7 @@ export function SettingsView({
 				invalidateProviderCatalogCache();
 			}
 		},
-		[loadProviderCatalog, resyncProviderCatalog],
+		[loadProviderCatalog, resyncProviderCatalog, t],
 	);
 
 	const connectProvider = useCallback(
@@ -502,7 +508,12 @@ export function SettingsView({
 			setSelectedProviderId(id);
 		} catch (error) {
 			const message = error instanceof Error ? error.message : String(error);
-			window.alert(`Failed to sign in to ${id}: ${message}`);
+			window.alert(
+				t("settings.providers.signInFailed", {
+					provider: id,
+					error: message,
+				}),
+			);
 		} finally {
 			setOauthSigningProviderId(null);
 		}
@@ -567,9 +578,9 @@ export function SettingsView({
 		>
 			<DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-3xl">
 				<DialogHeader>
-					<DialogTitle>Add Provider</DialogTitle>
+					<DialogTitle>{t("settings.providers.addTitle")}</DialogTitle>
 					<DialogDescription>
-						Add an OpenAI-compatible provider and choose its available models.
+						{t("settings.providers.addDescription")}
 					</DialogDescription>
 				</DialogHeader>
 				<AddProviderContent
@@ -584,12 +595,14 @@ export function SettingsView({
 
 	const providerContent = providersLoading ? (
 		<div className="flex h-full items-center justify-center">
-			<p className="text-sm text-muted-foreground">Loading providers...</p>
+			<p className="text-sm text-muted-foreground">
+				{t("settings.providers.loading")}
+			</p>
 		</div>
 	) : providerCatalogError ? (
 		<div className="flex h-full items-center justify-center">
 			<p className="max-w-xl px-4 text-center text-sm text-destructive">
-				Failed to load providers: {providerCatalogError}
+				{t("settings.providers.loadFailed", { error: providerCatalogError })}
 			</p>
 		</div>
 	) : selectedProvider ? (
@@ -681,7 +694,9 @@ export function SettingsView({
 		) : (
 			<div className="flex h-full items-center justify-center">
 				<p className="text-sm text-muted-foreground">
-					{activeNav} settings coming soon.
+					{t("settings.comingSoon", {
+						section: t(SETTINGS_SECTION_KEYS[activeNav]),
+					})}
 				</p>
 			</div>
 		);
@@ -970,7 +985,9 @@ function GeneralSettingsContent() {
 						</p>
 						<p className="text-sm text-muted-foreground">
 							{t("settings.general.appIcon.description", {
-								location: t(`settings.general.appIcon.location.${appIconLocationKey}`),
+								location: t(
+									`settings.general.appIcon.location.${appIconLocationKey}`,
+								),
 							})}
 						</p>
 						{appIconError ? (

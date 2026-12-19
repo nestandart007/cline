@@ -46,6 +46,7 @@ import {
 	useRef,
 	useState,
 } from "react";
+import { useTranslation } from "react-i18next";
 import { AppUpdateIndicator } from "@/components/app-update-indicator";
 import { ClineLogo } from "@/components/cline-logo";
 import {
@@ -85,12 +86,11 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { useSidebar } from "@/components/ui/sidebar";
 import { normalizeTitle } from "@/components/utils";
 import {
-	CUSTOMIZATION_SECTION_LABELS,
 	CUSTOMIZATION_SECTIONS,
 	isProviderSection,
-	PROVIDER_SECTION_LABELS,
 	PROVIDER_SECTIONS,
 	readProviderSectionInUse,
+	SETTINGS_SECTION_KEYS,
 	SETTINGS_SECTIONS,
 	type SettingsSection,
 } from "@/components/views/settings/sections";
@@ -179,17 +179,6 @@ const SETTINGS_SECTION_ICONS = {
 	Marketplace: Store,
 } satisfies Record<SettingsSection, typeof Settings>;
 
-// The Customize section is the installed inventory, so its nav row reads
-// "Installed" (it sits under a "Customize" group header / next to the
-// Marketplace row, which supplies the context).
-function settingsSectionLabel(section: SettingsSection): string {
-	return (
-		CUSTOMIZATION_SECTION_LABELS[
-			section as keyof typeof CUSTOMIZATION_SECTION_LABELS
-		] ?? section
-	);
-}
-
 function SettingsSectionNavigation({
 	activeSection,
 	collapsed,
@@ -202,9 +191,10 @@ function SettingsSectionNavigation({
 	// Voice input only works with a connected model provider, so its section
 	// stays disabled until one is set up (null = catalog still loading).
 	const hasConnectedProvider = useHasConnectedProvider();
+	const { t } = useTranslation();
 	const renderSectionButton = (section: SettingsSection) => {
 		const Icon = SETTINGS_SECTION_ICONS[section];
-		const label = settingsSectionLabel(section);
+		const label = t(SETTINGS_SECTION_KEYS[section]);
 		const disabled = section === "Voice" && hasConnectedProvider === false;
 		const button = (
 			<Button
@@ -237,7 +227,7 @@ function SettingsSectionNavigation({
 			<span
 				className={cn("block", collapsed && "flex w-full justify-start")}
 				key={section}
-				title="Configure a model provider to set up voice input"
+				title={t("settings.sections.voiceHint")}
 			>
 				{button}
 			</span>
@@ -249,24 +239,26 @@ function SettingsSectionNavigation({
 		return (
 			<Fragment key="providers">
 				<Button
-					aria-label="Provider"
+					aria-label={t("settings.sections.providerGroup")}
 					className={cn(
 						"min-w-0 justify-start",
 						open && "bg-surface-hover-lighter text-sidebar-foreground",
 					)}
 					onClick={() => onSelect(readProviderSectionInUse())}
-					title="Provider"
+					title={t("settings.sections.providerGroup")}
 					type="button"
 					variant="sidebarItem"
 				>
 					<Plug className="size-4 shrink-0" />
-					<span className="truncate">Provider</span>
+					<span className="truncate">
+						{t("settings.sections.providerGroup")}
+					</span>
 				</Button>
 				{open
 					? PROVIDER_SECTIONS.map((section) => (
 							<Button
 								aria-current={activeSection === section ? "page" : undefined}
-								aria-label={PROVIDER_SECTION_LABELS[section]}
+								aria-label={t(SETTINGS_SECTION_KEYS[section])}
 								className={cn(
 									"min-w-0 justify-start pl-8!",
 									activeSection === section &&
@@ -274,12 +266,12 @@ function SettingsSectionNavigation({
 								)}
 								key={section}
 								onClick={() => onSelect(section)}
-								title={PROVIDER_SECTION_LABELS[section]}
+								title={t(SETTINGS_SECTION_KEYS[section])}
 								type="button"
 								variant="sidebarItem"
 							>
 								<span className="truncate">
-									{PROVIDER_SECTION_LABELS[section]}
+									{t(SETTINGS_SECTION_KEYS[section])}
 								</span>
 							</Button>
 						))
@@ -290,7 +282,7 @@ function SettingsSectionNavigation({
 
 	return (
 		<nav
-			aria-label="Settings sections"
+			aria-label={t("settings.sectionsAriaLabel")}
 			className={cn(
 				"flex h-full min-h-0 flex-col overflow-y-auto overflow-x-hidden",
 				collapsed ? "w-full items-start" : "w-full",
@@ -298,7 +290,7 @@ function SettingsSectionNavigation({
 		>
 			{!collapsed ? (
 				<p className="px-2 pb-2 text-sm font-medium text-muted-foreground">
-					Settings
+					{t("settings.title")}
 				</p>
 			) : null}
 			{/* Schedules and Customize already have dedicated rows at the top of

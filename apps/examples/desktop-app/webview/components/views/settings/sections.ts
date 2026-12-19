@@ -33,12 +33,6 @@ export const PROVIDER_SECTIONS = [
 ] as const;
 export type ProviderSection = (typeof PROVIDER_SECTIONS)[number];
 
-export const PROVIDER_SECTION_LABELS: Record<ProviderSection, string> = {
-	Account: "Cline Account",
-	"Local Models": "Local",
-	Providers: "BYOK",
-};
-
 export function isProviderSection(
 	section: SettingsSection,
 ): section is ProviderSection {
@@ -63,19 +57,31 @@ export function readProviderSectionInUse(): ProviderSection {
 // dedicated browse-and-install directory.
 const ALL_CUSTOMIZATION_SECTIONS = ["Customize", "Marketplace"] as const;
 
-// Sidebar labels for the Customize group: the Customize section shows what is
-// installed, so its row reads "Installed" next to the Marketplace row.
-export const CUSTOMIZATION_SECTION_LABELS: Record<
-	(typeof ALL_CUSTOMIZATION_SECTIONS)[number],
-	string
-> = {
-	Customize: "Installed",
-	Marketplace: "Marketplace",
-};
-
 export type SettingsSection =
 	| (typeof ALL_SETTINGS_SECTIONS)[number]
 	| (typeof ALL_CUSTOMIZATION_SECTIONS)[number];
+
+// Sidebar/nav labels are i18n keys resolved against settings.sections in
+// lib/i18n/locales/*/common.json. The Customize section is the installed
+// inventory, so its row reads "Installed" next to the Marketplace row. The
+// section identifiers themselves stay in English: they are also used as
+// route/state values.
+export const SETTINGS_SECTION_KEYS: Record<SettingsSection, string> = {
+	General: "settings.sections.general",
+	Account: "settings.sections.account",
+	"Local Models": "settings.sections.localModels",
+	Providers: "settings.sections.providers",
+	Voice: "settings.sections.voice",
+	Keybindings: "settings.sections.keybindings",
+	Channels: "settings.sections.channels",
+	Schedules: "settings.sections.schedules",
+	Import: "settings.sections.import",
+	Remote: "settings.sections.remote",
+	Debug: "settings.sections.debug",
+	About: "settings.sections.about",
+	Customize: "settings.sections.installed",
+	Marketplace: "settings.sections.marketplace",
+};
 
 // Temporarily hidden from the sidebar. The views and routes still exist —
 // remove a section from this set to surface it again.

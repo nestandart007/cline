@@ -54,6 +54,99 @@
 				"description": "Replay the first-run experience new users see when they open Cline for the first time.",
 				"replay": "Replay"
 			}
+		},
+		"sectionsAriaLabel": "Settings sections",
+		"comingSoon": "{{section}} settings coming soon.",
+		"sections": {
+			"general": "General",
+			"account": "Cline Account",
+			"localModels": "Local",
+			"providers": "BYOK",
+			"voice": "Voice",
+			"keybindings": "Keybindings",
+			"channels": "Channels",
+			"schedules": "Schedules",
+			"import": "Import",
+			"remote": "Remote",
+			"debug": "Debug",
+			"about": "About",
+			"installed": "Installed",
+			"marketplace": "Marketplace",
+			"providerGroup": "Provider",
+			"voiceHint": "Configure a model provider to set up voice input"
+		},
+		"providers": {
+			"loading": "Loading providers...",
+			"loadFailed": "Failed to load providers: {{error}}",
+			"addTitle": "Add Provider",
+			"addDescription": "Add an OpenAI-compatible provider and choose its available models.",
+			"saveFailed": "Failed to save provider settings for {{provider}}: {{error}}",
+			"signInFailed": "Failed to sign in to {{provider}}: {{error}}"
+		},
+		"notifications": {
+			"title": "Desktop notifications",
+			"description": "Notify only while the Cline window is in the background. Clicking a notification opens its session.",
+			"blocked": "Notifications are blocked in system settings.",
+			"allowedBySystem": "Allowed by system",
+			"checking": "Checking…",
+			"checkPermission": "Check permission",
+			"allow": "Allow notifications",
+			"eventHeader": "Event",
+			"notifyHeader": "Notify",
+			"soundHeader": "Sound",
+			"notifySwitch": "{{label}} notifications",
+			"soundSwitch": "{{label}} sound",
+			"events": {
+				"taskCompletion": {
+					"label": "Task completed",
+					"description": "When Cline finishes a task or turn."
+				},
+				"approvalNeeded": {
+					"label": "Approval needed",
+					"description": "When a tool is waiting for your approval."
+				},
+				"questionAsked": {
+					"label": "Question asked",
+					"description": "When Cline needs an answer before continuing."
+				},
+				"sessionError": {
+					"label": "Session error",
+					"description": "When a task stops because of an error."
+				}
+			}
+		},
+		"hub": {
+			"description": "Restart the local hub to stop active sessions and reconnect clients.",
+			"restart": "Restart Hub",
+			"restarting": "Restarting…",
+			"loading": "Loading hub…",
+			"connectedClients": "Connected clients",
+			"connectedAt": "Connected {{date}}",
+			"noClients": "No connected clients.",
+			"recentEvents": "Recent events",
+			"noEvents": "No recent events. Activity is recorded while the desktop app is running.",
+			"confirmTitle": "Restart Cline Hub?",
+			"confirmDescription": "This stops the local hub and its active sessions, then starts a fresh hub. Connected desktop, CLI, and VS Code clients will disconnect and reconnect.",
+			"cancel": "Cancel"
+		},
+		"debug": {
+			"description": "Tools for troubleshooting Cline.",
+			"diagnosticsTitle": "Diagnostics",
+			"diagnosticsDescription": "Export app info, recent logs, and the metadata of sessions you choose as a file you can attach when reporting a problem.",
+			"export": "Export…"
+		},
+		"import": {
+			"description": "Bring your conversation history from other coding tools into Cline. Imported sessions show up in your history and can be continued here.",
+			"importSessions": "Import sessions",
+			"notDetected": "Not detected on this machine",
+			"noSessions": "No sessions found",
+			"sessionsFound_one": "{{count}} session found",
+			"sessionsFound_other": "{{count}} sessions found",
+			"alreadyImported_one": "{{count}} already imported",
+			"alreadyImported_other": "{{count}} already imported",
+			"scanFailedLabel": "Scan failed",
+			"scanning": "Scanning…",
+			"scanFailed": "Couldn't scan for sessions: {{error}}"
 		}
 	}
 }
