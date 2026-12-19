@@ -4,6 +4,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ChatMessage } from "@/lib/chat-schema";
+import "@/lib/i18n";
 import { formatChatMessageContent } from "../message-content";
 import { TranscriptOutline } from "../transcript-outline";
 

@@ -83,6 +83,14 @@ export const SETTINGS_SECTION_KEYS: Record<SettingsSection, string> = {
 	Marketplace: "settings.sections.marketplace",
 };
 
+// Provider-group sub-rows keep the compact sidebar labels ("Cline Account",
+// "Local", "BYOK"), while the flat/collapsed nav shows plain section names.
+export const PROVIDER_SECTION_LABEL_KEYS: Record<ProviderSection, string> = {
+	Account: "settings.providerLabels.account",
+	"Local Models": "settings.providerLabels.localModels",
+	Providers: "settings.providerLabels.providers",
+};
+
 // Temporarily hidden from the sidebar. The views and routes still exist —
 // remove a section from this set to surface it again.
 const HIDDEN_SECTIONS: ReadonlySet<SettingsSection> = new Set(["Channels"]);

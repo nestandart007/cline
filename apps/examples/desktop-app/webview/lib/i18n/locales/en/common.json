@@ -57,11 +57,16 @@
 		},
 		"sectionsAriaLabel": "Settings sections",
 		"comingSoon": "{{section}} settings coming soon.",
-		"sections": {
-			"general": "General",
+		"providerLabels": {
 			"account": "Cline Account",
 			"localModels": "Local",
-			"providers": "BYOK",
+			"providers": "BYOK"
+		},
+		"sections": {
+			"general": "General",
+			"account": "Account",
+			"localModels": "Local Models",
+			"providers": "Providers",
 			"voice": "Voice",
 			"keybindings": "Keybindings",
 			"channels": "Channels",
@@ -147,6 +152,52 @@
 			"scanFailedLabel": "Scan failed",
 			"scanning": "Scanning…",
 			"scanFailed": "Couldn't scan for sessions: {{error}}"
+		}
+	},
+	"chat": {
+		"transcriptOutline": "Transcript outline",
+		"outlineGoTo": "Go to message {{index}}: {{preview}}",
+		"outlineFallbackImage": "Image attachment",
+		"outlineFallbackUser": "User message",
+		"trustGate": {
+			"toastFailed": "Couldn't trust this folder",
+			"decline": "Don't trust",
+			"trust": "Trust folder",
+			"description": "Cline automatically loads rules, skills, hooks, and plugins from this folder, and can read, edit, and run its files. Only continue if you trust where it came from.",
+			"title": "Do you trust the files in this folder?"
+		},
+		"importedNotice": {
+			"title": "Imported from {{label}}",
+			"body": "The earlier turns were recorded by {{label}}, whose tools and workflow differ from Cline's. When you continue, the model works from a summary of them rather than the original tool calls, so results may not be as reliable as in a session started with Cline."
+		},
+		"setupNotice": {
+			"title": "Connect a model to start building",
+			"description": "Sign in with Cline or add an API key — it takes under a minute.",
+			"connect": "Connect a model",
+			"modelSettings": "Model settings"
+		},
+		"localModel": {
+			"offline": "{{name}} offline",
+			"notLoaded": "Not loaded",
+			"ariaLabel": "Local model: {{label}}",
+			"titleLoaded": "{{model}} is loaded and using {{memory}} of memory",
+			"panelTitle": "Local model",
+			"installedNotRunning": "{{name}} is installed but not running.",
+			"unreachable": "Cline can't reach {{name}}.",
+			"start": "Start {{name}}",
+			"loadedWith": "Loaded {{placement}}",
+			"loaded": "Loaded",
+			"memoryOf": "{{used}} of {{total}}",
+			"memoryAria": "Memory used by this model",
+			"notInMemory": "Not in memory. {{name}} loads it when you send a message, which can take a while for large models.",
+			"loading": "Loading…",
+			"loadNow": "Load now",
+			"unloadWait": "Wait for the current response to finish",
+			"unloadAndFree": "Unload and free memory",
+			"alsoLoaded": "Also loaded",
+			"unloadAria": "Unload {{name}}",
+			"unload": "Unload",
+			"settings": "Local model settings"
 		}
 	}
 }

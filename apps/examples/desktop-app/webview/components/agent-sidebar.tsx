@@ -88,6 +88,7 @@ import { normalizeTitle } from "@/components/utils";
 import {
 	CUSTOMIZATION_SECTIONS,
 	isProviderSection,
+	PROVIDER_SECTION_LABEL_KEYS,
 	PROVIDER_SECTIONS,
 	readProviderSectionInUse,
 	SETTINGS_SECTION_KEYS,
@@ -258,7 +259,7 @@ function SettingsSectionNavigation({
 					? PROVIDER_SECTIONS.map((section) => (
 							<Button
 								aria-current={activeSection === section ? "page" : undefined}
-								aria-label={t(SETTINGS_SECTION_KEYS[section])}
+								aria-label={t(PROVIDER_SECTION_LABEL_KEYS[section])}
 								className={cn(
 									"min-w-0 justify-start pl-8!",
 									activeSection === section &&
@@ -266,12 +267,12 @@ function SettingsSectionNavigation({
 								)}
 								key={section}
 								onClick={() => onSelect(section)}
-								title={t(SETTINGS_SECTION_KEYS[section])}
+								title={t(PROVIDER_SECTION_LABEL_KEYS[section])}
 								type="button"
 								variant="sidebarItem"
 							>
 								<span className="truncate">
-									{t(SETTINGS_SECTION_KEYS[section])}
+									{t(PROVIDER_SECTION_LABEL_KEYS[section])}
 								</span>
 							</Button>
 						))
@@ -347,6 +348,7 @@ export function AgentSidebar({
 	activeSessionId?: string | null;
 	sessionHistory: UseSessionHistoryResult;
 }) {
+	const { t } = useTranslation();
 	const keybindings = useKeybindings();
 	const searchKey = keybindings["command-bar"].key;
 	const searchHint = searchKey ? formatAccelerator(searchKey) : null;
@@ -1040,7 +1042,7 @@ export function AgentSidebar({
 										aria-current={
 											settingsSection === section ? "page" : undefined
 										}
-										aria-label={settingsSectionLabel(section)}
+										aria-label={t(SETTINGS_SECTION_KEYS[section])}
 										className={cn(
 											"pl-8!",
 											settingsSection === section &&
@@ -1048,12 +1050,12 @@ export function AgentSidebar({
 										)}
 										key={section}
 										onClick={() => openSettingsSection(section)}
-										title={settingsSectionLabel(section)}
+										title={t(SETTINGS_SECTION_KEYS[section])}
 										type="button"
 										variant="sidebarItem"
 									>
 										<span className="truncate">
-											{settingsSectionLabel(section)}
+											{t(SETTINGS_SECTION_KEYS[section])}
 										</span>
 									</Button>
 								))
