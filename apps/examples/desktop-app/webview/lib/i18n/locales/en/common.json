@@ -152,7 +152,29 @@
 			"scanFailedLabel": "Scan failed",
 			"scanning": "Scanning…",
 			"scanFailed": "Couldn't scan for sessions: {{error}}"
+		},
+		"inUse": "In use",
+		"audioBadges": {
+			"realtime": "Realtime",
+			"transcription": "Transcription",
+			"realtimeTooltip": "Live audio with streaming updates",
+			"transcriptionTooltip": "Audio-to-text transcription",
+			"streamingNotSupported": "Streaming not supported"
+		},
+		"modelIdInput": {
+			"removeModel": "Remove {{model}}",
+			"placeholder": "Type model ID and press Enter"
+		},
+		"webSearchGuidance": {
+			"readyWith": "Ready to use with {{providers}} on models that support web search.",
+			"noProviders": "None of your connected providers support built-in web search, so this setting has no effect yet.",
+			"connectProvider": "Connect a provider",
+			"connectProviderInSettings": "Connect a provider in Settings",
+			"thatSupportsIt": "that supports it."
 		}
+	},
+	"marketplace": {
+		"installed": "Installed"
 	},
 	"chat": {
 		"transcriptOutline": "Transcript outline",

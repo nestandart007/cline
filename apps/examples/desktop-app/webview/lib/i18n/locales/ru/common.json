@@ -156,7 +156,29 @@
 			"scanFailedLabel": "Сканирование не удалось",
 			"scanning": "Сканирование…",
 			"scanFailed": "Не удалось просканировать сессии: {{error}}"
+		},
+		"inUse": "В использовании",
+		"audioBadges": {
+			"realtime": "Реалтайм",
+			"transcription": "Транскрипция",
+			"realtimeTooltip": "Живое аудио с потоковыми обновлениями",
+			"transcriptionTooltip": "Транскрипция аудио в текст",
+			"streamingNotSupported": "Потоковая передача не поддерживается"
+		},
+		"modelIdInput": {
+			"removeModel": "Удалить {{model}}",
+			"placeholder": "Введите ID модели и нажмите Enter"
+		},
+		"webSearchGuidance": {
+			"readyWith": "Готово к использованию с {{providers}} на моделях, поддерживающих веб-поиск.",
+			"noProviders": "Ни один из подключённых провайдеров не поддерживает встроенный веб-поиск, поэтому эта настройка пока не действует.",
+			"connectProvider": "Подключите провайдера",
+			"connectProviderInSettings": "Подключите провайдера в настройках",
+			"thatSupportsIt": "который его поддерживает."
 		}
+	},
+	"marketplace": {
+		"installed": "Установлено"
 	},
 	"chat": {
 		"transcriptOutline": "Структура транскрипта",
