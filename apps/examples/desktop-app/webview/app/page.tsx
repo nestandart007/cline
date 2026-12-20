@@ -686,6 +686,20 @@ function App() {
 	const handleNewThread = useCallback(() => {
 		createThreadForEnvironment(activeEnvironmentId);
 	}, [activeEnvironmentId, createThreadForEnvironment]);
+	// Sidebar "new chat in <workspace>" button: start a fresh thread that opens
+	// in the given folder instead of the remembered workspace.
+	const handleNewThreadInWorkspace = useCallback(
+		(workspacePath: string) => {
+			dispatchApp({
+				type: "new-thread",
+				threadId: makeThreadId(),
+				environmentId: activeEnvironmentId,
+				workspacePath,
+			});
+			requestPromptInputFocus();
+		},
+		[activeEnvironmentId],
+	);
 	const selectEnvironmentDraft = useCallback((environmentId: string) => {
 		dispatchApp({
 			type: "select-environment-draft",
@@ -1233,6 +1247,35 @@ function App() {
 			),
 		[activeEnvironmentId, activeThread?.environmentId, sessionHistory.sessions],
 	);
+	const sidebarEnvironmentId =
+		activeThread?.environmentId ?? activeEnvironmentId;
+	// The persisted workspace selection lives in localStorage, which the server
+	// can't read. Read it only after mount so the pre-rendered HTML (empty
+	// selection) doesn't mismatch; the merge re-runs whenever the session
+	// history changes, picking up workspaces added or emptied during a session.
+	const [sidebarMounted, setSidebarMounted] = useState(false);
+	useEffect(() => {
+		setSidebarMounted(true);
+	}, []);
+	// Workspaces the sidebar's Projects section always lists, even with no open
+	// chats: the sessions' workspaces merged with the persisted selection (which
+	// survives deleting a workspace's last chat), deduped by normalized path.
+	const sidebarWorkspacePaths = useMemo(() => {
+		const remembered = sidebarMounted
+			? readWorkspaceSelectionFromWindow(sidebarEnvironmentId).workspaces
+			: [];
+		const seen = new Set<string>();
+		const merged: string[] = [];
+		for (const path of [...historyWorkspacePaths, ...remembered]) {
+			const trimmed = path.trim();
+			if (!trimmed) continue;
+			const key = normalizeWorkspacePath(trimmed);
+			if (!key || seen.has(key)) continue;
+			seen.add(key);
+			merged.push(trimmed);
+		}
+		return merged;
+	}, [historyWorkspacePaths, sidebarEnvironmentId, sidebarMounted]);
 	// A child agent session names its parent, but only the history list knows the
 	// parent's title — resolve it here so the chat header can point back to it.
 	const activeParentSession = useMemo(() => {
@@ -1292,6 +1335,8 @@ function App() {
 								view={view}
 								canNavigateBack={navigation.back.length > 0}
 								canNavigateForward={navigation.forward.length > 0}
+								workspacePaths={sidebarWorkspacePaths}
+								onNewThreadInWorkspace={handleNewThreadInWorkspace}
 							/>
 							<SidebarRail />
 						</Sidebar>
@@ -1343,6 +1388,11 @@ function App() {
 											}
 											initialAttachments={activeThread.initialAttachments}
 											initialPromptDraft={activeThread.initialPromptDraft}
+											initialWorkspacePath={
+												activeThread.hasStarted
+													? undefined
+													: activeThread.workspacePath
+											}
 											handoffLifecycle={handoffLifecycle}
 											confirmHandoffGit={confirmHandoffGit}
 											promptDrafts={promptDrafts}
@@ -1501,6 +1551,7 @@ function ChatThreadPane({
 	liveHistorySession,
 	initialAttachments,
 	initialPromptDraft,
+	initialWorkspacePath,
 	handoffLifecycle,
 	knownWorkspacePaths,
 	onInitialPromptDraftConsumed,
@@ -1533,6 +1584,12 @@ function ChatThreadPane({
 	liveHistorySession?: SessionHistoryItem;
 	initialAttachments?: File[];
 	initialPromptDraft?: string;
+	/**
+	 * Workspace a sidebar-created chat should open in. Applied once when the
+	 * pane mounts; undefined for history threads (they restore their session
+	 * workspace) and for threads that already started.
+	 */
+	initialWorkspacePath?: string;
 	handoffLifecycle: Omit<HandoffLifecycle, "onEvent">;
 	confirmHandoffGit: (plan: HandoffGitPreview) => Promise<boolean>;
 	knownWorkspacePaths: string[];
@@ -1612,6 +1669,14 @@ function ChatThreadPane({
 		abort,
 		hydrateSession,
 	} = useChatSession(environmentId);
+	// A thread created from the sidebar's "new chat in <workspace>" button
+	// carries its target workspace; apply it once when the pane mounts so the
+	// fresh chat opens in that folder. The pane is keyed per thread, so this
+	// runs for the new draft; history threads restore their own session
+	// workspace and started threads are gated out by the caller.
+	useEffect(() => {
+		if (initialWorkspacePath) setWorkspacePath(initialWorkspacePath);
+	}, [initialWorkspacePath, setWorkspacePath]);
 	// Bind the runtime session to the thread so deleting it elsewhere (e.g.
 	// the sidebar) can close this pane even when it was not opened from history.
 	useEffect(() => {

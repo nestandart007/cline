@@ -17,6 +17,14 @@ export type DesktopThread = {
 	hasStarted?: boolean;
 	initialPromptDraft?: string;
 	initialAttachments?: File[];
+	/**
+	 * Workspace a freshly started thread should open in. Set when the sidebar
+	 * creates a chat for a specific project; applied once when the thread's pane
+	 * mounts, so the new chat begins in that folder instead of the remembered
+	 * workspace. Undefined for threads opened from history (they restore their
+	 * own session workspace).
+	 */
+	workspacePath?: string;
 };
 
 export type DesktopAppLocation<SettingsSection extends string> = {
@@ -34,7 +42,12 @@ export type DesktopAppAction<SettingsSection extends string> =
 	| { type: "navigate"; destination: DesktopAppLocation<SettingsSection> }
 	| { type: "back" }
 	| { type: "forward" }
-	| { type: "new-thread"; threadId: string; environmentId: string }
+	| {
+			type: "new-thread";
+			threadId: string;
+			environmentId: string;
+			workspacePath?: string;
+	  }
 	| { type: "bind-unstarted-thread"; threadId: string; environmentId: string }
 	| {
 			type: "select-environment-draft";
@@ -117,7 +130,11 @@ export function desktopAppReducer<SettingsSection extends string>(
 			return {
 				threads: [
 					...state.threads,
-					{ id: action.threadId, environmentId: action.environmentId },
+					{
+						id: action.threadId,
+						environmentId: action.environmentId,
+						workspacePath: action.workspacePath,
+					},
 				],
 				navigation: navigationHistoryReducer(state.navigation, {
 					type: "navigate",

@@ -1,5 +1,6 @@
 "use client";
 
+import { isChatWorkspacePath } from "@cline/shared/browser";
 import {
 	AgentSessionOverview,
 	AgentSessionRow,
@@ -338,6 +339,8 @@ export function AgentSidebar({
 	view,
 	activeSessionId,
 	sessionHistory,
+	workspacePaths,
+	onNewThreadInWorkspace,
 }: {
 	canNavigateBack?: boolean;
 	canNavigateForward?: boolean;
@@ -354,6 +357,14 @@ export function AgentSidebar({
 	view: AppView;
 	activeSessionId?: string | null;
 	sessionHistory: UseSessionHistoryResult;
+	/**
+	 * Workspace paths that should always appear in the Projects section, even
+	 * with no open chats. Merged with the threads' workspaces by
+	 * groupThreadsByProject; a path with no threads renders as an empty group.
+	 */
+	workspacePaths?: string[];
+	/** Starts a new chat scoped to the given workspace folder. */
+	onNewThreadInWorkspace?: (workspacePath: string) => void;
 }) {
 	const keybindings = useKeybindings();
 	const searchKey = keybindings["command-bar"].key;
@@ -620,11 +631,14 @@ export function AgentSidebar({
 	// then the rest by recency.
 	const projectGroups = useMemo(
 		() =>
-			groupThreadsByProject([
-				...filteredThreads.filter((t) => t.pinned),
-				...filteredThreads.filter((t) => !t.pinned),
-			]),
-		[filteredThreads],
+			groupThreadsByProject(
+				[
+					...filteredThreads.filter((t) => t.pinned),
+					...filteredThreads.filter((t) => !t.pinned),
+				],
+				workspacePaths,
+			),
+		[filteredThreads, workspacePaths],
 	);
 	const toggleSection = useCallback((section: SessionCategory) => {
 		setCollapsedSections((current) => {
@@ -1226,6 +1240,16 @@ export function AgentSidebar({
 															key={project.id}
 															label={project.label}
 															onToggle={() => toggleProject(project.id)}
+															onNewChat={
+																onNewThreadInWorkspace &&
+																project.workspacePath &&
+																!isChatWorkspacePath(project.workspacePath)
+																	? () =>
+																			onNewThreadInWorkspace(
+																				project.workspacePath,
+																			)
+																	: undefined
+															}
 														>
 															{projectRows.slice(0, visibleCount).map(listRow)}
 															{projectRows.length > visibleCount ? (
@@ -1455,30 +1479,50 @@ function ProjectSection({
 	label,
 	collapsed,
 	onToggle,
+	onNewChat,
 	children,
 }: {
 	label: string;
 	collapsed: boolean;
 	onToggle: () => void;
+	/**
+	 * Renders a "new chat in this workspace" button next to the header when
+	 * provided. It is a sibling of the collapse toggle, so clicking it starts a
+	 * chat without changing the group's expanded state.
+	 */
+	onNewChat?: () => void;
 	children: ReactNode;
 }) {
 	return (
 		<div className="mb-1 min-w-0">
-			<button
-				aria-expanded={!collapsed}
-				className="flex h-8 w-full min-w-0 items-center gap-1.5 rounded-md px-1 text-left text-sm font-medium text-sidebar-foreground hover:bg-surface-hover-lighter focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
-				onClick={onToggle}
-				title={label}
-				type="button"
-			>
-				<ChevronDown
-					className={cn(
-						"size-3.5 shrink-0 transition-transform",
-						collapsed && "-rotate-90",
-					)}
-				/>
-				<span className="block min-w-0 truncate">{label}</span>
-			</button>
+			<div className="flex items-center gap-0.5">
+				<button
+					aria-expanded={!collapsed}
+					className="flex h-8 min-w-0 flex-1 items-center gap-1.5 rounded-md px-1 text-left text-sm font-medium text-sidebar-foreground hover:bg-surface-hover-lighter focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+					onClick={onToggle}
+					title={label}
+					type="button"
+				>
+					<ChevronDown
+						className={cn(
+							"size-3.5 shrink-0 transition-transform",
+							collapsed && "-rotate-90",
+						)}
+					/>
+					<span className="block min-w-0 truncate">{label}</span>
+				</button>
+				{onNewChat ? (
+					<button
+						aria-label={`New chat in ${label}`}
+						className="flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-surface-hover-lighter hover:text-sidebar-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+						onClick={onNewChat}
+						title={`New chat in ${label}`}
+						type="button"
+					>
+						<Plus className="size-3.5" />
+					</button>
+				) : null}
+			</div>
 			{!collapsed ? <div className="pl-3">{children}</div> : null}
 		</div>
 	);
