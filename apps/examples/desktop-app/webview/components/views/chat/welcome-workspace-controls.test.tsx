@@ -4,6 +4,7 @@ import type { ComponentProps } from "react";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import "@/lib/i18n";
 import type { WorkIn } from "@/lib/work-in-selection";
 import { WelcomeWorkspaceControls } from "./welcome-workspace-controls";
 

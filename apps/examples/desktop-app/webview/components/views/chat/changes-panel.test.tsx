@@ -3,6 +3,7 @@
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import "@/lib/i18n";
 import type { ChangesScope, SessionChanges } from "@/lib/session-changes";
 import type { SessionFileDiff } from "@/lib/session-diff";
 import { ChangesPanel } from "./changes-panel";

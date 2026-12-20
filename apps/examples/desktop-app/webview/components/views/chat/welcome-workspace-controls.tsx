@@ -24,6 +24,7 @@ import {
 	useRef,
 	useState,
 } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -92,6 +93,7 @@ function CloudRepositoryPicker({
 	onListRepositories: () => Promise<CloudRepositoryListResult>;
 	onOpenExternalUrl: (url: string) => Promise<void>;
 }) {
+	const { t } = useTranslation();
 	const [query, setQuery] = useState("");
 	const [reloadKey, setReloadKey] = useState(0);
 	const [result, setResult] = useState<CloudRepositoryListResult>();
@@ -132,7 +134,9 @@ function CloudRepositoryPicker({
 				aria-haspopup="dialog"
 				className={cn(TRIGGER_CLASS, "min-w-0 max-w-full")}
 				onClick={onToggle}
-				title={repoUrl || "Select a connected GitHub repository"}
+				title={
+					repoUrl || t("chat.welcomeWorkspaceControls.selectRepositoryTitle")
+				}
 				type="button"
 			>
 				<Github
@@ -141,8 +145,11 @@ function CloudRepositoryPicker({
 				/>
 				<span className="max-w-56 truncate">
 					{repoUrl
-						? cloudRepositoryLabel(repoUrl, "Cloud repo")
-						: "Select repository…"}
+						? cloudRepositoryLabel(
+								repoUrl,
+								t("chat.welcomeWorkspaceControls.cloudRepo"),
+							)
+						: t("chat.welcomeWorkspaceControls.selectRepositoryButton")}
 				</span>
 			</button>
 
@@ -150,31 +157,44 @@ function CloudRepositoryPicker({
 				<div
 					className={PANEL_CLASS}
 					role="dialog"
-					aria-label="Cloud repository"
+					aria-label={t("chat.welcomeWorkspaceControls.cloudRepositoryAria")}
 				>
 					{result?.connected !== false ? (
 						<SearchInput
 							onChange={setQuery}
-							placeholder="Search repositories…"
+							placeholder={t(
+								"chat.welcomeWorkspaceControls.searchRepositories",
+							)}
 							value={query}
 						/>
 					) : null}
 					<div className="max-h-72 overflow-y-auto p-1.5">
 						{status === "loading" ? (
-							<PickerStatus icon="loading" message="Loading repositories…" />
+							<PickerStatus
+								icon="loading"
+								message={t("chat.welcomeWorkspaceControls.loadingRepositories")}
+							/>
 						) : status === "error" ? (
-							<PickerStatus message="Could not load repositories.">
+							<PickerStatus
+								message={t(
+									"chat.welcomeWorkspaceControls.couldNotLoadRepositories",
+								)}
+							>
 								<Button
 									onClick={() => setReloadKey((current) => current + 1)}
 									size="sm"
 									variant="ghost"
 								>
 									<RefreshCcw aria-hidden="true" className="size-3" />
-									Retry
+									{t("chat.welcomeWorkspaceControls.retry")}
 								</Button>
 							</PickerStatus>
 						) : result?.connected === false ? (
-							<PickerStatus message="Connect GitHub to select a repository.">
+							<PickerStatus
+								message={t(
+									"chat.welcomeWorkspaceControls.connectGitHubToSelect",
+								)}
+							>
 								<Button
 									onClick={() => void onOpenExternalUrl(result.connectUrl)}
 									size="sm"
@@ -187,8 +207,8 @@ function CloudRepositoryPicker({
 							<PickerStatus
 								message={
 									repositories.length === 0
-										? "No connected repositories."
-										: "No repositories found."
+										? t("chat.welcomeWorkspaceControls.noConnectedRepositories")
+										: t("chat.welcomeWorkspaceControls.noRepositoriesFound")
 								}
 							/>
 						) : (
@@ -241,6 +261,7 @@ function CloudBranchPicker({
 		options?: CloudBranchListOptions,
 	) => Promise<CloudBranchListResult>;
 }) {
+	const { t } = useTranslation();
 	const [query, setQuery] = useState("");
 	const [debouncedQuery, setDebouncedQuery] = useState("");
 	const [reloadKey, setReloadKey] = useState(0);
@@ -407,8 +428,8 @@ function CloudBranchPicker({
 				onClick={onToggle}
 				title={
 					status === "unavailable"
-						? `Using the repository default branch${branch ? `: ${branch}` : ""}`
-						: branch || "Select a branch"
+						? `${t("chat.welcomeWorkspaceControls.usingDefaultBranch")}${branch ? `: ${branch}` : ""}`
+						: branch || t("chat.welcomeWorkspaceControls.selectBranch")
 				}
 				type="button"
 			>
@@ -419,17 +440,21 @@ function CloudBranchPicker({
 				<span className="max-w-48 truncate">
 					{status === "unavailable"
 						? branch
-							? `${branch} (default)`
-							: "Default branch"
-						: branch || "Select branch…"}
+							? `${branch} ${t("chat.welcomeWorkspaceControls.defaultSuffix")}`
+							: t("chat.welcomeWorkspaceControls.defaultBranch")
+						: branch || t("chat.welcomeWorkspaceControls.selectBranchButton")}
 				</span>
 			</button>
 
 			{open && repositoryId && status !== "unavailable" ? (
-				<div className={PANEL_CLASS} role="dialog" aria-label="Cloud branch">
+				<div
+					className={PANEL_CLASS}
+					role="dialog"
+					aria-label={t("chat.welcomeWorkspaceControls.cloudBranchAria")}
+				>
 					<SearchInput
 						onChange={setQuery}
-						placeholder="Search branches…"
+						placeholder={t("chat.welcomeWorkspaceControls.searchBranches")}
 						value={query}
 					/>
 					<div
@@ -439,21 +464,33 @@ function CloudBranchPicker({
 						{status === "loading" || searchPending ? (
 							<PickerStatus
 								icon="loading"
-								message={query.trim() ? "Searching…" : "Loading branches…"}
+								message={
+									query.trim()
+										? t("chat.welcomeWorkspaceControls.searching")
+										: t("chat.welcomeWorkspaceControls.loadingBranches")
+								}
 							/>
 						) : status === "error" ? (
-							<PickerStatus message="Could not load branches.">
+							<PickerStatus
+								message={t(
+									"chat.welcomeWorkspaceControls.couldNotLoadBranches",
+								)}
+							>
 								<Button
 									onClick={() => setReloadKey((current) => current + 1)}
 									size="sm"
 									variant="ghost"
 								>
 									<RefreshCcw aria-hidden="true" className="size-3" />
-									Retry
+									{t("chat.welcomeWorkspaceControls.retry")}
 								</Button>
 							</PickerStatus>
 						) : branches.length === 0 ? (
-							<PickerStatus message="No branches found." />
+							<PickerStatus
+								message={t(
+									"chat.welcomeWorkspaceControls.noBranchesFoundPeriod",
+								)}
+							/>
 						) : (
 							branches.map((item) => (
 								<Button
@@ -479,7 +516,9 @@ function CloudBranchPicker({
 								className="px-3 py-2 text-center text-xs text-muted-foreground"
 								ref={loadMoreRef}
 							>
-								{loadingMore ? "Loading more branches…" : null}
+								{loadingMore
+									? t("chat.welcomeWorkspaceControls.loadingMoreBranches")
+									: null}
 							</div>
 						) : null}
 						{loadMoreError ? (
@@ -489,7 +528,7 @@ function CloudBranchPicker({
 								onClick={() => void loadMore()}
 								variant="ghost"
 							>
-								Could not load more branches — Retry
+								{t("chat.welcomeWorkspaceControls.couldNotLoadMoreBranches")}
 							</Button>
 						) : null}
 					</div>
@@ -577,6 +616,7 @@ function WorkspacePicker({
 	onPickWorkspaceDirectory: (initialPath?: string) => Promise<string | null>;
 	onSelectChat: () => Promise<boolean>;
 }) {
+	const { t } = useTranslation();
 	const [search, setSearch] = useState("");
 	const [switching, setSwitching] = useState(false);
 	const [picking, setPicking] = useState(false);
@@ -646,7 +686,7 @@ function WorkspacePicker({
 			return;
 		}
 		setError(
-			`Couldn't open "${next}". Check that the folder exists and try again.`,
+			t("chat.welcomeWorkspaceControls.couldntOpenFolder", { path: next }),
 		);
 	};
 
@@ -663,7 +703,7 @@ function WorkspacePicker({
 			setError(
 				pickError instanceof Error && pickError.message.trim()
 					? pickError.message
-					: "The folder picker could not be opened. Type a folder path above instead.",
+					: t("chat.welcomeWorkspaceControls.folderPickerFailedAbove"),
 			);
 		} finally {
 			setPicking(false);
@@ -681,7 +721,7 @@ function WorkspacePicker({
 	};
 
 	const workspaceLabel = isChatWorkspace
-		? "Chat"
+		? t("chat.welcomeWorkspaceControls.chatLabel")
 		: workspaceName(workspaceRoot);
 
 	return (
@@ -705,7 +745,9 @@ function WorkspacePicker({
 							setSearch(value);
 							setError(null);
 						}}
-						placeholder="Search workspaces, or type a folder path"
+						placeholder={t(
+							"chat.welcomeWorkspaceControls.searchWorkspacesOrPath",
+						)}
 						value={search}
 					/>
 					<div className="p-1.5">
@@ -718,7 +760,9 @@ function WorkspacePicker({
 							>
 								<Folder className="size-3 shrink-0 text-muted-foreground" />
 								<span className="truncate text-xs text-foreground">
-									Open folder “{search.trim()}”
+									{t("chat.welcomeWorkspaceControls.openFolder", {
+										path: search.trim(),
+									})}
 								</span>
 							</Button>
 						)}
@@ -729,8 +773,8 @@ function WorkspacePicker({
 							{filteredWorkspaces.length === 0 ? (
 								<div className="px-2 py-2 text-xs text-muted-foreground">
 									{looksLikeFolderPath(search)
-										? "Press the option above to open this folder"
-										: "No workspaces found — type a full folder path to add one"}
+										? t("chat.welcomeWorkspaceControls.pressOptionAbove")
+										: t("chat.welcomeWorkspaceControls.noWorkspacesFound")}
 								</div>
 							) : (
 								filteredWorkspaces.map((path) => {
@@ -772,7 +816,9 @@ function WorkspacePicker({
 							variant="ghost"
 						>
 							<Plus className="size-3" />
-							{picking ? "Opening folder picker..." : "Open folder..."}
+							{picking
+								? t("chat.welcomeWorkspaceControls.openingFolderPicker")
+								: t("chat.welcomeWorkspaceControls.openFolderButton")}
 						</Button>
 						<Button
 							className="w-full justify-start text-xs text-muted-foreground"
@@ -782,7 +828,9 @@ function WorkspacePicker({
 							variant="ghost"
 						>
 							<FilePlus2 className="size-3" />
-							{selectingChat ? "Switching to chat..." : "Just chat"}
+							{selectingChat
+								? t("chat.welcomeWorkspaceControls.switchingToChat")
+								: t("chat.welcomeWorkspaceControls.justChat")}
 						</Button>
 						{error && (
 							<div className="mt-1 rounded-md bg-destructive/10 px-2 py-1.5 text-xs text-destructive">
@@ -812,6 +860,7 @@ function BranchPicker({
 	onListGitBranches: () => Promise<{ current: string; branches: string[] }>;
 	onSwitchGitBranch: (branch: string) => Promise<boolean>;
 }) {
+	const { t } = useTranslation();
 	const [search, setSearch] = useState("");
 	const [branches, setBranches] = useState<string[]>([]);
 	const [loading, setLoading] = useState(false);
@@ -877,13 +926,13 @@ function BranchPicker({
 				<div className={PANEL_CLASS}>
 					<SearchInput
 						onChange={setSearch}
-						placeholder="Search branches"
+						placeholder={t("chat.welcomeWorkspaceControls.searchBranchesShort")}
 						value={search}
 					/>
 					<div className="p-1.5">
 						{loading ? (
 							<div className="px-2 py-4 text-xs text-muted-foreground">
-								Loading...
+								{t("chat.welcomeWorkspaceControls.loading")}
 							</div>
 						) : (
 							<div
@@ -892,7 +941,7 @@ function BranchPicker({
 							>
 								{filteredBranches.length === 0 ? (
 									<div className="px-2 py-2 text-xs text-muted-foreground">
-										No branches found
+										{t("chat.welcomeWorkspaceControls.noBranchesFound")}
 									</div>
 								) : (
 									filteredBranches.map((branch) => (
@@ -935,6 +984,7 @@ function WorktreeToggle({
 	value: WorkIn;
 	onChange: (next: WorkIn) => void;
 }) {
+	const { t } = useTranslation();
 	const switchId = useId();
 	return (
 		<span className="inline-flex shrink-0 items-center gap-1.5 pl-1">
@@ -954,7 +1004,7 @@ function WorktreeToggle({
 			<Tooltip>
 				<TooltipTrigger asChild>
 					<button
-						aria-label="About worktrees"
+						aria-label={t("chat.welcomeWorkspaceControls.aboutWorktrees")}
 						className="inline-flex rounded-full text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 						type="button"
 					>
@@ -962,8 +1012,7 @@ function WorktreeToggle({
 					</button>
 				</TooltipTrigger>
 				<TooltipContent className="max-w-64" side="top" sideOffset={6}>
-					Runs the task on a separate copy of this folder on its own branch, so
-					your files stay untouched until you merge.
+					{t("chat.welcomeWorkspaceControls.worktreeTooltip")}
 				</TooltipContent>
 			</Tooltip>
 		</span>
@@ -1026,6 +1075,7 @@ export function WelcomeWorkspaceControls({
 	workIn?: WorkIn;
 	onWorkInChange?: (next: WorkIn) => void;
 }) {
+	const { t } = useTranslation();
 	const [openMenu, setOpenMenu] = useState<
 		"workspace" | "branch" | "cloud-repository" | "cloud-branch" | null
 	>(null);
@@ -1144,7 +1194,9 @@ export function WelcomeWorkspaceControls({
 						variant="outline"
 					>
 						<LogIn className="size-3.5" />
-						{signingIn ? "Waiting for browser..." : "Sign in to use Cloud"}
+						{signingIn
+							? t("chat.welcomeWorkspaceControls.waitingForBrowserDots")
+							: t("chat.welcomeWorkspaceControls.signInToUseCloud")}
 					</Button>
 				)
 			) : (

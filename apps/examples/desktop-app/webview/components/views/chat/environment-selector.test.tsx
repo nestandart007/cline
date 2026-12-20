@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getInitialChatConfig } from "@/hooks/chat-session/constants";
 import { useFeatureFlags } from "@/hooks/use-feature-flags";
 import { clineProviderCapabilities as realCapabilities } from "@/lib/cline-provider-stage";
+import "@/lib/i18n";
 import {
 	EXECUTION_TARGET_STORAGE_KEY,
 	writeExecutionTargetToWindow,
