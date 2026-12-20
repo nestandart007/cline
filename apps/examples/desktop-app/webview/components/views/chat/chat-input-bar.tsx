@@ -34,6 +34,7 @@ import {
 	X,
 } from "lucide-react";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { SpeechInput } from "@/components/ai-elements/speech-input";
 import {
 	Select,
@@ -139,6 +140,16 @@ const CLOUD_HANDOFF_SLASH_COMMAND: SlashCommand = {
 	description: "Continue this local session in Cline Cloud",
 };
 
+// Built-in slash commands carry Cline-authored descriptions; translate them at
+// render time by name. Dynamic skill/workflow/plugin descriptions come from
+// user-installed content and are shown verbatim.
+const SLASH_DESCRIPTION_KEYS: Record<string, string> = {
+	compact: "chat.chatInput.slash.compact",
+	fork: "chat.chatInput.slash.fork",
+	team: "chat.chatInput.slash.team",
+	cloud: "chat.chatInput.slash.cloud",
+};
+
 export function withCloudHandoffSlashCommand(
 	commands: SlashCommand[],
 	enabled: boolean,
@@ -219,6 +230,16 @@ const EFFORT_LEVELS: ReasoningEffortOption[] = [
 	{ label: "Extra", value: "xhigh" },
 	{ label: "Max", value: "max" },
 ];
+// Effort labels are a fixed enum rendered through i18n; map each value to its
+// translation key so the module-level data stays language-neutral.
+const EFFORT_LABEL_KEYS: Record<string, string> = {
+	none: "chat.chatInput.effort.none",
+	low: "chat.chatInput.effort.low",
+	medium: "chat.chatInput.effort.medium",
+	high: "chat.chatInput.effort.high",
+	xhigh: "chat.chatInput.effort.extra",
+	max: "chat.chatInput.effort.max",
+};
 const PROMPT_INPUT_COLLAPSED_ROWS = 1;
 const PROMPT_INPUT_EXPANDED_ROWS = 2;
 const PROMPT_INPUT_MAX_ROWS = 5;
@@ -425,6 +446,7 @@ function ChatInputBarImpl({
 	onOpenLocalModels,
 	summary,
 }: ChatInputBarProps) {
+	const { t } = useTranslation();
 	// The composer compacts by its own width rather than the window's: beside
 	// the workspace panel it can be narrow in a wide window, and a container
 	// query would turn the settings row into the containing block for the
@@ -553,14 +575,14 @@ function ChatInputBarImpl({
 	);
 	const reportUnsupportedImages = useCallback(() => {
 		toast({
-			title: "This model doesn’t support image input",
+			title: t("chat.chatInput.modelNoImageInput"),
 			description:
-				"Choose a model that supports images or remove the images before sending." +
+				t("chat.chatInput.modelNoImageDescription") +
 				(executionTarget === "cloud"
 					? ""
-					: " Other files can still be attached."),
+					: t("chat.chatInput.modelNoImageOtherFiles")),
 		});
-	}, [executionTarget]);
+	}, [executionTarget, t]);
 	const handleAttachFiles = useCallback(
 		(files: File[]) => {
 			const supportedFiles =
@@ -569,9 +591,10 @@ function ChatInputBarImpl({
 					: files;
 			if (supportedFiles.length !== files.length) {
 				toast({
-					title: "Unsupported cloud attachment",
-					description:
-						"Choose PNG, JPEG, GIF, or WebP images, or switch to Local to attach other files.",
+					title: t("chat.chatInput.unsupportedCloudAttachment"),
+					description: t(
+						"chat.chatInput.unsupportedCloudAttachmentDescription",
+					),
 				});
 			}
 			const allowed = imagesUnsupported
@@ -585,6 +608,7 @@ function ChatInputBarImpl({
 			imagesUnsupported,
 			onAttachFiles,
 			reportUnsupportedImages,
+			t,
 		],
 	);
 	const unsupportedDraftImageCount = imagesUnsupported
@@ -610,7 +634,7 @@ function ChatInputBarImpl({
 		} catch (error) {
 			toast({
 				variant: "destructive",
-				title: "Could not steer queued message",
+				title: t("chat.chatInput.steerFailed"),
 				description: error instanceof Error ? error.message : String(error),
 			});
 		} finally {
@@ -627,9 +651,8 @@ function ChatInputBarImpl({
 		const prompt = promptInput.trim();
 		if (!prompt) {
 			toast({
-				title: "Add a message to go with your attachments",
-				description:
-					"Describe what you want Cline to do with the attached files before sending.",
+				title: t("chat.chatInput.addMessageForAttachments"),
+				description: t("chat.chatInput.addMessageForAttachmentsDescription"),
 			});
 			return;
 		}
@@ -645,6 +668,7 @@ function ChatInputBarImpl({
 		speechInputActive,
 		unsupportedDraftImageCount,
 		reportUnsupportedImages,
+		t,
 	]);
 	const fileInputRef = useRef<HTMLInputElement | null>(null);
 	const [transcriptionTarget, setTranscriptionTarget] =
@@ -871,30 +895,35 @@ function ChatInputBarImpl({
 		});
 	}, [handleStreamingTranscriptionChange]);
 
-	const handleSpeechInputError = useCallback((error: unknown) => {
-		// Keep recording and provider failures in chat so the user can see
-		// the actual error and retry with their configured voice model.
-		const isMicrophoneError =
-			error instanceof DOMException || error instanceof Event;
-		const message =
-			error instanceof Error
-				? error.message
-				: "Check microphone permission and audio provider settings.";
-		writeDesktopDebugLog({
-			scope: "voice-input",
-			level: "error",
-			message: "Speech input failed in the webview",
-			timestamp: new Date().toISOString(),
-			metadata: { failure: message },
-		});
-		toast({
-			variant: "destructive",
-			title: "Speech input failed",
-			description: isMicrophoneError
-				? "Check the microphone permission for Cline and try again."
-				: message,
-		});
-	}, []);
+	const handleSpeechInputError = useCallback(
+		(error: unknown) => {
+			// Keep recording and provider failures in chat so the user can see
+			// the actual error and retry with their configured voice model.
+			const isMicrophoneError =
+				error instanceof DOMException || error instanceof Event;
+			const message =
+				error instanceof Error
+					? error.message
+					: "Check microphone permission and audio provider settings.";
+			writeDesktopDebugLog({
+				scope: "voice-input",
+				level: "error",
+				message: "Speech input failed in the webview",
+				timestamp: new Date().toISOString(),
+				metadata: { failure: message },
+			});
+			toast({
+				variant: "destructive",
+				title: t("chat.chatInput.speechFailed"),
+				description: isMicrophoneError
+					? t("chat.chatInput.speechMicPermission")
+					: error instanceof Error
+						? error.message
+						: t("chat.chatInput.speechCheckMicSettings"),
+			});
+		},
+		[t],
+	);
 
 	const effortIndex = useMemo(
 		() => resolveEffortIndex(thinking, reasoningEffort),
@@ -912,10 +941,12 @@ function ChatInputBarImpl({
 		thinking !== undefined || reasoningEffort !== undefined;
 	const effortLabel =
 		!hasExplicitReasoningSelection && modelSupportsReasoning === null
-			? "Reasoning"
+			? t("chat.chatInput.effort.reasoning")
 			: !hasExplicitReasoningSelection && modelSupportsReasoning === false
-				? "None"
-				: (EFFORT_LEVELS[effortIndex]?.label ?? "Reasoning");
+				? t("chat.chatInput.effort.none")
+				: EFFORT_LEVELS[effortIndex]
+					? t(EFFORT_LABEL_KEYS[EFFORT_LEVELS[effortIndex].value])
+					: t("chat.chatInput.effort.reasoning");
 	const promptInputRows =
 		variant === "welcome" || promptInputFocused
 			? PROMPT_INPUT_EXPANDED_ROWS
@@ -1165,7 +1196,10 @@ function ChatInputBarImpl({
 				setInstructionError(undefined);
 			})
 			.catch(() => {
-				if (!cancelled) setInstructionError("Instruction commands unavailable");
+				if (!cancelled)
+					setInstructionError(
+						t("chat.chatInput.instructionCommandsUnavailable"),
+					);
 			})
 			.finally(() => {
 				if (!cancelled) setInstructionLoading(false);
@@ -1187,12 +1221,13 @@ function ChatInputBarImpl({
 				});
 				setPluginError(
 					catalog.status === "error"
-						? "Plugin commands unavailable"
+						? t("chat.chatInput.pluginCommandsUnavailable")
 						: undefined,
 				);
 			})
 			.catch(() => {
-				if (!cancelled) setPluginError("Plugin commands unavailable");
+				if (!cancelled)
+					setPluginError(t("chat.chatInput.pluginCommandsUnavailable"));
 			})
 			.finally(() => {
 				if (!cancelled) setPluginLoading(false);
@@ -1200,7 +1235,7 @@ function ChatInputBarImpl({
 		return () => {
 			cancelled = true;
 		};
-	}, [slashOpen, workspaceRoot, environmentId, sessionId]);
+	}, [slashOpen, workspaceRoot, environmentId, sessionId, t]);
 
 	// Filtered slash commands based on the current query.
 	const filteredSlashCommands = useMemo(() => {
@@ -1281,8 +1316,8 @@ function ChatInputBarImpl({
 							{filteredSlashCommands.length === 0 ? (
 								<div className="px-3 py-2 text-sm text-muted-foreground">
 									{slashLoading
-										? "Loading commands..."
-										: (slashError ?? "No matching commands")}
+										? t("chat.chatInput.loadingCommands")
+										: (slashError ?? t("chat.chatInput.noMatchingCommands"))}
 								</div>
 							) : (
 								<>
@@ -1304,14 +1339,16 @@ function ChatInputBarImpl({
 											<span className="font-medium">/{cmd.name}</span>
 											{cmd.description && (
 												<span className="text-[10px] opacity-70">
-													{cmd.description}
+													{SLASH_DESCRIPTION_KEYS[cmd.name]
+														? t(SLASH_DESCRIPTION_KEYS[cmd.name])
+														: cmd.description}
 												</span>
 											)}
 										</button>
 									))}
 									{slashLoading && (
 										<div className="px-3 py-1 text-[10px] text-muted-foreground">
-											Loading...
+											{t("chat.chatInput.loading")}
 										</div>
 									)}
 								</>
@@ -1326,7 +1363,9 @@ function ChatInputBarImpl({
 						>
 							{mentionFiles.length === 0 ? (
 								<div className="px-3 py-2 text-sm text-muted-foreground">
-									{mentionLoading ? "Searching files..." : "No matching files"}
+									{mentionLoading
+										? t("chat.chatInput.searchingFiles")
+										: t("chat.chatInput.noMatchingFiles")}
 								</div>
 							) : (
 								<>
@@ -1350,7 +1389,7 @@ function ChatInputBarImpl({
 									))}
 									{mentionLoading && (
 										<div className="px-3 py-1 text-[10px] text-muted-foreground">
-											Updating...
+											{t("chat.chatInput.updating")}
 										</div>
 									)}
 								</>
@@ -1378,7 +1417,9 @@ function ChatInputBarImpl({
 								className="flex shrink-0 items-center gap-1.5 self-center text-xs text-muted-foreground"
 							>
 								<Spinner className="size-3.5" />
-								<span className="sr-only">Transcribing voice input</span>
+								<span className="sr-only">
+									{t("chat.chatInput.transcribingSr")}
+								</span>
 							</output>
 						)}
 						<AgentComposerTextarea
@@ -1518,21 +1559,21 @@ function ChatInputBarImpl({
 							}
 							placeholder={
 								speechInputProcessing
-									? "Transcribing voice input…"
+									? t("chat.chatInput.placeholder.transcribing")
 									: needsCloudRepository
-										? "Choose a repository"
+										? t("chat.chatInput.placeholder.chooseRepository")
 										: (placeholder ??
 											(isBusy && variant !== "welcome"
 												? isCompacting
-													? "Compacting... click Stop to cancel"
+													? t("chat.chatInput.placeholder.compacting")
 													: promptsInQueue.length > 0
-														? "Agent is working... submit to queue another message, or Enter to send the first message from the queue"
-														: "Agent is working... submit to queue another message"
+														? t("chat.chatInput.placeholder.agentWorkingQueued")
+														: t("chat.chatInput.placeholder.agentWorking")
 												: executionTarget === "cloud"
-													? "Describe what Cline should do in this repository."
+													? t("chat.chatInput.placeholder.describeCloud")
 													: variant === "welcome"
-														? "Ask to make changes, @mention files, reference #PRs, or run /commands."
-														: "Enter your question or type / for commands or @ for context"))
+														? t("chat.chatInput.placeholder.welcomeHint")
+														: t("chat.chatInput.placeholder.default")))
 							}
 							readOnly={speechInputActive || readOnly}
 							ref={promptInputRef}
@@ -1550,15 +1591,15 @@ function ChatInputBarImpl({
 									aria-live="polite"
 									className="max-w-40 text-right text-[11px] leading-4 text-muted-foreground"
 								>
-									Repository required
+									{t("chat.chatInput.repositoryRequired")}
 								</span>
 							) : null}
 							{canAbort && (
 								<AgentComposerStopButton
-									aria-label="Stop agent"
+									aria-label={t("chat.chatInput.stopAgent")}
 									variant={variant}
 									onClick={onAbort}
-									title="Stop the agent (Esc)"
+									title={t("chat.chatInput.stopAgentTitle")}
 									type="button"
 								>
 									<CircleStop className="size-3" />
@@ -1576,9 +1617,10 @@ function ChatInputBarImpl({
 									onError={handleSpeechInputError}
 									onNetworkFallback={() =>
 										toast({
-											title: "Switched to browser speech recognition",
-											description:
-												"The voice provider could not be reached. Click the microphone and repeat any missing speech. Browser recognition may also require internet access.",
+											title: t("chat.chatInput.switchedToBrowser"),
+											description: t(
+												"chat.chatInput.switchedToBrowserDescription",
+											),
 										})
 									}
 									onProcessingChange={setSpeechInputProcessing}
@@ -1587,19 +1629,22 @@ function ChatInputBarImpl({
 									onStreamingStart={handleStreamingTranscriptionStart}
 									onTranscriptionChange={handleStreamingTranscriptionChange}
 									recordingMode="streaming"
-									title={`Transcribe live with ${transcriptionTarget.providerName} / ${transcriptionTarget.modelName}`}
+									title={t("chat.chatInput.transcribeLive", {
+										provider: transcriptionTarget.providerName,
+										model: transcriptionTarget.modelName,
+									})}
 								/>
 							) : null}
 							{(!isBusy || canSend) && (
 								<AgentComposerSendButton
-									aria-label="Send message"
+									aria-label={t("chat.chatInput.sendMessage")}
 									variant={variant}
 									disabled={!canSend}
 									onClick={handleSend}
 									title={
 										needsCloudRepository
-											? "Choose a repository"
-											: "Send (Enter)"
+											? t("chat.chatInput.placeholder.chooseRepository")
+											: t("chat.chatInput.sendEnter")
 									}
 									type="button"
 								>
@@ -1611,8 +1656,7 @@ function ChatInputBarImpl({
 				</div>
 				{unsupportedDraftImageCount > 0 && (
 					<output className="block px-2 text-sm text-destructive">
-						This model doesn’t support the attached images. Remove them or
-						choose a model that supports images before sending.
+						{t("chat.chatInput.unsupportedAttachedImages")}
 					</output>
 				)}
 				{attachments.length > 0 && (
@@ -1622,9 +1666,14 @@ function ChatInputBarImpl({
 								className="inline-flex items-center gap-1 rounded-full border border-border bg-muted px-2 py-1 text-sm text-foreground"
 								key={attachment.id}
 							>
-								{attachment.isImage ? "image:" : "file:"} {attachment.name}
+								{attachment.isImage
+									? t("chat.chatInput.attachmentImage")
+									: t("chat.chatInput.attachmentFile")}{" "}
+								{attachment.name}
 								<button
-									aria-label={`Remove ${attachment.name}`}
+									aria-label={t("chat.chatInput.removeAttachment", {
+										name: attachment.name,
+									})}
 									className="rounded-sm p-0.5 text-muted-foreground hover:bg-surface-hover hover:text-foreground"
 									onClick={() => onRemoveAttachment(attachment.id)}
 									type="button"
@@ -1642,14 +1691,16 @@ function ChatInputBarImpl({
 				<AgentComposerSettingsGroup className="group-data-[compact]/composer:flex-none">
 					<button
 						aria-label={
-							executionTarget === "cloud" ? "Attach images" : "Attach files"
+							executionTarget === "cloud"
+								? t("chat.chatInput.attachImages")
+								: t("chat.chatInput.attachFiles")
 						}
 						title={
 							executionTarget === "cloud"
-								? "Attach images"
+								? t("chat.chatInput.attachImages")
 								: imagesUnsupported
-									? "Attach files (this model doesn’t support images)"
-									: "Attach files"
+									? t("chat.chatInput.attachFilesNoImages")
+									: t("chat.chatInput.attachFiles")
 						}
 						className="rounded-md p-2 text-muted-foreground hover:bg-surface-hover"
 						onClick={() => fileInputRef.current?.click()}
@@ -1683,7 +1734,7 @@ function ChatInputBarImpl({
 							}}
 							type="button"
 						>
-							Plan
+							{t("chat.chatInput.modePlan")}
 						</button>
 						<button
 							aria-pressed={mode === "act"}
@@ -1698,7 +1749,7 @@ function ChatInputBarImpl({
 							}}
 							type="button"
 						>
-							Act
+							{t("chat.chatInput.modeAct")}
 						</button>
 					</div>
 					<div className="min-w-0 group-data-[compact]/composer:shrink-0">
@@ -1727,14 +1778,14 @@ function ChatInputBarImpl({
 						value={EFFORT_LEVELS[effortIndex]?.value ?? "low"}
 					>
 						<SelectTrigger
-							aria-label="Thinking level"
+							aria-label={t("chat.chatInput.thinkingLevel")}
 							className="gap-1.5 border-0 px-2 text-sm shadow-none data-[size=sm]:h-7 [&>svg:last-child]:hidden group-data-[compact]/composer:size-7 group-data-[compact]/composer:shrink-0 group-data-[compact]/composer:justify-center group-data-[compact]/composer:p-0 bg-transparent! hover:bg-surface-hover!"
 							size="sm"
 							title={
 								cloudSettingsLocked
-									? "Thinking level is fixed when a cloud session starts"
+									? t("chat.chatInput.thinkingLevelLocked")
 									: modelSupportsReasoning === false
-										? "The selected model does not report reasoning support"
+										? t("chat.chatInput.thinkingLevelUnsupported")
 										: undefined
 							}
 						>
@@ -1746,7 +1797,7 @@ function ChatInputBarImpl({
 						<SelectContent align="start">
 							{EFFORT_LEVELS.map((option) => (
 								<SelectItem key={option.value} value={option.value}>
-									{option.label}
+									{t(EFFORT_LABEL_KEYS[option.value])}
 								</SelectItem>
 							))}
 						</SelectContent>
@@ -1847,6 +1898,7 @@ const ModelSelector = memo(function ModelSelector({
 	/** Opens Settings → Providers; adds a "set up another provider" row when set. */
 	onOpenModelSettings?: () => void;
 }) {
+	const { t } = useTranslation();
 	const [providerModels, setProviderModels] = useState<
 		Record<string, string[]>
 	>(includeCloudModels ? {} : FALLBACK_PROVIDER_MODELS);
@@ -2133,7 +2185,7 @@ const ModelSelector = memo(function ModelSelector({
 				? {
 						sections: [
 							...(modelPicker.sections ?? []),
-							{ id: "current", label: "Current model" },
+							{ id: "current", label: t("chat.chatInput.currentModel") },
 						],
 					}
 				: {}),
@@ -2144,6 +2196,7 @@ const ModelSelector = memo(function ModelSelector({
 		pickerModelIds,
 		resolvedModel,
 		resolvedProvider,
+		t,
 	]);
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: catalogRevision is a reload signal.
@@ -2421,28 +2474,28 @@ const ModelSelector = memo(function ModelSelector({
 				? [
 						{
 							icon: <Plus className="size-3 shrink-0 text-muted-foreground" />,
-							label: "Set up another provider",
+							label: t("chat.chatInput.setUpAnotherProvider"),
 							value: ADD_PROVIDER_OPTION_VALUE,
 						},
 					]
 				: []),
 		],
-		[onOpenModelSettings, providerNames, providers],
+		[onOpenModelSettings, providerNames, providers, t],
 	);
 	const selectedModelLabel =
 		visibleModelPicker.options.find((option) => option.value === resolvedModel)
 			?.label ?? resolvedModel;
 	const renderProviderSelect = (triggerClassName: string) => (
 		<SearchCombobox
-			ariaLabel="Provider"
+			ariaLabel={t("chat.chatInput.provider")}
 			className={triggerClassName}
 			disabled={isBusy || providers.length === 0}
-			emptyText="No providers found."
+			emptyText={t("chat.chatInput.noProvidersFound")}
 			onValueChange={handleProviderSelect}
 			options={providerOptions}
-			placeholder="Provider"
+			placeholder={t("chat.chatInput.provider")}
 			placement="top"
-			searchPlaceholder="Search providers"
+			searchPlaceholder={t("chat.chatInput.searchProviders")}
 			value={resolvedProvider}
 		/>
 	);
@@ -2451,10 +2504,10 @@ const ModelSelector = memo(function ModelSelector({
 		closeMobileMenu = false,
 	) => (
 		<SearchCombobox
-			ariaLabel="Model"
+			ariaLabel={t("chat.chatInput.model")}
 			className={triggerClassName}
 			disabled={isBusy || visibleModelPicker.options.length === 0}
-			emptyText="No models found."
+			emptyText={t("chat.chatInput.noModelsFound")}
 			onOpen={refreshActiveProviderModels}
 			onValueChange={(value) => {
 				handleModelSelect(value);
@@ -2462,9 +2515,9 @@ const ModelSelector = memo(function ModelSelector({
 			}}
 			options={visibleModelPicker.options}
 			panelWidth="20rem"
-			placeholder="Model"
+			placeholder={t("chat.chatInput.model")}
 			placement="top"
-			searchPlaceholder="Search models"
+			searchPlaceholder={t("chat.chatInput.searchModels")}
 			sections={visibleModelPicker.sections}
 			value={resolvedModel}
 		/>
@@ -2481,7 +2534,7 @@ const ModelSelector = memo(function ModelSelector({
 				onClick={refreshActiveProviderModels}
 				type="button"
 			>
-				Could not load cloud models. Retry
+				{t("chat.chatInput.cloudModelsLoadFailed")}
 			</button>
 		);
 	}
@@ -2490,11 +2543,11 @@ const ModelSelector = memo(function ModelSelector({
 			<button
 				aria-expanded={mobileOpen}
 				aria-haspopup="dialog"
-				aria-label="Model and provider"
+				aria-label={t("chat.chatInput.modelAndProvider")}
 				className="hidden size-7 shrink-0 items-center justify-center rounded-md text-foreground hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 group-data-[compact]/composer:inline-flex"
 				disabled={isBusy || providers.length === 0}
 				onClick={() => setMobileOpen((current) => !current)}
-				title={`${providerNames[resolvedProvider]?.trim() || resolvedProvider || "Provider"} / ${selectedModelLabel || "Model"}`}
+				title={`${providerNames[resolvedProvider]?.trim() || resolvedProvider || t("chat.chatInput.provider")} / ${selectedModelLabel || t("chat.chatInput.model")}`}
 				type="button"
 			>
 				<Cpu className="size-3.5" />
@@ -2503,7 +2556,7 @@ const ModelSelector = memo(function ModelSelector({
 			{mobileOpen ? (
 				<>
 					<button
-						aria-label="Close model selector"
+						aria-label={t("chat.chatInput.closeModelSelector")}
 						className="fixed inset-0 z-40 hidden cursor-default opacity-0 group-data-[compact]/composer:block"
 						onClick={() => setMobileOpen(false)}
 						type="button"
@@ -2511,7 +2564,7 @@ const ModelSelector = memo(function ModelSelector({
 					<div className="absolute bottom-full left-0 z-50 mb-2 hidden w-64 max-w-[calc(100vw-2rem)] space-y-3 rounded-lg border border-border bg-popover p-3 shadow-xl animate-in fade-in-0 zoom-in-95 slide-in-from-bottom-1 motion-reduce:animate-none group-data-[compact]/composer:block">
 						<div className="space-y-1">
 							<div className="text-xs font-medium text-muted-foreground">
-								Provider
+								{t("chat.chatInput.provider")}
 							</div>
 							{renderProviderSelect(
 								"w-full max-w-none justify-between text-sm",
@@ -2519,7 +2572,7 @@ const ModelSelector = memo(function ModelSelector({
 						</div>
 						<div className="space-y-1">
 							<div className="text-xs font-medium text-muted-foreground">
-								Model
+								{t("chat.chatInput.model")}
 							</div>
 							{renderModelSelect(
 								"w-full max-w-none justify-between text-sm",
