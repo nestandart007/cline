@@ -176,6 +176,17 @@
 			"connect": "Connect a model",
 			"modelSettings": "Model settings"
 		},
+		"welcome": {
+			"heading": "What would you like to build?",
+			"signInFailed": "Sign in failed: {{error}}",
+			"approveAndStart": "Approve and start",
+			"cloudFooter": "Cloud sessions run on a secure sandbox, work on a branch, and keep going even when you close the app.",
+			"agenda": {
+				"followUp": "Follow-up",
+				"reminder": "Reminder",
+				"suggestion": "Suggestion"
+			}
+		},
 		"localModel": {
 			"offline": "{{name}} offline",
 			"notLoaded": "Not loaded",

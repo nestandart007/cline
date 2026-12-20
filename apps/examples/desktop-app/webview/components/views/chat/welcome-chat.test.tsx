@@ -11,6 +11,7 @@ import {
 	readCloudRepositorySelection,
 	writeCloudRepositorySelection,
 } from "@/lib/cloud-repositories";
+import "@/lib/i18n";
 import { WelcomeScreen } from "./welcome-chat";
 
 const { invokeMock, subscribeMock, accountRef, openExternalUrlMock } =
