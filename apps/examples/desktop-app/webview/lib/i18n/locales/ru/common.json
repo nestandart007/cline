@@ -714,5 +714,107 @@
 		"thisSession": "эту сессию",
 		"cancel": "Отмена",
 		"deleting": "Удаление..."
+	},
+	"sidebar": {
+		"home": "Главная",
+		"homeAriaLabel": "Домой Cline",
+		"version": "Версия {{version}}",
+		"versionUnavailable": "Версия недоступна",
+		"beta": "Бета",
+		"betaTitle": "{{product}} — бета-сборки устанавливаются параллельно со стабильным приложением и обновляются из бета-канала",
+		"expandSidebar": "Развернуть сайдбар",
+		"actionsAriaLabel": "Действия сайдбара",
+		"session": "Сессия",
+		"newSessionTitle": "Начать новую сессию",
+		"newChatIn": "Новый чат в {{label}}",
+		"schedule": "Расписание",
+		"customize": "Настройка",
+		"customizeTooltip": "Настраивайте Cline плагинами, правилами и другим",
+		"accountSettings": "Настройки аккаунта",
+		"settings": "Настройки",
+		"personal": "Личный",
+		"hub": {
+			"label": "Cline Hub",
+			"unknown": "неизвестный",
+			"notConnected": "Cline Hub не подключён.",
+			"statusFailed": "Не удалось прочитать статус Cline Hub."
+		},
+		"search": {
+			"ariaLabel": "Искать сессии",
+			"withShortcut": "Искать сессии ({{shortcut}})"
+		},
+		"navigation": {
+			"previousPage": "Предыдущая страница",
+			"nextPage": "Следующая страница"
+		},
+		"sessionList": {
+			"sessions": "Сессии",
+			"projects": "Проекты",
+			"loading": "Загрузка истории сессий...",
+			"noSessionsFound": "В истории сессий ничего не найдено.",
+			"showMore": "Показать ещё",
+			"showMoreIn": "Показать ещё в {{project}}",
+			"loadingShort": "Загрузка..."
+		},
+		"categories": {
+			"pinned": "Закреплено",
+			"scheduled": "Запланированные",
+			"tasks": "Задачи"
+		},
+		"filters": {
+			"ariaLabel": "Фильтровать сессии",
+			"status": "Статус",
+			"all": "Все",
+			"running": "Выполняется",
+			"source": "Источник",
+			"allSources": "Все источники"
+		},
+		"sort": {
+			"time": "Время",
+			"project": "Проект",
+			"ariaLabel": "Сортировка сессий: {{mode}}",
+			"timeHint": "Отсортировано по времени — нажмите, чтобы сгруппировать по проектам",
+			"projectHint": "Сгруппировано по проектам — нажмите, чтобы отсортировать по времени"
+		},
+		"runs_one": "{{count}} запуск",
+		"runs_few": "{{count}} запуска",
+		"runs_many": "{{count}} запусков",
+		"runs_other": "{{count}} запусков",
+		"scheduleRun": "Запуск {{number}}",
+		"delete": {
+			"ariaLabel": "Удалить {{title}}",
+			"title": "Удалить сессию",
+			"confirmTitle": "Удалить сессию?",
+			"cloudDescription": "Это удалит «{{title}}» и её облачную рабочую область.",
+			"localDescription": "Это удалит «{{title}}» из локальной истории."
+		},
+		"contextMenu": {
+			"pin": "Закрепить",
+			"unpin": "Открепить",
+			"rename": "Переименовать",
+			"renaming": "Переименование...",
+			"fork": "Разделить",
+			"forking": "Разделение...",
+			"delete": "Удалить",
+			"deleting": "Удаление..."
+		},
+		"overview": {
+			"schedule": "Расписание",
+			"run": "Запуск",
+			"workspace": "Рабочая область",
+			"repository": "Репозиторий",
+			"branch": "Ветка",
+			"provider": "Провайдер",
+			"model": "Модель",
+			"tokens": "Токены",
+			"cost": "Стоимость",
+			"source": "Источник"
+		},
+		"update": {
+			"ready": "Обновление готово: v{{version}}",
+			"description": "Новая версия загружена и будет использоваться при следующем запуске приложения. Перезапустите прямо сейчас, чтобы переключиться на неё немедленно.",
+			"restarting": "Перезапуск...",
+			"restart": "Перезапустить сейчас"
+		}
 	}
 }

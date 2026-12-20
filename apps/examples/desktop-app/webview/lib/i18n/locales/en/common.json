@@ -692,5 +692,105 @@
 		"thisSession": "this session",
 		"cancel": "Cancel",
 		"deleting": "Deleting..."
+	},
+	"sidebar": {
+		"home": "Home",
+		"homeAriaLabel": "Cline home",
+		"version": "Version {{version}}",
+		"versionUnavailable": "Version unavailable",
+		"beta": "Beta",
+		"betaTitle": "{{product}} — beta builds install side by side with the stable app and update from the beta channel",
+		"expandSidebar": "Expand sidebar",
+		"actionsAriaLabel": "Sidebar actions",
+		"session": "Session",
+		"newSessionTitle": "Start a new session",
+		"newChatIn": "New chat in {{label}}",
+		"schedule": "Schedule",
+		"customize": "Customize",
+		"customizeTooltip": "Customize Cline with plugins, rules, and more",
+		"accountSettings": "Account settings",
+		"settings": "Settings",
+		"personal": "Personal",
+		"hub": {
+			"label": "Cline Hub",
+			"unknown": "unknown",
+			"notConnected": "Cline Hub is not connected.",
+			"statusFailed": "Unable to read Cline Hub status."
+		},
+		"search": {
+			"ariaLabel": "Search sessions",
+			"withShortcut": "Search sessions ({{shortcut}})"
+		},
+		"navigation": {
+			"previousPage": "Previous page",
+			"nextPage": "Next page"
+		},
+		"sessionList": {
+			"sessions": "Sessions",
+			"projects": "Projects",
+			"loading": "Loading session history...",
+			"noSessionsFound": "No sessions found in history.",
+			"showMore": "Show more",
+			"showMoreIn": "Show more in {{project}}",
+			"loadingShort": "Loading..."
+		},
+		"categories": {
+			"pinned": "Pinned",
+			"scheduled": "Scheduled",
+			"tasks": "Tasks"
+		},
+		"filters": {
+			"ariaLabel": "Filter sessions",
+			"status": "Status",
+			"all": "All",
+			"running": "Running",
+			"source": "Source",
+			"allSources": "All sources"
+		},
+		"sort": {
+			"time": "Time",
+			"project": "Project",
+			"ariaLabel": "Sort sessions: {{mode}}",
+			"timeHint": "Sorted by time — click to group by project",
+			"projectHint": "Grouped by project — click to sort by time"
+		},
+		"runs_one": "{{count}} run",
+		"runs_other": "{{count}} runs",
+		"scheduleRun": "Run {{number}}",
+		"delete": {
+			"ariaLabel": "Delete {{title}}",
+			"title": "Delete session",
+			"confirmTitle": "Delete session?",
+			"cloudDescription": "This deletes \"{{title}}\" and its cloud workspace.",
+			"localDescription": "This removes \"{{title}}\" from local history."
+		},
+		"contextMenu": {
+			"pin": "Pin",
+			"unpin": "Unpin",
+			"rename": "Rename",
+			"renaming": "Renaming...",
+			"fork": "Fork",
+			"forking": "Forking...",
+			"delete": "Delete",
+			"deleting": "Deleting..."
+		},
+		"overview": {
+			"schedule": "Schedule",
+			"run": "Run",
+			"workspace": "Workspace",
+			"repository": "Repository",
+			"branch": "Branch",
+			"provider": "Provider",
+			"model": "Model",
+			"tokens": "Tokens",
+			"cost": "Cost",
+			"source": "Source"
+		},
+		"update": {
+			"ready": "Update ready: v{{version}}",
+			"description": "The new version has been downloaded and will be used the next time the app starts. Restart now to switch to it right away.",
+			"restarting": "Restarting...",
+			"restart": "Restart now"
+		}
 	}
 }

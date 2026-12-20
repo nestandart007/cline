@@ -4,6 +4,7 @@ import {
 	parseTimestamp,
 	type SessionThread,
 } from "@/hooks/use-session-history";
+import i18n from "@/lib/i18n";
 import { normalizeWorkspacePath } from "@/lib/workspace-paths";
 
 // One page of sidebar rows. Large enough to fill the sidebar on a tall
@@ -166,7 +167,8 @@ function scheduleGroupLabel(thread: SessionThread): string {
  * best way to tell them apart.
  */
 export function scheduleRunLabel(thread: SessionThread): string {
-	if (thread.scheduleRunNumber) return `Run ${thread.scheduleRunNumber}`;
+	if (thread.scheduleRunNumber)
+		return i18n.t("sidebar.scheduleRun", { number: thread.scheduleRunNumber });
 	const started = parseTimestamp(thread.startedAt);
 	if (Number.isFinite(started)) {
 		return new Date(started).toLocaleString(undefined, {
@@ -176,5 +178,5 @@ export function scheduleRunLabel(thread: SessionThread): string {
 			minute: "2-digit",
 		});
 	}
-	return "Run";
+	return i18n.t("sidebar.overview.run");
 }
