@@ -277,12 +277,38 @@
 			"openGithubIssues": "Open GitHub issues",
 			"releaseNotesTitle": "Release notes",
 			"fullChangelog": "Full changelog"
+		},
+		"voice": {
+			"title": "Voice input",
+			"description": "Speak instead of typing: the microphone in chat transcribes your voice with the model chosen here. Text appears as you speak; Stop ends the live session.",
+			"modelVerifyFailed": "Could not verify voice models for {{provider}}.",
+			"chooseModelAlert": "Choose a streaming transcription model to use live voice input.",
+			"retryHint": "Reopen Voice settings to retry.",
+			"loadingProviders": "Loading providers...",
+			"loadFailed": "Failed to load providers: {{error}}",
+			"emptyNoModels": "None of your configured providers offer streaming speech-to-text models",
+			"emptyNeedsProvider": "Voice input needs a configured model provider",
+			"connectHintWithExamples": "Connect a provider with streaming transcription models — for example {{providers}} — and this page unlocks automatically.",
+			"connectHint": "Connect a provider with streaming transcription models and this page unlocks automatically.",
+			"openModelProviders": "Open Model Providers",
+			"enable": "Enable voice input",
+			"enableDescription": "Turns on the microphone button in chat. A default model is preselected — adjust it below.",
+			"saveFailed": "Failed to save voice input settings: {{error}}",
+			"model": "Model",
+			"modelAriaLabel": "Voice input model",
+			"default": "Default"
 		}
 	},
 	"marketplace": {
 		"installed": "Installed"
 	},
 	"chat": {
+		"codeDiff": {
+			"noTextualChanges": "No textual changes.",
+			"unchangedPrefix": "⋯",
+			"unchangedLines_one": "{{count}} unchanged line",
+			"unchangedLines_other": "{{count}} unchanged lines"
+		},
 		"transcriptOutline": "Transcript outline",
 		"outlineGoTo": "Go to message {{index}}: {{preview}}",
 		"outlineFallbackImage": "Image attachment",
