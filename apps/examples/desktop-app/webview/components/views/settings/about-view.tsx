@@ -9,6 +9,7 @@ import {
 	Sparkles,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { MemoizedMarkdown } from "@/components/ui/markdown";
@@ -63,6 +64,7 @@ function useAppVersion(): string | null {
 
 // The notices ship as a Tauri resource; web mode has no file to open.
 function ThirdPartyNoticesRow() {
+	const { t } = useTranslation();
 	const [available, setAvailable] = useState(false);
 	useEffect(() => setAvailable(isTauriAvailable()), []);
 	if (!available) return null;
@@ -70,10 +72,10 @@ function ThirdPartyNoticesRow() {
 		<div className="flex items-center justify-between gap-5 border-b py-4 max-[720px]:flex-col max-[720px]:items-stretch">
 			<div className="flex flex-col gap-1">
 				<p className="text-base font-semibold text-foreground">
-					Third-party notices
+					{t("settings.about.noticesTitle")}
 				</p>
 				<p className="text-sm text-muted-foreground">
-					Licenses for the open source software included in Cline.
+					{t("settings.about.noticesDescription")}
 				</p>
 			</div>
 			<Button
@@ -90,13 +92,14 @@ function ThirdPartyNoticesRow() {
 				variant="outline"
 			>
 				<FileText className="size-3" />
-				View notices
+				{t("settings.about.viewNotices")}
 			</Button>
 		</div>
 	);
 }
 
 function UpdateAction() {
+	const { t } = useTranslation();
 	const status = useAppUpdateStatus();
 	const [checking, setChecking] = useState(false);
 	const [checkResult, setCheckResult] = useState<
@@ -108,15 +111,15 @@ function UpdateAction() {
 		checking || status.state === "checking" || status.state === "downloading";
 	const description =
 		status.state === "ready"
-			? `Version ${status.version} is downloaded and will be used the next time Cline starts.`
+			? t("settings.about.readyDescription", { version: status.version })
 			: status.state === "downloading"
-				? `Downloading version ${status.version ?? ""}…`
+				? t("settings.about.downloading", { version: status.version ?? "" })
 				: status.state === "error" && status.error
-					? `The last check failed: ${status.error}`
+					? t("settings.about.checkFailed", { error: status.error })
 					: checkResult === "up-to-date"
-						? "You're up to date."
+						? t("settings.about.upToDate")
 						: checkResult === "unavailable"
-							? "Update checks are only available in the desktop app."
+							? t("settings.about.unavailable")
 							: null;
 
 	return (
@@ -135,7 +138,7 @@ function UpdateAction() {
 					type="button"
 				>
 					{restarting ? <Loader2 className="size-3 animate-spin" /> : null}
-					Restart to update
+					{t("settings.about.restartToUpdate")}
 				</Button>
 			) : (
 				<Button
@@ -157,7 +160,7 @@ function UpdateAction() {
 					) : (
 						<Rss className="size-3" />
 					)}
-					Check for updates
+					{t("settings.about.checkForUpdates")}
 				</Button>
 			)}
 			{description ? (
@@ -178,13 +181,14 @@ function ReleaseNotes({
 	releases: ChangelogRelease[] | null;
 	error: string | null;
 }) {
+	const { t } = useTranslation();
 	if (error) {
 		return <p className="py-4 text-sm text-muted-foreground">{error}</p>;
 	}
 	if (!releases) {
 		return (
 			<p className="py-4 text-sm text-muted-foreground">
-				Loading release notes…
+				{t("settings.about.loadingNotes")}
 			</p>
 		);
 	}
@@ -199,13 +203,15 @@ function ReleaseNotes({
 						<button
 							className="font-mono text-sm text-foreground hover:underline"
 							onClick={() => void openExternalUrl(releaseUrl(release.version))}
-							title="Open this release on GitHub"
+							title={t("settings.about.openOnGithub")}
 							type="button"
 						>
 							v{release.version}
 						</button>
 						{release.version === appVersion ? (
-							<Badge variant="secondary">Installed</Badge>
+							<Badge variant="secondary">
+								{t("settings.sections.installed")}
+							</Badge>
 						) : null}
 					</div>
 					<MemoizedMarkdown
@@ -223,6 +229,7 @@ export function AboutContent({
 }: {
 	onOpenConnectors: () => void;
 }) {
+	const { t } = useTranslation();
 	const appVersion = useAppVersion();
 	const [releases, setReleases] = useState<ChangelogRelease[] | null>(null);
 	const [changelogError, setChangelogError] = useState<string | null>(null);
@@ -241,15 +248,13 @@ export function AboutContent({
 			})
 			.catch(() => {
 				if (!cancelled) {
-					setChangelogError(
-						"Release notes aren't available in this build. The full changelog is on GitHub.",
-					);
+					setChangelogError(t("settings.about.changelogUnavailable"));
 				}
 			});
 		return () => {
 			cancelled = true;
 		};
-	}, []);
+	}, [t]);
 
 	return (
 		<PageFrame>
@@ -264,7 +269,7 @@ export function AboutContent({
 						) : null}
 						{isBetaVersion(appVersion) ? (
 							<Badge className="uppercase tracking-wide" variant="secondary">
-								Beta
+								{t("sidebar.beta")}
 							</Badge>
 						) : null}
 					</span>
@@ -276,10 +281,10 @@ export function AboutContent({
 					<div className="flex items-center justify-between gap-5 border-b py-4 max-[720px]:flex-col max-[720px]:items-stretch">
 						<div className="flex flex-col gap-1">
 							<p className="text-base font-semibold text-foreground">
-								Highlights
+								{t("settings.about.highlightsTitle")}
 							</p>
 							<p className="text-sm text-muted-foreground">
-								A short tour of the biggest recent additions.
+								{t("settings.about.highlightsDescription")}
 							</p>
 						</div>
 						<Button
@@ -290,7 +295,7 @@ export function AboutContent({
 							variant="outline"
 						>
 							<Sparkles className="size-3" />
-							Show what's new
+							{t("settings.about.showWhatsNew")}
 						</Button>
 						<WhatsNewDialog
 							onOpenChange={setWhatsNewOpen}
@@ -303,10 +308,10 @@ export function AboutContent({
 				<div className="flex items-center justify-between gap-5 border-b py-4 max-[720px]:flex-col max-[720px]:items-stretch">
 					<div className="flex flex-col gap-1">
 						<p className="text-base font-semibold text-foreground">
-							Report an issue
+							{t("settings.about.reportIssueTitle")}
 						</p>
 						<p className="text-sm text-muted-foreground">
-							Found a bug or have a request? Open an issue on GitHub.
+							{t("settings.about.reportIssueDescription")}
 						</p>
 					</div>
 					<Button
@@ -317,14 +322,14 @@ export function AboutContent({
 						variant="outline"
 					>
 						<Bug className="size-3" />
-						Open GitHub issues
+						{t("settings.about.openGithubIssues")}
 					</Button>
 				</div>
 				<ThirdPartyNoticesRow />
 				<div className="pt-6">
 					<div className="flex items-center justify-between gap-4">
 						<h2 className="text-lg font-semibold text-foreground">
-							Release notes
+							{t("settings.about.releaseNotesTitle")}
 						</h2>
 						<Button
 							className="text-muted-foreground"
@@ -333,7 +338,7 @@ export function AboutContent({
 							type="button"
 							variant="ghost"
 						>
-							Full changelog
+							{t("settings.about.fullChangelog")}
 							<ExternalLink className="size-3" />
 						</Button>
 					</div>

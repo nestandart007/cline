@@ -7,6 +7,7 @@ import {
 } from "@cline/shared/browser";
 import { Check, Copy, Download, Loader2, Play, RefreshCw } from "lucide-react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { openExternalUrl } from "@/lib/desktop-client";
 import { cn } from "@/lib/utils";
@@ -18,13 +19,13 @@ const LMSTUDIO_HEADLESS_INSTALL_COMMAND =
 const LMSTUDIO_HEADLESS_INSTALL_COMMAND_WINDOWS =
 	"irm https://lmstudio.ai/install.ps1 | iex";
 
-const DOWNLOADS: Record<string, { label: string; url: string }> = {
+const DOWNLOADS: Record<string, { labelKey: string; url: string }> = {
 	darwin: {
-		label: "Download Ollama for macOS",
+		labelKey: "settings.localRuntime.downloadOllamaMac",
 		url: "https://ollama.com/download/mac",
 	},
 	win32: {
-		label: "Download Ollama for Windows",
+		labelKey: "settings.localRuntime.downloadOllamaWindows",
 		url: "https://ollama.com/download/windows",
 	},
 };
@@ -40,6 +41,7 @@ function StatusLine({
 	refreshing: boolean;
 	onRefresh: () => void;
 }) {
+	const { t } = useTranslation();
 	return (
 		<div className="flex items-center gap-2 text-sm">
 			<span
@@ -54,11 +56,11 @@ function StatusLine({
 			/>
 			<span className="flex-1 text-foreground">{children}</span>
 			<Button
-				aria-label="Check again"
+				aria-label={t("settings.localRuntime.checkAgain")}
 				disabled={refreshing}
 				onClick={onRefresh}
 				size="icon"
-				title="Check again"
+				title={t("settings.localRuntime.checkAgain")}
 				type="button"
 				variant="ghost"
 			>
@@ -69,6 +71,7 @@ function StatusLine({
 }
 
 function CopyableCommand({ command }: { command: string }) {
+	const { t } = useTranslation();
 	const [copied, setCopied] = useState(false);
 	return (
 		<div className="flex items-center gap-2 rounded-md border bg-muted/40 py-1 pr-1 pl-3">
@@ -76,7 +79,7 @@ function CopyableCommand({ command }: { command: string }) {
 				{command}
 			</code>
 			<Button
-				aria-label="Copy command"
+				aria-label={t("settings.localRuntime.copyCommand")}
 				onClick={() => {
 					void navigator.clipboard.writeText(command).then(() => {
 						setCopied(true);
@@ -88,19 +91,24 @@ function CopyableCommand({ command }: { command: string }) {
 				variant="ghost"
 			>
 				{copied ? <Check /> : <Copy />}
-				{copied ? "Copied" : "Copy"}
+				{copied
+					? t("settings.localRuntime.copied")
+					: t("settings.localRuntime.copy")}
 			</Button>
 		</div>
 	);
 }
 
 function OllamaInstallSteps({ platform }: { platform: string }) {
+	const { t } = useTranslation();
 	const download = DOWNLOADS[platform];
 	return (
 		<ol className="flex list-decimal flex-col gap-3 pl-5 text-sm text-muted-foreground marker:text-muted-foreground">
 			<li>
-				<span className="text-foreground">Install Ollama.</span> It's free, open
-				source, and runs models on your own hardware.
+				<span className="text-foreground">
+					{t("settings.localRuntime.ollamaStep1Title")}
+				</span>{" "}
+				{t("settings.localRuntime.ollamaStep1Body")}
 				<div className="mt-2 flex flex-col gap-2">
 					{download ? (
 						<div>
@@ -110,7 +118,7 @@ function OllamaInstallSteps({ platform }: { platform: string }) {
 								type="button"
 							>
 								<Download />
-								{download.label}
+								{t(download.labelKey)}
 							</Button>
 						</div>
 					) : (
@@ -118,31 +126,39 @@ function OllamaInstallSteps({ platform }: { platform: string }) {
 					)}
 					{platform === "darwin" ? (
 						<span className="text-xs">
-							Or with Homebrew: <code>brew install ollama</code>
+							{t("settings.localRuntime.homebrewHint")}{" "}
+							<code>brew install ollama</code>
 						</span>
 					) : null}
 				</div>
 			</li>
 			<li>
-				<span className="text-foreground">Open Ollama.</span>{" "}
+				<span className="text-foreground">
+					{t("settings.localRuntime.ollamaStep2Title")}
+				</span>{" "}
 				{platform === "linux"
-					? "The installer starts it as a background service."
-					: "It runs in the background from the menu bar or system tray."}
+					? t("settings.localRuntime.ollamaStep2BodyLinux")
+					: t("settings.localRuntime.ollamaStep2Body")}
 			</li>
 			<li>
-				<span className="text-foreground">Come back here.</span> This page
-				notices Ollama on its own, then you can download a model.
+				<span className="text-foreground">
+					{t("settings.localRuntime.comeBackTitle")}
+				</span>{" "}
+				{t("settings.localRuntime.comeBackBodyOllama")}
 			</li>
 		</ol>
 	);
 }
 
 function LmStudioInstallSteps({ platform }: { platform: string }) {
+	const { t } = useTranslation();
 	return (
 		<ol className="flex list-decimal flex-col gap-3 pl-5 text-sm text-muted-foreground marker:text-muted-foreground">
 			<li>
-				<span className="text-foreground">Install LM Studio.</span> It's free,
-				with its own model browser and chat app.
+				<span className="text-foreground">
+					{t("settings.localRuntime.lmStudioStep1Title")}
+				</span>{" "}
+				{t("settings.localRuntime.lmStudioStep1Body")}
 				<div className="mt-2 flex flex-col gap-2">
 					<div>
 						<Button
@@ -151,11 +167,11 @@ function LmStudioInstallSteps({ platform }: { platform: string }) {
 							type="button"
 						>
 							<Download />
-							Download LM Studio
+							{t("settings.localRuntime.downloadLmStudio")}
 						</Button>
 					</div>
 					<span className="text-xs">
-						Or install just the background service, without the app:
+						{t("settings.localRuntime.lmStudioHeadlessHint")}
 					</span>
 					<CopyableCommand
 						command={
@@ -167,12 +183,16 @@ function LmStudioInstallSteps({ platform }: { platform: string }) {
 				</div>
 			</li>
 			<li>
-				<span className="text-foreground">Open LM Studio once.</span> After
-				that, Cline can start it for you.
+				<span className="text-foreground">
+					{t("settings.localRuntime.lmStudioStep2Title")}
+				</span>{" "}
+				{t("settings.localRuntime.lmStudioStep2Body")}
 			</li>
 			<li>
-				<span className="text-foreground">Come back here.</span> This page
-				notices LM Studio on its own, then you can download a model.
+				<span className="text-foreground">
+					{t("settings.localRuntime.comeBackTitle")}
+				</span>{" "}
+				{t("settings.localRuntime.comeBackBodyLmStudio")}
 			</li>
 		</ol>
 	);
@@ -191,6 +211,7 @@ export function LocalRuntimeSetup({
 	onRefresh: () => void;
 	onStart: () => Promise<void>;
 }) {
+	const { t } = useTranslation();
 	const [starting, setStarting] = useState(false);
 	const [startError, setStartError] = useState<string>();
 	const { name, defaultBaseUrl } = LOCAL_RUNTIMES[runtime];
@@ -198,7 +219,7 @@ export function LocalRuntimeSetup({
 	if (!status) {
 		return (
 			<StatusLine onRefresh={onRefresh} refreshing={refreshing} tone="pending">
-				Checking for {name}…
+				{t("settings.localRuntime.checking", { runtime: name })}
 			</StatusLine>
 		);
 	}
@@ -211,11 +232,10 @@ export function LocalRuntimeSetup({
 		return (
 			<div className="flex flex-col gap-2">
 				<StatusLine onRefresh={onRefresh} refreshing={refreshing} tone="error">
-					Can't reach {name} at {url}
+					{t("settings.localRuntime.cantReach", { runtime: name, url })}
 				</StatusLine>
 				<p className="text-sm text-muted-foreground">
-					Make sure the server is running and reachable from this computer, or
-					change the URL under Provider → BYOK → {name}.
+					{t("settings.localRuntime.fixServerHint", { runtime: name })}
 				</p>
 			</div>
 		);
@@ -236,11 +256,10 @@ export function LocalRuntimeSetup({
 		return (
 			<div className="flex flex-col gap-3 rounded-lg border bg-card px-4 py-3">
 				<StatusLine onRefresh={onRefresh} refreshing={refreshing} tone="error">
-					{name} is installed but not running
+					{t("settings.localRuntime.installedNotRunning", { runtime: name })}
 				</StatusLine>
 				<p className="text-sm text-muted-foreground">
-					Start it to download and run models. It keeps running in the
-					background after you close Cline.
+					{t("settings.localRuntime.startHint")}
 				</p>
 				<div>
 					<Button
@@ -250,7 +269,9 @@ export function LocalRuntimeSetup({
 						type="button"
 					>
 						{starting ? <Loader2 className="animate-spin" /> : <Play />}
-						{starting ? `Starting ${name}…` : `Start ${name}`}
+						{starting
+							? t("settings.localRuntime.starting", { runtime: name })
+							: t("settings.localRuntime.start", { runtime: name })}
 					</Button>
 				</div>
 				{startError ? (
@@ -265,7 +286,7 @@ export function LocalRuntimeSetup({
 	return (
 		<div className="flex flex-col gap-3 rounded-lg border bg-card px-4 py-3">
 			<StatusLine onRefresh={onRefresh} refreshing={refreshing} tone="error">
-				{name} isn't installed
+				{t("settings.localRuntime.notInstalled", { runtime: name })}
 			</StatusLine>
 			{runtime === "ollama" ? (
 				<OllamaInstallSteps platform={status.hardware.platform} />
