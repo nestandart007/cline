@@ -9,6 +9,7 @@ import {
 import { Switch } from "@cline/ui";
 import { Circle, Eye, EyeOff, RefreshCw, Search } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -30,6 +31,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { desktopClient } from "@/lib/desktop-client";
+import i18n from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { PageFrame, PageHeader } from "../page-layout";
 
@@ -54,23 +56,6 @@ type PendingAction = {
 	channelId: string;
 	type: "connecting" | "disconnecting";
 };
-
-const CHANNEL_COLORS: Record<string, string> = {
-	discord: "#5865F2",
-	gchat: "#4285F4",
-	linear: "#5E6AD2",
-	slack: "#4A154B",
-	telegram: "#229ED9",
-	whatsapp: "#25D366",
-};
-
-function channelColor(channel: ConnectorChannel): string {
-	return CHANNEL_COLORS[channel.id] ?? "#64748B";
-}
-
-function channelLetter(channel: ConnectorChannel): string {
-	return channel.name.trim().charAt(0).toUpperCase() || "?";
-}
 
 function connectorIdentity(connector: ActiveConnectorRecord): string {
 	if (connector.botUsername) {
@@ -169,7 +154,9 @@ function validateDraft(
 	const values = resolvedFieldValues(channel, draft);
 	for (const field of visibleFieldsForChannel(channel, draft)) {
 		if (field.required && !values[field.flag]?.trim()) {
-			return `${field.label} is required`;
+			return i18n.t("settings.channels.fieldRequired", {
+				label: field.label,
+			});
 		}
 	}
 	if (draft.securityEnabled && channel.security) {
@@ -192,8 +179,8 @@ function fieldDescription(
 		return field.requiredMessage;
 	}
 	return field.required
-		? "Required to connect this channel."
-		: "Optional channel setting.";
+		? i18n.t("settings.channels.fieldDescriptionRequired")
+		: i18n.t("settings.channels.fieldDescriptionOptional");
 }
 
 function fieldDomId(
@@ -231,6 +218,7 @@ function CredentialField({
 	value: string;
 }) {
 	const [revealed, setRevealed] = useState(false);
+	const { t } = useTranslation();
 	const descriptionId = `${id}-description`;
 
 	useEffect(() => {
@@ -242,7 +230,7 @@ function CredentialField({
 	const revealButton = (className: string) =>
 		secret ? (
 			<button
-				aria-label={`${revealed ? "Hide" : "Show"} ${label}`}
+				aria-label={`${t(revealed ? "settings.channels.hide" : "settings.channels.show")} ${label}`}
 				className={cn(
 					"absolute right-2 rounded p-0.5 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
 					className,
@@ -356,6 +344,7 @@ export function ChannelsContent({
 	/** Invoked whenever the connector list is (re)loaded or mutated. */
 	onInventoryChanged?: () => void;
 } = {}) {
+	const { t } = useTranslation();
 	const [channels, setChannels] = useState<ConnectorChannel[]>([]);
 	const [activeConnectors, setActiveConnectors] = useState<
 		ActiveConnectorRecord[]
@@ -583,11 +572,11 @@ export function ChannelsContent({
 
 	const refreshButton = (
 		<Button
-			aria-label="Refresh channels"
+			aria-label={t("settings.channels.refreshAriaLabel")}
 			disabled={isBusy}
 			onClick={() => void refreshChannels()}
 			size="sm"
-			title="Refresh channels"
+			title={t("settings.channels.refreshAriaLabel")}
 			variant="outline"
 		>
 			<RefreshCw className={cn("size-4", isLoading && "animate-spin")} />
@@ -599,19 +588,18 @@ export function ChannelsContent({
 			{chrome === "page" ? (
 				<PageHeader
 					actions={refreshButton}
-					description="Connect messaging platforms so you can chat with Cline anywhere. Click on a channel name to view or edit its configuration."
+					description={t("settings.channels.description")}
 					meta={
 						<span className="rounded-md border border-border bg-background px-2 py-0.5 text-xs text-muted-foreground">
 							cline connect
 						</span>
 					}
-					title="Channels"
+					title={t("settings.channels.title")}
 				/>
 			) : (
 				<div className="mb-4 flex items-center justify-between gap-3">
 					<p className="text-sm text-muted-foreground">
-						Connect messaging platforms so you can chat with Cline anywhere.
-						Click on a channel name to view or edit its configuration.
+						{t("settings.channels.description")}
 					</p>
 					{refreshButton}
 				</div>
@@ -622,21 +610,21 @@ export function ChannelsContent({
 					className="mb-4 rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive"
 					role="alert"
 				>
-					Failed to load channels: {catalogError}
+					{t("settings.channels.loadFailed")} {catalogError}
 				</div>
 			) : null}
 
 			<div className="mb-5 flex items-center gap-2 rounded-lg border border-border bg-input px-3 py-2">
 				<Search aria-hidden="true" className="size-4 text-muted-foreground" />
 				<label className="sr-only" htmlFor="channel-search">
-					Search channels
+					{t("settings.channels.searchLabel")}
 				</label>
 				<input
 					autoComplete="off"
 					className="flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
 					id="channel-search"
 					onChange={(event) => setQuery(event.target.value)}
-					placeholder="Search channels..."
+					placeholder={t("settings.channels.searchPlaceholder")}
 					type="search"
 					value={query}
 				/>
@@ -645,14 +633,16 @@ export function ChannelsContent({
 			<div className="flex flex-col gap-2">
 				{isLoading && channels.length === 0 ? (
 					<div className="rounded-lg border border-dashed border-border px-4 py-10 text-center">
-						<p className="text-sm text-muted-foreground">Loading channels...</p>
+						<p className="text-sm text-muted-foreground">
+							{t("settings.channels.loading")}
+						</p>
 					</div>
 				) : null}
 
 				{!isLoading && channels.length === 0 && !catalogError ? (
 					<div className="rounded-lg border border-dashed border-border px-4 py-10 text-center">
 						<p className="text-sm text-muted-foreground">
-							No connector channels are available.
+							{t("settings.channels.empty")}
 						</p>
 					</div>
 				) : null}
@@ -715,7 +705,9 @@ export function ChannelsContent({
 								</button>
 								<Switch
 									aria-busy={pendingType !== undefined}
-									aria-label={`${channel.name} connection`}
+									aria-label={t("settings.channels.connectionAriaLabel", {
+										name: channel.name,
+									})}
 									checked={isConnected}
 									className="mr-4"
 									disabled={isBusy}
@@ -752,10 +744,9 @@ export function ChannelsContent({
 									{activeForChannel.length > 0 ? (
 										<div className="mb-4 rounded-lg border border-border bg-background px-4 py-3">
 											<p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-												Active{" "}
-												{activeForChannel.length === 1
-													? "connection"
-													: "connections"}
+												{t("settings.channels.activeConnection", {
+													count: activeForChannel.length,
+												})}
 											</p>
 											<div className="flex flex-col gap-2">
 												{activeForChannel.map((connector) => (
@@ -825,7 +816,7 @@ export function ChannelsContent({
 														className="text-sm font-medium text-foreground"
 														htmlFor={`channel-${channel.id}-security-toggle`}
 													>
-														Restrict access
+														{t("settings.channels.restrictAccess")}
 													</label>
 													<p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
 														{channel.security.prompt}
@@ -885,14 +876,18 @@ export function ChannelsContent({
 												}}
 												type="button"
 											>
-												{isConnected ? "Reset" : "Close"}
+												{isConnected
+													? t("settings.channels.reset")
+													: t("settings.channels.close")}
 											</button>
 											<button
 												className="rounded-lg bg-primary px-3.5 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:pointer-events-none disabled:opacity-50"
 												disabled={isBusy}
 												type="submit"
 											>
-												{pendingType === "connecting" ? "Saving..." : "Save"}
+												{pendingType === "connecting"
+													? t("settings.channels.saving")
+													: t("settings.channels.save")}
 											</button>
 										</div>
 									</div>
@@ -905,7 +900,7 @@ export function ChannelsContent({
 				{!isLoading && channels.length > 0 && filteredChannels.length === 0 ? (
 					<div className="rounded-lg border border-dashed border-border px-4 py-10 text-center">
 						<p className="text-sm text-muted-foreground">
-							No channels match &ldquo;{query}&rdquo;.
+							{t("settings.channels.noMatch", { query })}
 						</p>
 					</div>
 				) : null}
@@ -922,19 +917,24 @@ export function ChannelsContent({
 				<AlertDialogContent>
 					<AlertDialogHeader>
 						<AlertDialogTitle>
-							Reset {disconnectTarget?.name ?? "channel"}?
+							{t("settings.channels.resetTitle", {
+								name:
+									disconnectTarget?.name ??
+									t("settings.channels.channelFallback"),
+							})}
 						</AlertDialogTitle>
 						<AlertDialogDescription>
-							This stops{" "}
-							{disconnectTargetConnectors.length === 1
-								? `the active ${disconnectTarget?.name ?? "channel"} connector`
-								: `all ${disconnectTargetConnectors.length} active ${disconnectTarget?.name ?? "channel"} connectors`}
-							. You will need to save its credentials to connect it again.
+							{t("settings.channels.resetDescription", {
+								count: disconnectTargetConnectors.length,
+								name:
+									disconnectTarget?.name ??
+									t("settings.channels.channelFallback"),
+							})}
 						</AlertDialogDescription>
 					</AlertDialogHeader>
 					<AlertDialogFooter>
 						<AlertDialogCancel disabled={pendingAction !== null}>
-							Cancel
+							{t("settings.channels.cancel")}{" "}
 						</AlertDialogCancel>
 						<AlertDialogAction
 							className={buttonVariants({ variant: "destructive" })}
@@ -945,7 +945,7 @@ export function ChannelsContent({
 								}
 							}}
 						>
-							Reset
+							{t("settings.channels.reset")}
 						</AlertDialogAction>
 					</AlertDialogFooter>
 				</AlertDialogContent>
