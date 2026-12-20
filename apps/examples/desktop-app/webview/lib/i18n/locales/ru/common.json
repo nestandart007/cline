@@ -490,6 +490,30 @@
 			"createItem": "Создать пулл-реквест",
 			"copyBranchName": "Копировать имя ветки",
 			"refreshStatus": "Обновить статус"
+		},
+		"sourceControlColumn": {
+			"notAGitRepository": "Это не git-репозиторий",
+			"initializeOne": "Инициализируйте его, чтобы отслеживать изменения здесь.",
+			"readingRepository": "Чтение репозитория...",
+			"unstageAll": "Убрать всё из индекса",
+			"stagedChanges": "Подготовленные изменения",
+			"unstageFile": "Убрать из индекса: {{path}}",
+			"discardAllChanges": "Отменить все изменения",
+			"stageAll": "Добавить всё в индекс",
+			"noChangesWorkingTree": "Нет изменений в рабочем дереве",
+			"changes": "Изменения",
+			"discardChangesTo": "Отменить изменения в {{path}}",
+			"stageFile": "Добавить в индекс: {{path}}",
+			"noCommitsYet": "Коммитов пока нет",
+			"recentCommits": "Последние коммиты",
+			"loadingFiles": "Загрузка файлов...",
+			"noFileChanges": "Нет изменений файлов",
+			"aheadBehind": "Опережает на {{ahead}}, отстаёт на {{behind}}",
+			"noUpstreamBranch": "Нет связанной ветки (upstream)",
+			"detached": "detached",
+			"pushed": "Отправлен",
+			"notPushed": "Не отправлен",
+			"changedInSession": "Изменено в этой сессии"
 		}
 	}
 }

@@ -478,6 +478,30 @@
 			"createItem": "Create pull request",
 			"copyBranchName": "Copy branch name",
 			"refreshStatus": "Refresh status"
+		},
+		"sourceControlColumn": {
+			"notAGitRepository": "Not a git repository",
+			"initializeOne": "Initialize one to track changes here.",
+			"readingRepository": "Reading repository...",
+			"unstageAll": "Unstage all",
+			"stagedChanges": "Staged changes",
+			"unstageFile": "Unstage {{path}}",
+			"discardAllChanges": "Discard all changes",
+			"stageAll": "Stage all",
+			"noChangesWorkingTree": "No changes in the working tree",
+			"changes": "Changes",
+			"discardChangesTo": "Discard changes to {{path}}",
+			"stageFile": "Stage {{path}}",
+			"noCommitsYet": "No commits yet",
+			"recentCommits": "Recent commits",
+			"loadingFiles": "Loading files...",
+			"noFileChanges": "No file changes",
+			"aheadBehind": "{{ahead}} ahead, {{behind}} behind upstream",
+			"noUpstreamBranch": "No upstream branch",
+			"detached": "detached",
+			"pushed": "Pushed",
+			"notPushed": "Not pushed",
+			"changedInSession": "Changed in this session"
 		}
 	}
 }
