@@ -91,20 +91,27 @@ export interface CompileCliBinaryOptions {
 	autoloadLaunchDirectoryConfig?: boolean;
 }
 
+/** True when `value` contains any non-ASCII code point (e.g. a Cyrillic path). */
+function hasNonAscii(value: string): boolean {
+	return [...value].some((char) => (char.codePointAt(0) ?? 0) > 0x7f);
+}
+
 /**
  * Bun's comptime compile on Windows fails with ENOENT ("failed to copy bun
- * executable into temporary file") when the build cwd contains non-ASCII
- * characters, which breaks cross-compiles for other targets while same-target
- * compiles may still succeed. Keep the scratch dir on the repo's drive (see
- * the note at the call site), but relocate it under an ASCII directory of that
- * drive when the repo path itself is not ASCII (e.g. a Cyrillic user profile).
+ * executable into temporary file") when the path of the bun executable running
+ * the build (`process.execPath`) is not ASCII. Bun converts that path from
+ * WTF-8 to UTF-16 for `CopyFileW`, and the conversion mis-terminates on
+ * multi-byte characters, so `CopyFileW` reads garbage past the real name and
+ * reports the template as missing. This bites `bun run <package-script>` under
+ * a non-ASCII `%TEMP%` (e.g. a Cyrillic user profile): bun prepends a
+ * `%TEMP%\bun-node-*` shim directory to PATH, so a nested `bun` runs from the
+ * shim and its execPath is non-ASCII. Keep the scratch dir on the repo's drive
+ * (see the note at the call site), but relocate it under an ASCII directory of
+ * that drive when the repo path itself is not ASCII.
  */
 function windowsScratchRoot(repoDir: string): string {
 	const repoCache = join(repoDir, "node_modules/.cache");
-	const hasNonAscii = [...repoCache].some(
-		(char) => (char.codePointAt(0) ?? 0) > 0x7f,
-	);
-	if (!hasNonAscii) {
+	if (!hasNonAscii(repoCache)) {
 		return repoCache;
 	}
 	const driveRoot = `${resolve(repoDir).slice(0, 2)}\\`;
@@ -124,6 +131,85 @@ function windowsScratchRoot(repoDir: string): string {
 		}
 	}
 	return repoCache;
+}
+
+/** Normalized outcome of a Bun.build compile, serializable across processes. */
+interface CompileOutcome {
+	success: boolean;
+	logs: string[];
+	inputs: string[];
+}
+
+function normalizeBuildOutcome(
+	result: Awaited<ReturnType<typeof Bun.build>>,
+): CompileOutcome {
+	const logs: string[] = [];
+	for (const log of result.logs ?? []) {
+		logs.push(String(log));
+	}
+	return {
+		success: result.success,
+		logs,
+		inputs: result.success ? Object.keys(result.metafile?.inputs ?? {}) : [],
+	};
+}
+
+/**
+ * Child script run by an ASCII-path bun copy to perform the compile when the
+ * parent's execPath is non-ASCII (see `compileViaAsciiBun`). It reads the
+ * Bun.build options from a JSON file and writes the normalized outcome back to
+ * JSON. Kept free of template literals so it can live in a plain string.
+ */
+const ASCII_BUN_COMPILE_CHILD = `const optsPath = process.argv[2];
+const resPath = process.argv[3];
+let payload;
+try {
+\tconst options = JSON.parse(await Bun.file(optsPath).text());
+\tconst result = await Bun.build(options);
+\tconst logs = [];
+\tfor (const log of result.logs ?? []) {
+\t\tlogs.push(String(log));
+\t}
+\tpayload = {
+\t\tsuccess: result.success,
+\t\tlogs,
+\t\tinputs: result.success ? Object.keys(result.metafile?.inputs ?? {}) : [],
+\t};
+} catch (error) {
+\tpayload = { success: false, logs: [String(error)], inputs: [] };
+}
+await Bun.write(resPath, JSON.stringify(payload));
+process.exit(payload.success ? 0 : 1);
+`;
+
+/**
+ * Windows workaround for the non-ASCII execPath comptime bug: copy the running
+ * bun executable to an ASCII path and run the compile in a child bun whose
+ * execPath is ASCII, so Bun's `CopyFileW` of the template succeeds. The
+ * Bun.build options travel via a JSON file because the compile must run in the
+ * child process.
+ */
+async function compileViaAsciiBun(
+	options: Record<string, unknown>,
+	tmpDir: string,
+	scratchRoot: string,
+): Promise<CompileOutcome> {
+	const asciiBun = join(scratchRoot, `bun-${Bun.version}.exe`);
+	if (!existsSync(asciiBun)) {
+		copyFileSync(process.execPath, asciiBun);
+	}
+	const optionsFile = join(tmpDir, "compile-options.json");
+	const resultFile = join(tmpDir, "compile-result.json");
+	const childScript = join(tmpDir, "compile-child.ts");
+	writeFileSync(optionsFile, JSON.stringify(options));
+	writeFileSync(childScript, ASCII_BUN_COMPILE_CHILD);
+	const child = Bun.spawn([asciiBun, childScript, optionsFile, resultFile], {
+		cwd: scratchRoot,
+		stdout: "inherit",
+		stderr: "inherit",
+	});
+	await child.exited;
+	return JSON.parse(await Bun.file(resultFile).text()) as CompileOutcome;
 }
 
 /**
@@ -162,11 +248,10 @@ export async function compileCliBinary(
 
 	const previousCwd = process.cwd();
 	process.chdir(scratchRoot);
-	let result: Awaited<ReturnType<typeof Bun.build>>;
 	let bundleInputs: string[];
 	try {
 		const autoload = input.autoloadLaunchDirectoryConfig === true;
-		result = await Bun.build({
+		const buildOptions = {
 			entrypoints: [entrypoint, parserWorker],
 			root: rootDir,
 			splitting: true,
@@ -195,17 +280,22 @@ export async function compileCliBinary(
 				...buildInlinedEnvDefines(),
 			},
 			throw: false,
-		});
-		if (!result.success) {
-			for (const log of result.logs) {
+		};
+		// On Windows a non-ASCII execPath (the %TEMP% bun-node shim under a
+		// Cyrillic profile) makes Bun's comptime CopyFileW fail with ENOENT, so
+		// run the compile through an ASCII-path bun copy instead.
+		const outcome =
+			process.platform === "win32" && hasNonAscii(process.execPath)
+				? await compileViaAsciiBun(buildOptions, tmpDir, scratchRoot)
+				: normalizeBuildOutcome(await Bun.build(buildOptions));
+		if (!outcome.success) {
+			for (const log of outcome.logs) {
 				console.error(log);
 			}
 			throw new Error(`CLI build failed for ${input.bunTarget}`);
 		}
 		// Metafile paths are relative to the build cwd, which is scratchRoot here.
-		bundleInputs = Object.keys(result.metafile?.inputs ?? {}).map((file) =>
-			resolve(file),
-		);
+		bundleInputs = outcome.inputs.map((file) => resolve(file));
 		const realEntrypoint = realpathSync.native(entrypoint);
 		if (
 			!bundleInputs.some(
