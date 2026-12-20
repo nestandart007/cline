@@ -792,5 +792,94 @@
 			"restarting": "Restarting...",
 			"restart": "Restart now"
 		}
+	},
+	"onboarding": {
+		"skip": "Skip",
+		"startBuilding": "Start building",
+		"welcome": {
+			"tagline": "Build software your way",
+			"description": "Cline is an AI coding agent. It reads your code, edits files, runs commands, and works through tasks with you — in any project on your machine.",
+			"getStarted": "Get started",
+			"footer": "Takes less than a minute. Everything can be changed later in Settings."
+		},
+		"connect": {
+			"back": "Back",
+			"title": "Set up Cline",
+			"description": "Choose how Cline connects to models. You can add more providers anytime in Settings.",
+			"recommended": "Recommended",
+			"signInWithCline": "Sign in with Cline",
+			"signInToCline": "Sign in to Cline",
+			"useExistingAccount": "Use your existing Cline account",
+			"benefitPromotions": "Regular free model promotions",
+			"benefitClinePass": "Subscribe to ClinePass for generous usage across the best open weights models like DeepSeek, Kimi, and GLM",
+			"benefitNoApiKey": "No API key needed",
+			"signedInAs": "Signed in as ",
+			"chooseAnotherProvider": "Choose another provider to continue.",
+			"continue": "Continue",
+			"waitingForBrowser": "Waiting for browser...",
+			"signIn": "Sign in",
+			"cancel": "Cancel",
+			"signUp": "Sign up",
+			"confirmCode": "Confirm this code in your browser: ",
+			"signInFailed": "Sign in failed: {{error}}",
+			"useClineApiKey": "Use a Cline API key",
+			"clineApiKey": "Cline API key",
+			"connecting": "Connecting...",
+			"connect": "Connect",
+			"findYourKey": "Find your key",
+			"saveKeyFailed": "Failed to save API key: {{error}}",
+			"localModel": "Run local model",
+			"localModelDescription": "An open model runs on your own hardware with Ollama or LM Studio. Free, no account, and your code stays on this machine.",
+			"chooseLocalModel": "Choose a local model",
+			"apiKey": "Use your own API key",
+			"apiKeyDescription": "Anthropic, OpenAI, OpenRouter, and more.",
+			"loadProvidersFailed": "Failed to load providers: {{error}}",
+			"provider": "Provider",
+			"loadingProviders": "Loading providers...",
+			"chooseProvider": "Choose a provider",
+			"apiKeyPlaceholder": "API key",
+			"providerApiKeyPlaceholder": "{{provider}} API key",
+			"getApiKey": "Get a {{provider}} API key",
+			"saveProviderFailed": "Failed to save provider: {{error}}",
+			"skip": "Skip"
+		},
+		"import": {
+			"checking": "Checking for session history from other tools…",
+			"title": "Bring your history with you",
+			"importedDescription": "Your sessions are in Cline's history now. You can import more anytime from the Sessions page.",
+			"foundSessions_one": "Cline found {{count}} session from {{tools}} on this machine. Import them to keep your past conversations — and continue them here.",
+			"foundSessions_other": "Cline found {{count}} sessions from {{tools}} on this machine. Import them to keep your past conversations — and continue them here.",
+			"andSeparator": " and ",
+			"chooseSessions": "Choose sessions to import",
+			"skipForNow": "Skip for now"
+		},
+		"modelsSummary": {
+			"freeModels": "Free models",
+			"freeModelsDescription": "Try with limited usage at no cost.",
+			"clinePassDescription": "Generous usage across the best open weights models like DeepSeek, Kimi, and GLM.",
+			"getClinePass": "Get ClinePass"
+		},
+		"done": {
+			"title": "You're all set",
+			"providerConnected": "{{provider}} is connected.",
+			"accountConnected": "Your Cline account is connected."
+		},
+		"github": {
+			"checkingAriaLabel": "Checking GitHub connection",
+			"title": "Connect GitHub",
+			"description": "Grant Cline access to your GitHub repositories to supercharge it with real-world context. You can always do this later from your dashboard.",
+			"connected": "Connected",
+			"notConnected": "Not connected",
+			"connect": "Connect GitHub",
+			"finishInstalling": "Finish installing the Cline GitHub App in your browser...",
+			"cancel": "Cancel",
+			"accessibleRepositories": "Accessible repositories",
+			"loadingRepositories": "Loading repositories...",
+			"noRepositories": "No repositories found. You may need to grant access in your GitHub App settings.",
+			"continue": "Continue",
+			"skipForNow": "Skip for now",
+			"sessionEnded": "Your Cline account session ended. Sign in again to connect GitHub.",
+			"connectFailed": "Failed to start the GitHub connection: {{reason}}"
+		}
 	}
 }

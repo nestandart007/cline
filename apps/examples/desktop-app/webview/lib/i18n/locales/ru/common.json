@@ -816,5 +816,96 @@
 			"restarting": "Перезапуск...",
 			"restart": "Перезапустить сейчас"
 		}
+	},
+	"onboarding": {
+		"skip": "Пропустить",
+		"startBuilding": "Начать работу",
+		"welcome": {
+			"tagline": "Создавайте ПО так, как хотите именно вы",
+			"description": "Cline — это ИИ-агент для написания кода. Он читает ваш код, редактирует файлы, выполняет команды и работает над задачами вместе с вами — в любом проекте на вашей машине.",
+			"getStarted": "Начать",
+			"footer": "Займёт меньше минуты. Всё можно изменить позже в настройках."
+		},
+		"connect": {
+			"back": "Назад",
+			"title": "Настройка Cline",
+			"description": "Выберите, как Cline подключается к моделям. Добавить провайдеров можно в любое время в настройках.",
+			"recommended": "Рекомендуется",
+			"signInWithCline": "Войти через Cline",
+			"signInToCline": "Войти в аккаунт Cline",
+			"useExistingAccount": "Используйте свой существующий аккаунт Cline",
+			"benefitPromotions": "Регулярные акции с бесплатными моделями",
+			"benefitClinePass": "Подписка ClinePass со щедрыми лимитами на лучшие открытые модели вроде DeepSeek, Kimi и GLM",
+			"benefitNoApiKey": "API-ключ не нужен",
+			"signedInAs": "Вы вошли как ",
+			"chooseAnotherProvider": "Выберите другого провайдера, чтобы продолжить.",
+			"continue": "Продолжить",
+			"waitingForBrowser": "Ожидание браузера...",
+			"signIn": "Войти",
+			"cancel": "Отмена",
+			"signUp": "Регистрация",
+			"confirmCode": "Подтвердите этот код в браузере: ",
+			"signInFailed": "Не удалось войти: {{error}}",
+			"useClineApiKey": "Использовать API-ключ Cline",
+			"clineApiKey": "API-ключ Cline",
+			"connecting": "Подключение...",
+			"connect": "Подключить",
+			"findYourKey": "Где найти ключ",
+			"saveKeyFailed": "Не удалось сохранить API-ключ: {{error}}",
+			"localModel": "Запускать локальную модель",
+			"localModelDescription": "Открытая модель работает на вашем железе через Ollama или LM Studio. Бесплатно, без аккаунта, и код остаётся на этом компьютере.",
+			"chooseLocalModel": "Выбрать локальную модель",
+			"apiKey": "Свой API-ключ",
+			"apiKeyDescription": "Anthropic, OpenAI, OpenRouter и другие.",
+			"loadProvidersFailed": "Не удалось загрузить провайдеров: {{error}}",
+			"provider": "Провайдер",
+			"loadingProviders": "Загрузка провайдеров...",
+			"chooseProvider": "Выберите провайдера",
+			"apiKeyPlaceholder": "API-ключ",
+			"providerApiKeyPlaceholder": "API-ключ {{provider}}",
+			"getApiKey": "Получить API-ключ {{provider}}",
+			"saveProviderFailed": "Не удалось сохранить провайдера: {{error}}",
+			"skip": "Пропустить"
+		},
+		"import": {
+			"checking": "Проверка истории сессий из других инструментов…",
+			"title": "Перенесите свою историю",
+			"importedDescription": "Теперь ваши сессии в истории Cline. Импортировать ещё можно в любое время на странице «Сессии».",
+			"foundSessions_one": "Cline нашёл {{count}} сессию из {{tools}} на этом компьютере. Импортируйте их, чтобы сохранить прошлые диалоги — и продолжить их здесь.",
+			"foundSessions_few": "Cline нашёл {{count}} сессии из {{tools}} на этом компьютере. Импортируйте их, чтобы сохранить прошлые диалоги — и продолжить их здесь.",
+			"foundSessions_many": "Cline нашёл {{count}} сессий из {{tools}} на этом компьютере. Импортируйте их, чтобы сохранить прошлые диалоги — и продолжить их здесь.",
+			"foundSessions_other": "Cline нашёл {{count}} сессий из {{tools}} на этом компьютере. Импортируйте их, чтобы сохранить прошлые диалоги — и продолжить их здесь.",
+			"andSeparator": " и ",
+			"chooseSessions": "Выбрать сессии для импорта",
+			"skipForNow": "Пропустить"
+		},
+		"modelsSummary": {
+			"freeModels": "Бесплатные модели",
+			"freeModelsDescription": "Попробуйте с ограниченными лимитами бесплатно.",
+			"clinePassDescription": "Щедрые лимиты на лучшие открытые модели вроде DeepSeek, Kimi и GLM.",
+			"getClinePass": "Получить ClinePass"
+		},
+		"done": {
+			"title": "Всё готово",
+			"providerConnected": "{{provider}} подключён.",
+			"accountConnected": "Ваш аккаунт Cline подключён."
+		},
+		"github": {
+			"checkingAriaLabel": "Проверка подключения к GitHub",
+			"title": "Подключить GitHub",
+			"description": "Дайте Cline доступ к вашим репозиториям GitHub, чтобы обогатить его реальным контекстом. Сделать это можно и позже в личном кабинете.",
+			"connected": "Подключено",
+			"notConnected": "Не подключено",
+			"connect": "Подключить GitHub",
+			"finishInstalling": "Завершите установку GitHub App от Cline в браузере...",
+			"cancel": "Отмена",
+			"accessibleRepositories": "Доступные репозитории",
+			"loadingRepositories": "Загрузка репозиторий...",
+			"noRepositories": "Репозитории не найдены. Возможно, нужно предоставить доступ в настройках GitHub App.",
+			"continue": "Продолжить",
+			"skipForNow": "Пропустить",
+			"sessionEnded": "Сессия вашего аккаунта Cline завершилась. Войдите снова, чтобы подключить GitHub.",
+			"connectFailed": "Не удалось начать подключение к GitHub: {{reason}}"
+		}
 	}
 }
