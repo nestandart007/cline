@@ -7,6 +7,7 @@ import {
 	readFileSync,
 	realpathSync,
 	rmSync,
+	writeFileSync,
 } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { $ } from "bun";
@@ -91,6 +92,41 @@ export interface CompileCliBinaryOptions {
 }
 
 /**
+ * Bun's comptime compile on Windows fails with ENOENT ("failed to copy bun
+ * executable into temporary file") when the build cwd contains non-ASCII
+ * characters, which breaks cross-compiles for other targets while same-target
+ * compiles may still succeed. Keep the scratch dir on the repo's drive (see
+ * the note at the call site), but relocate it under an ASCII directory of that
+ * drive when the repo path itself is not ASCII (e.g. a Cyrillic user profile).
+ */
+function windowsScratchRoot(repoDir: string): string {
+	const repoCache = join(repoDir, "node_modules/.cache");
+	const hasNonAscii = [...repoCache].some(
+		(char) => (char.codePointAt(0) ?? 0) > 0x7f,
+	);
+	if (!hasNonAscii) {
+		return repoCache;
+	}
+	const driveRoot = `${resolve(repoDir).slice(0, 2)}\\`;
+	const candidates = [
+		join(driveRoot, "Users", "Public", "bun-build-cache"),
+		join(driveRoot, "bun-build-cache"),
+	];
+	for (const candidate of candidates) {
+		try {
+			mkdirSync(candidate, { recursive: true });
+			const probe = join(candidate, ".write-probe");
+			writeFileSync(probe, "");
+			rmSync(probe, { force: true });
+			return candidate;
+		} catch {
+			// Not writable; try the next candidate.
+		}
+	}
+	return repoCache;
+}
+
+/**
  * Compiles the CLI entrypoint into one self-contained executable. Returns the
  * bundled source files, which the caller lists in the third-party notices.
  */
@@ -114,9 +150,7 @@ export async function compileCliBinary(
 	// to D: while %TEMP% is on C:).
 	const entrypoint = join(cliDir, "src/index.ts");
 	const scratchRoot =
-		process.platform === "win32"
-			? join(rootDir, "node_modules/.cache")
-			: "/tmp";
+		process.platform === "win32" ? windowsScratchRoot(rootDir) : "/tmp";
 	mkdirSync(scratchRoot, { recursive: true });
 	const tmpDir = mkdtempSync(
 		join(scratchRoot, `cline-build-${input.bunTarget}-`),
