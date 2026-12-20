@@ -540,6 +540,29 @@
 			"discardDescriptionWithUntracked": "Modified files revert to their last committed contents and untracked files are deleted. This cannot be undone.",
 			"discardDescription": "The files revert to their last committed contents. This cannot be undone.",
 			"cancel": "Cancel"
+		},
+		"chatMessages": {
+			"agentConversation": "Agent conversation",
+			"couldNotSubmitDecision": "Could not submit decision.",
+			"couldNotSubmitAnswer": "Could not submit answer.",
+			"copyFailed": "Copy failed",
+			"copyFailedDescription": "The message could not be copied to the clipboard.",
+			"couldNotRestoreCheckpoint": "Could not restore checkpoint.",
+			"couldNotRestartFromMessage": "Could not restart from this message.",
+			"couldNotForkSession": "Could not fork session.",
+			"thinking": "Thinking...",
+			"switchingSession": "Switching session...",
+			"loadingSession": "Loading session...",
+			"reconnectingChat": "Reconnecting chat...",
+			"chatBackendUnavailable": "Chat backend unavailable",
+			"connectingChat": "Connecting chat...",
+			"revertTitle": "Revert to this checkpoint?",
+			"revertDescription": "Workspace files and conversation history after this point will be discarded. This cannot be undone.",
+			"revert": "Revert",
+			"editRestartTitle": "Edit and restart from here?",
+			"editRestartDescription": "This creates a new session and restores the workspace to its checkpoint before placing this message in the composer. Workspace and conversation changes after this point will be discarded.",
+			"continue": "Continue",
+			"cancel": "Cancel"
 		}
 	}
 }
