@@ -545,7 +545,41 @@
 		"filterByCategory": "Filter by category",
 		"allCategories": "All categories",
 		"loading": "Loading marketplace...",
-		"noResults": "No entries match the current filters."
+		"noResults": "No entries match the current filters.",
+		"title": "Marketplace",
+		"featured": "Featured",
+		"clear": "Clear",
+		"browse": "Browse",
+		"collapse": "Collapse",
+		"expand": "Expand",
+		"environmentSetupNeeded": "Environment setup needed",
+		"envSetupHint": "Add these values to your Cline/plugin environment after install.",
+		"requiresSetupAfterInstall": "Requires setup after install",
+		"checkingInstalledStatus": "Checking installed status...",
+		"setupInstructions": "Marketplace setup instructions",
+		"setupInstructionsNamed": "Marketplace setup instructions ({{name}})",
+		"pages": {
+			"mcp": {
+				"description": "Install Model Context Protocol servers into this CLI environment.",
+				"emptyInstalled": "No MCP servers installed. Browse the marketplace or add a server manually.",
+				"emptyCatalog": "No MCP servers match the current filters."
+			},
+			"skill": {
+				"description": "Install skills globally for Cline.",
+				"emptyInstalled": "No skills installed. Browse the marketplace to add one.",
+				"emptyCatalog": "No skills match the current filters."
+			},
+			"plugin": {
+				"description": "Install plugins into this CLI environment.",
+				"emptyInstalled": "No plugins installed. Browse the marketplace to add one.",
+				"emptyCatalog": "No plugins match the current filters."
+			},
+			"directory": {
+				"description": "A curated set of plugins, MCP servers, and skills from the Cline community.",
+				"emptyInstalled": "Nothing installed yet.",
+				"emptyCatalog": "No marketplace entries match the current filters."
+			}
+		}
 	},
 	"chat": {
 		"codeDiff": {
