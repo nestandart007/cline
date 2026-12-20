@@ -10,6 +10,7 @@ import {
 } from "@cline/shared/browser";
 import { ChevronRight, Loader2 } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import {
 	Collapsible,
@@ -26,43 +27,85 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { desktopClient, openExternalUrl } from "@/lib/desktop-client";
+import i18n from "@/lib/i18n";
 
 const MODELFILE_DOCS_URL =
 	"https://github.com/ollama/ollama/blob/main/docs/modelfile.md";
 
 /** Sampling options from Ollama's Modelfile reference, with its documented defaults. */
-const SAMPLING_OPTIONS: { key: string; label: string; fallback: string }[] = [
-	{ key: "temperature", label: "Temperature", fallback: "0.8" },
-	{ key: "top_p", label: "Top P", fallback: "0.9" },
-	{ key: "top_k", label: "Top K", fallback: "40" },
-	{ key: "min_p", label: "Min P", fallback: "0.0" },
-	{ key: "repeat_penalty", label: "Repeat penalty", fallback: "1.1" },
-	{ key: "repeat_last_n", label: "Repeat last N", fallback: "64" },
-	{ key: "num_predict", label: "Max output tokens", fallback: "-1 (no limit)" },
-	{ key: "seed", label: "Seed", fallback: "0 (random)" },
+const SAMPLING_OPTIONS: {
+	key: string;
+	labelKey: string;
+	fallback?: string;
+	fallbackKey?: string;
+}[] = [
+	{
+		key: "temperature",
+		labelKey: "settings.modelDetails.sampling.temperature",
+		fallback: "0.8",
+	},
+	{
+		key: "top_p",
+		labelKey: "settings.modelDetails.sampling.topP",
+		fallback: "0.9",
+	},
+	{
+		key: "top_k",
+		labelKey: "settings.modelDetails.sampling.topK",
+		fallback: "40",
+	},
+	{
+		key: "min_p",
+		labelKey: "settings.modelDetails.sampling.minP",
+		fallback: "0.0",
+	},
+	{
+		key: "repeat_penalty",
+		labelKey: "settings.modelDetails.sampling.repeatPenalty",
+		fallback: "1.1",
+	},
+	{
+		key: "repeat_last_n",
+		labelKey: "settings.modelDetails.sampling.repeatLastN",
+		fallback: "64",
+	},
+	{
+		key: "num_predict",
+		labelKey: "settings.modelDetails.sampling.maxOutputTokens",
+		fallbackKey: "settings.modelDetails.fallbackNoLimit",
+	},
+	{
+		key: "seed",
+		labelKey: "settings.modelDetails.sampling.seed",
+		fallbackKey: "settings.modelDetails.fallbackRandom",
+	},
 ];
 
 /** The LM Studio load settings worth showing, by their REST API name. */
-const LOAD_CONFIG_LABELS: Record<string, string> = {
-	context_length: "Context length",
-	flash_attention: "Flash attention",
-	offload_kv_cache_to_gpu: "KV cache on GPU",
-	eval_batch_size: "Evaluation batch size",
-	parallel: "Parallel requests",
-	num_experts: "Active experts",
-	speculative_draft_model: "Draft model",
+const LOAD_CONFIG_LABEL_KEYS: Record<string, string> = {
+	context_length: "settings.modelDetails.loadConfig.contextLength",
+	flash_attention: "settings.modelDetails.loadConfig.flashAttention",
+	offload_kv_cache_to_gpu: "settings.modelDetails.loadConfig.kvCacheOnGpu",
+	eval_batch_size: "settings.modelDetails.loadConfig.evalBatchSize",
+	parallel: "settings.modelDetails.loadConfig.parallelRequests",
+	num_experts: "settings.modelDetails.loadConfig.activeExperts",
+	speculative_draft_model: "settings.modelDetails.loadConfig.draftModel",
 };
 
 const formatConfigValue = (value: string | number | boolean) =>
-	typeof value === "boolean" ? (value ? "On" : "Off") : value.toLocaleString();
+	typeof value === "boolean"
+		? value
+			? i18n.t("settings.modelDetails.on")
+			: i18n.t("settings.modelDetails.off")
+		: value.toLocaleString();
 
-const CAPABILITY_LABELS: Record<string, string> = {
-	completion: "Chat",
-	tools: "Tool use",
-	thinking: "Thinking",
-	vision: "Vision",
-	insert: "Fill-in-the-middle",
-	embedding: "Embeddings",
+const CAPABILITY_LABEL_KEYS: Record<string, string> = {
+	completion: "settings.modelDetails.capabilities.chat",
+	tools: "settings.modelDetails.capabilities.toolUse",
+	thinking: "settings.modelDetails.capabilities.thinking",
+	vision: "settings.modelDetails.capabilities.vision",
+	insert: "settings.modelDetails.capabilities.fillInTheMiddle",
+	embedding: "settings.modelDetails.capabilities.embeddings",
 };
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -137,7 +180,7 @@ function TextBlock({ title, text }: { title: string; text: string }) {
 }
 
 const formatTokens = (tokens: number) =>
-	tokens > 0 ? `${tokens.toLocaleString()} tokens` : "";
+	tokens > 0 ? i18n.t("settings.modelDetails.tokens", { count: tokens }) : "";
 
 export function LocalModelDetailsDialog({
 	runtime,
@@ -155,6 +198,7 @@ export function LocalModelDetailsDialog({
 	running: LocalModelsStatus["running"][number] | undefined;
 	onOpenChange: (open: boolean) => void;
 }) {
+	const { t } = useTranslation();
 	const [details, setDetails] = useState<LocalModelDetails>();
 	const [error, setError] = useState<string>();
 	const isOllama = runtime === "ollama";
@@ -198,8 +242,9 @@ export function LocalModelDetailsDialog({
 				<DialogHeader>
 					<DialogTitle className="font-mono text-base">{model}</DialogTitle>
 					<DialogDescription>
-						The settings {LOCAL_RUNTIMES[runtime].name} runs this model with.
-						They're read-only for now.
+						{t("settings.modelDetails.description", {
+							runtime: LOCAL_RUNTIMES[runtime].name,
+						})}
 					</DialogDescription>
 				</DialogHeader>
 
@@ -210,139 +255,171 @@ export function LocalModelDetailsDialog({
 				) : !details ? (
 					<div className="flex items-center gap-2 py-8 text-sm text-muted-foreground">
 						<Loader2 className="size-4 animate-spin" />
-						Reading model details…
+						{t("settings.modelDetails.readingDetails")}
 					</div>
 				) : (
 					<div className="flex flex-col gap-6">
-						<Section title="Model">
+						<Section title={t("settings.modelDetails.model")}>
 							<div className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
-								<Fact label="Architecture" value={details.architecture} />
-								<Fact label="Parameters" value={details.parameterSize} />
-								<Fact label="Quantization" value={details.quantization} />
-								<Fact label="Size on disk" value={formatGb(sizeBytes)} />
 								<Fact
-									label="Max context"
+									label={t("settings.modelDetails.architecture")}
+									value={details.architecture}
+								/>
+								<Fact
+									label={t("settings.modelDetails.parameters")}
+									value={details.parameterSize}
+								/>
+								<Fact
+									label={t("settings.modelDetails.quantization")}
+									value={details.quantization}
+								/>
+								<Fact
+									label={t("settings.modelDetails.sizeOnDisk")}
+									value={formatGb(sizeBytes)}
+								/>
+								<Fact
+									label={t("settings.modelDetails.maxContext")}
 									value={formatTokens(details.contextLength)}
 								/>
 								{isOllama ? (
 									<>
 										<Fact
-											label="Embedding size"
+											label={t("settings.modelDetails.embeddingSize")}
 											value={details.embeddingLength || ""}
 										/>
-										<Fact label="Layers" value={details.layers || ""} />
+										<Fact
+											label={t("settings.modelDetails.layers")}
+											value={details.layers || ""}
+										/>
 									</>
 								) : null}
-								<Fact label="Format" value={details.format.toUpperCase()} />
+								<Fact
+									label={t("settings.modelDetails.format")}
+									value={details.format.toUpperCase()}
+								/>
 							</div>
 							{details.capabilities.length > 0 ? (
 								<div className="flex flex-wrap gap-1.5">
 									{details.capabilities.map((capability) => (
 										<Badge key={capability} variant="muted">
-											{CAPABILITY_LABELS[capability] ?? capability}
+											{CAPABILITY_LABEL_KEYS[capability]
+												? t(CAPABILITY_LABEL_KEYS[capability])
+												: capability}
 										</Badge>
 									))}
 								</div>
 							) : null}
 						</Section>
 
-						<Section title="How Cline runs it">
+						<Section title={t("settings.modelDetails.howClineRunsIt")}>
 							<div className="grid gap-3 sm:grid-cols-2">
 								<ReadOnlyField
 									hint={
 										details.contextLength > 0
-											? `The model supports up to ${details.contextLength.toLocaleString()}. Larger windows need more memory.`
+											? t("settings.modelDetails.contextHint", {
+													count: details.contextLength.toLocaleString(),
+												})
 											: undefined
 									}
-									label="Context window"
+									label={t("settings.modelDetails.contextWindow")}
 									option={isOllama ? "num_ctx" : "context_length"}
 									value={formatTokens(contextWindow)}
 								/>
 								{isOllama ? (
 									<ReadOnlyField
-										hint="Set with OLLAMA_KEEP_ALIVE on the Ollama server."
-										label="Keep loaded"
+										hint={t("settings.modelDetails.keepAliveOllamaHint")}
+										label={t("settings.modelDetails.keepLoaded")}
 										option="keep_alive"
 										value={
 											running?.expiresAtMs &&
 											isPinnedLoaded(running.expiresAtMs)
-												? "Until unloaded"
-												: "5 minutes after last use (Ollama default)"
+												? t("settings.modelDetails.untilUnloaded")
+												: t("settings.modelDetails.keepLoadedDefault")
 										}
 									/>
 								) : (
 									<ReadOnlyField
-										hint="Models LM Studio loads on its own unload after an hour idle."
-										label="Keep loaded"
-										value="Until unloaded, when loaded from Cline"
+										hint={t("settings.modelDetails.keepLoadedLmStudioHint")}
+										label={t("settings.modelDetails.keepLoaded")}
+										value={t("settings.modelDetails.untilUnloadedFromCline")}
 									/>
 								)}
 								<ReadOnlyField
-									label="Thinking"
+									label={t("settings.modelDetails.capabilities.thinking")}
 									option={isOllama ? "think" : undefined}
 									value={
 										supportsThinking
-											? "Follows the composer's Thinking level"
-											: "Not supported by this model"
+											? t("settings.modelDetails.thinkingFollows")
+											: t("settings.modelDetails.thinkingUnsupported")
 									}
 								/>
 								{isOllama ? (
 									<ReadOnlyField
-										hint="Includes loading the model, so large models on slow hardware can hit it."
-										label="Response timeout"
-										value="5 minutes to start responding (default)"
+										hint={t("settings.modelDetails.timeoutHint")}
+										label={t("settings.modelDetails.responseTimeout")}
+										value={t("settings.modelDetails.timeoutDefault")}
 									/>
 								) : null}
 							</div>
 						</Section>
 
 						{isOllama ? null : (
-							<Section title="Load settings">
+							<Section title={t("settings.modelDetails.loadSettings")}>
 								{details.loadConfig ? (
 									<div className="grid gap-3 sm:grid-cols-2">
-										{Object.entries(LOAD_CONFIG_LABELS).map(([key, label]) => {
-											const value = details.loadConfig?.[key];
-											return value === undefined || value === "" ? null : (
-												<ReadOnlyField
-													key={key}
-													label={label}
-													option={key}
-													value={formatConfigValue(value)}
-												/>
-											);
-										})}
+										{Object.entries(LOAD_CONFIG_LABEL_KEYS).map(
+											([key, labelKey]) => {
+												const value = details.loadConfig?.[key];
+												return value === undefined || value === "" ? null : (
+													<ReadOnlyField
+														key={key}
+														label={t(labelKey)}
+														option={key}
+														value={formatConfigValue(value)}
+													/>
+												);
+											},
+										)}
 									</div>
 								) : (
 									<p className="text-sm text-muted-foreground">
-										Load the model to see the settings LM Studio loads it with.
+										{t("settings.modelDetails.loadConfigEmpty")}
 									</p>
 								)}
 								<p className="text-xs text-muted-foreground">
-									Defaults for sampling and loading are set per model in LM
-									Studio's My Models.
+									{t("settings.modelDetails.loadConfigNote")}
 								</p>
 							</Section>
 						)}
 
 						{isOllama ? (
 							<>
-								<Section title="Sampling">
+								<Section title={t("settings.modelDetails.samplingSection")}>
 									<div className="grid gap-3 sm:grid-cols-2">
 										{SAMPLING_OPTIONS.map((option) => {
 											const value = parameters[option.key]?.join(", ");
 											return (
 												<ReadOnlyField
-													hint={value ? "Set by the model" : "Ollama default"}
+													hint={
+														value
+															? t("settings.modelDetails.setByModel")
+															: t("settings.modelDetails.ollamaDefault")
+													}
 													key={option.key}
-													label={option.label}
+													label={t(option.labelKey)}
 													option={option.key}
-													value={value ?? option.fallback}
+													value={
+														value ??
+														(option.fallbackKey
+															? t(option.fallbackKey)
+															: option.fallback)
+													}
 												/>
 											);
 										})}
 										{extraParameters.map(([key, values]) => (
 											<ReadOnlyField
-												hint="Set by the model"
+												hint={t("settings.modelDetails.setByModel")}
 												key={key}
 												label={key}
 												value={values.join(", ")}
@@ -352,7 +429,7 @@ export function LocalModelDetailsDialog({
 									{parameters.stop?.length ? (
 										<div className="flex flex-col gap-1">
 											<span className="flex items-baseline justify-between text-xs text-foreground">
-												Stop sequences
+												{t("settings.modelDetails.stopSequences")}
 												<code className="text-[11px] text-muted-foreground">
 													stop
 												</code>
@@ -371,35 +448,45 @@ export function LocalModelDetailsDialog({
 									) : null}
 								</Section>
 
-								<Section title="Advanced">
+								<Section title={t("settings.modelDetails.advanced")}>
 									<div className="flex flex-col gap-2">
 										{details.template ? (
 											<TextBlock
 												text={details.template}
-												title="Prompt template"
+												title={t("settings.modelDetails.promptTemplate")}
 											/>
 										) : null}
 										{details.system ? (
-											<TextBlock text={details.system} title="System prompt" />
+											<TextBlock
+												text={details.system}
+												title={t("settings.modelDetails.systemPrompt")}
+											/>
 										) : null}
 										{details.modelfile ? (
-											<TextBlock text={details.modelfile} title="Modelfile" />
+											<TextBlock
+												text={details.modelfile}
+												title={t("settings.modelDetails.modelfile")}
+											/>
 										) : null}
 										{details.license ? (
-											<TextBlock text={details.license} title="License" />
+											<TextBlock
+												text={details.license}
+												title={t("settings.modelDetails.license")}
+											/>
 										) : null}
 									</div>
 									<p className="text-xs text-muted-foreground">
-										To change these, build your own variant of the model from a{" "}
+										{t("settings.modelDetails.modelfileNoteBefore")}{" "}
 										<button
 											className="text-primary underline-offset-4 hover:underline"
 											onClick={() => void openExternalUrl(MODELFILE_DOCS_URL)}
 											type="button"
 										>
-											Modelfile
+											{t("settings.modelDetails.modelfile")}
 										</button>{" "}
-										with <code>ollama create</code>. It then shows up under
-										Downloaded models.
+										{t("settings.modelDetails.modelfileNoteMiddle")}{" "}
+										<code>ollama create</code>
+										{t("settings.modelDetails.modelfileNoteAfter")}
 									</p>
 								</Section>
 							</>
