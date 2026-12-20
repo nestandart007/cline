@@ -262,7 +262,10 @@
 				"compact": "Суммаризировать разговор, чтобы освободить контекст",
 				"fork": "Создать копию текущей сессии в новую сессию",
 				"team": "Начать задачу с командой агентов",
-				"cloud": "Продолжить эту локальную сессию в Cline Cloud"
+				"cloud": "Продолжить эту локальную сессию в Cline Cloud",
+				"pluginCommand": "Команда плагина",
+				"skillCommand": "Команда навыка",
+				"workflowCommand": "Команда workflow"
 			},
 			"loadingCommands": "Загрузка команд...",
 			"noMatchingCommands": "Нет подходящих команд",
@@ -518,6 +521,7 @@
 		"projectFilesPanel": {
 			"viewGit": "Git",
 			"viewFiles": "Файлы",
+			"panelView": "Вкладки панели",
 			"gitCommandFailed": "Ошибка команды git",
 			"copyFailed": "Не удалось скопировать",
 			"copyFailedDescription": "Не удалось скопировать путь к файлу в буфер обмена.",
@@ -579,6 +583,39 @@
 			"editRestartDescription": "Это создаст новую сессию и восстановит рабочую область до её контрольной точки, прежде чем поместить это сообщение в поле ввода. Изменения рабочей области и разговора после этого момента будут отброшены.",
 			"continue": "Продолжить",
 			"cancel": "Отмена"
+		},
+		"messageBubble": {
+			"expandAttachment": "Увеличить вложение {{index}}",
+			"attachment": "Вложение {{index}}",
+			"openSettings": "Открыть настройки",
+			"copiedUserMessage": "Сообщение пользователя скопировано",
+			"copyUserMessage": "Копировать сообщение пользователя",
+			"copied": "Скопировано",
+			"copyMessage": "Копировать сообщение",
+			"editUserMessage": "Изменить сообщение пользователя",
+			"editRestartHint": "Изменить сообщение и продолжить с этого момента",
+			"restoreCheckpoint": "Восстановить контрольную точку",
+			"copiedAssistantMessage": "Сообщение ассистента скопировано",
+			"copyAssistantMessage": "Копировать сообщение ассистента",
+			"copyRawOutput": "Копировать сырой вывод ассистента",
+			"forkSession": "Разделить сессию",
+			"forkSessionHint": "Разделить сессию — скопировать всю историю сообщений в новую сессию"
+		},
+		"imageCarousel": {
+			"expandImage": "Увеличить сгенерированное изображение {{index}}",
+			"generatedResult": "Результат генерации {{index}}",
+			"previousImage": "Предыдущее сгенерированное изображение",
+			"nextImage": "Следующее сгенерированное изображение"
+		},
+		"imageLightbox": {
+			"expandedAttachment": "Увеличенное вложение"
+		},
+		"publishedArtifacts": {
+			"publishedImages": "Опубликованные изображения",
+			"imageCount_one": "{{count}} изображение",
+			"imageCount_few": "{{count}} изображения",
+			"imageCount_many": "{{count}} изображений",
+			"imageCount_other": "{{count}} изображений"
 		}
 	}
 }

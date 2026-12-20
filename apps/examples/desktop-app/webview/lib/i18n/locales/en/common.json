@@ -258,7 +258,10 @@
 				"compact": "Summarize the conversation to free up context",
 				"fork": "Create a copy of the current session into a new session",
 				"team": "Start the task with an agent team",
-				"cloud": "Continue this local session in Cline Cloud"
+				"cloud": "Continue this local session in Cline Cloud",
+				"pluginCommand": "Plugin command",
+				"skillCommand": "Skill command",
+				"workflowCommand": "Workflow command"
 			},
 			"loadingCommands": "Loading commands...",
 			"noMatchingCommands": "No matching commands",
@@ -506,6 +509,7 @@
 		"projectFilesPanel": {
 			"viewGit": "Git",
 			"viewFiles": "Files",
+			"panelView": "Panel view",
 			"gitCommandFailed": "Git command failed",
 			"copyFailed": "Copy failed",
 			"copyFailedDescription": "The file path could not be copied to the clipboard.",
@@ -563,6 +567,37 @@
 			"editRestartDescription": "This creates a new session and restores the workspace to its checkpoint before placing this message in the composer. Workspace and conversation changes after this point will be discarded.",
 			"continue": "Continue",
 			"cancel": "Cancel"
+		},
+		"messageBubble": {
+			"expandAttachment": "Expand attachment {{index}}",
+			"attachment": "Attachment {{index}}",
+			"openSettings": "Open settings",
+			"copiedUserMessage": "Copied user message",
+			"copyUserMessage": "Copy user message",
+			"copied": "Copied",
+			"copyMessage": "Copy message",
+			"editUserMessage": "Edit user message",
+			"editRestartHint": "Edit message and restart from this point",
+			"restoreCheckpoint": "Restore checkpoint",
+			"copiedAssistantMessage": "Copied assistant message",
+			"copyAssistantMessage": "Copy assistant message",
+			"copyRawOutput": "Copy raw assistant output",
+			"forkSession": "Fork session",
+			"forkSessionHint": "Fork session - copy full message history into a new session"
+		},
+		"imageCarousel": {
+			"expandImage": "Expand generated image {{index}}",
+			"generatedResult": "Generated result {{index}}",
+			"previousImage": "Previous generated image",
+			"nextImage": "Next generated image"
+		},
+		"imageLightbox": {
+			"expandedAttachment": "Expanded attachment"
+		},
+		"publishedArtifacts": {
+			"publishedImages": "Published images",
+			"imageCount_one": "{{count}} image",
+			"imageCount_other": "{{count}} images"
 		}
 	}
 }

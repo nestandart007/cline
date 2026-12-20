@@ -166,6 +166,7 @@ export function buildUserInstructionSlashCommands(
 	// Plugin commands (`api.registerCommand`) as listed by the sidecar's
 	// command service, so the menu matches what `/name` can actually run.
 	pluginCommands: SlashCommand[] = [],
+	translate?: (key: string) => string,
 ): SlashCommand[] {
 	const commands = Array.isArray(response.runtimeCommands)
 		? response.runtimeCommands
@@ -177,7 +178,10 @@ export function buildUserInstructionSlashCommands(
 		seen.add(command.name);
 		result.push({
 			name: command.name,
-			description: command.description?.trim() || "Plugin command",
+			description:
+				command.description?.trim() ||
+				translate?.("chat.chatInput.slash.pluginCommand") ||
+				"Plugin command",
 		});
 	}
 	for (const command of commands) {
@@ -187,6 +191,11 @@ export function buildUserInstructionSlashCommands(
 			name: command.name,
 			description:
 				command.description?.trim() ||
+				translate?.(
+					command.kind === "skill"
+						? "chat.chatInput.slash.skillCommand"
+						: "chat.chatInput.slash.workflowCommand",
+				) ||
 				`${command.kind === "skill" ? "Skill" : "Workflow"} command`,
 		});
 	}
@@ -759,11 +768,13 @@ function ChatInputBarImpl({
 				pluginResponse?.sessionId === (sessionId ?? undefined)
 					? (current(pluginResponse)?.commands ?? [])
 					: [],
+				t,
 			),
 		];
 	}, [
 		instructionResponse,
 		pluginResponse,
+		t,
 		workspaceRoot,
 		environmentId,
 		sessionId,

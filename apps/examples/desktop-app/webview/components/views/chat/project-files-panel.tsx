@@ -855,7 +855,7 @@ export function ProjectFilesPanel({
 			>
 				<div className="shrink-0 border-b border-border/70 p-2">
 					<div
-						aria-label="Panel view"
+						aria-label={t("chat.projectFilesPanel.panelView")}
 						className="grid h-7 grid-cols-2 items-center rounded-md bg-secondary p-0.5 text-[11px]"
 						role="tablist"
 					>
