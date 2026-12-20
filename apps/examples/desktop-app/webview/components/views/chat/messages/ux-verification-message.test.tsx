@@ -5,6 +5,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, onTestFinished, vi } from "vitest";
 import { type ChatMessage, ChatMessageSchema } from "@/lib/chat-schema";
+import "@/lib/i18n";
 import { readSessionMessagesSync } from "../../../../../sidecar/session-data/messages";
 import { ChatMessages } from "../chat-messages";
 import { ToolMessageBlock } from "./tool-message-block";

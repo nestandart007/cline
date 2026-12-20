@@ -616,6 +616,36 @@
 			"imageCount_few": "{{count}} изображения",
 			"imageCount_many": "{{count}} изображений",
 			"imageCount_other": "{{count}} изображений"
+		},
+		"toolMessageBlock": {
+			"completingScheduledTask": "Завершаю запланированную задачу",
+			"scheduledTaskFailed": "Запланированная задача завершилась с ошибкой",
+			"scheduledTaskCompleted": "Запланированная задача выполнена",
+			"couldNotDetachCommand": "Не удалось отключить выполняемую команду.",
+			"inputLabel": "Ввод",
+			"proceedWhileRunning": "Продолжить во время выполнения"
+		},
+		"uxVerificationMessage": {
+			"reportFailed": "Не удалось завершить отчёт UX-проверки."
+		},
+		"turnReceipt": {
+			"reviewAriaLabel": "Просмотреть изменения последнего хода: файлов {{count}}, добавлено {{additions}}, удалено {{deletions}}",
+			"filesChanged_one": "Изменён {{count}} файл",
+			"filesChanged_few": "Изменено {{count}} файла",
+			"filesChanged_many": "Изменено {{count}} файлов",
+			"filesChanged_other": "Изменено {{count}} файлов",
+			"review": "Просмотреть",
+			"moreFiles_one": "Ещё {{count}} файл",
+			"moreFiles_few": "Ещё {{count}} файла",
+			"moreFiles_many": "Ещё {{count}} файлов",
+			"moreFiles_other": "Ещё {{count}} файлов"
+		},
+		"toolApprovalPanel": {
+			"pendingNow": "Ожидает",
+			"title": "Требуется подтверждение инструмента",
+			"description": "Просмотрите каждый вызов инструмента и подтвердите или отклоните его перед выполнением.",
+			"request": "Запрос {{requestId}}",
+			"iteration": " · Итерация {{iteration}}"
 		}
 	}
 }

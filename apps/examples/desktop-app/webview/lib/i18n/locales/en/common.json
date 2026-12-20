@@ -598,6 +598,32 @@
 			"publishedImages": "Published images",
 			"imageCount_one": "{{count}} image",
 			"imageCount_other": "{{count}} images"
+		},
+		"toolMessageBlock": {
+			"completingScheduledTask": "Completing scheduled task",
+			"scheduledTaskFailed": "Scheduled task failed",
+			"scheduledTaskCompleted": "Scheduled task completed",
+			"couldNotDetachCommand": "Could not detach the running command.",
+			"inputLabel": "Input",
+			"proceedWhileRunning": "Proceed while running"
+		},
+		"uxVerificationMessage": {
+			"reportFailed": "The UX verification report could not be completed."
+		},
+		"turnReceipt": {
+			"reviewAriaLabel": "Review last turn changes: {{count}} files, {{additions}} additions, {{deletions}} deletions",
+			"filesChanged_one": "Changed {{count}} file",
+			"filesChanged_other": "Changed {{count}} files",
+			"review": "Review",
+			"moreFiles_one": "{{count}} more file",
+			"moreFiles_other": "{{count}} more files"
+		},
+		"toolApprovalPanel": {
+			"pendingNow": "Pending now",
+			"title": "Tool approval required",
+			"description": "Review each tool call and approve or reject it before execution.",
+			"request": "Request {{requestId}}",
+			"iteration": " · Iteration {{iteration}}"
 		}
 	}
 }
