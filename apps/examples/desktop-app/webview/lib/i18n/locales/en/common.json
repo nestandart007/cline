@@ -624,6 +624,21 @@
 			"description": "Review each tool call and approve or reject it before execution.",
 			"request": "Request {{requestId}}",
 			"iteration": " · Iteration {{iteration}}"
+		},
+		"artifactDownload": {
+			"preparing": "Preparing…",
+			"retryDownload": "Retry download",
+			"download": "Download",
+			"downloadFailed": "Could not download this file."
+		},
+		"artifactImage": {
+			"unavailable": "Image unavailable.",
+			"retry": "Retry",
+			"publishedImage": "Published image",
+			"loading": "Loading image…"
+		},
+		"reasoningBlock": {
+			"redacted": "[redacted]"
 		}
 	}
 }

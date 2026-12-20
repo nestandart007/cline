@@ -646,6 +646,21 @@
 			"description": "Просмотрите каждый вызов инструмента и подтвердите или отклоните его перед выполнением.",
 			"request": "Запрос {{requestId}}",
 			"iteration": " · Итерация {{iteration}}"
+		},
+		"artifactDownload": {
+			"preparing": "Подготовка…",
+			"retryDownload": "Повторить скачивание",
+			"download": "Скачать",
+			"downloadFailed": "Не удалось скачать этот файл."
+		},
+		"artifactImage": {
+			"unavailable": "Изображение недоступно.",
+			"retry": "Повторить",
+			"publishedImage": "Опубликованное изображение",
+			"loading": "Загрузка изображения…"
+		},
+		"reasoningBlock": {
+			"redacted": "[скрыто]"
 		}
 	}
 }
