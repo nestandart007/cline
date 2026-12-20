@@ -171,6 +171,58 @@
 			"connectProvider": "Connect a provider",
 			"connectProviderInSettings": "Connect a provider in Settings",
 			"thatSupportsIt": "that supports it."
+		},
+		"exportDiagnostics": {
+			"title": "Export diagnostics",
+			"description": "Saves a text file with app info, recent logs, and the metadata of the sessions you pick. Prompts, conversation contents, and API keys are never included.",
+			"sessions": "Sessions",
+			"loadingSessions": "Loading sessions…",
+			"noSessions": "No local sessions on this machine yet.",
+			"exported": "Diagnostics exported",
+			"cancel": "Cancel",
+			"export": "Export"
+		},
+		"customize": {
+			"description": "Extend what Cline can do and how it works. Explore the marketplace for more options.",
+			"beta": "Beta",
+			"tabs": {
+				"connectors": "Connectors",
+				"tools": "Tools",
+				"plugins": "Plugins",
+				"skills": "Skills",
+				"rules": "Rules",
+				"mcp": "MCP",
+				"hooks": "Hooks"
+			}
+		},
+		"keybindings": {
+			"recorderTitle": "Click, then press a shortcut with {{modifiers}}, or F1–F24. Esc cancels, Backspace unbinds.",
+			"macModifiers": "⌘, ⌃, or ⌥",
+			"otherModifiers": "Ctrl or Alt",
+			"invalidHint": "Use {{modifiers}}, or F1–F24",
+			"pressShortcut": "Press shortcut…",
+			"unbound": "Unbound",
+			"openFile": "Open keybindings.json",
+			"resetToDefaults": "Reset to defaults",
+			"description": "Click a shortcut to record a new one. Changes are saved to local keybindings.json file",
+			"saveFailed": "Could not save keybindings: {{error}}",
+			"alsoAssigned": "Also assigned to “{{label}}”.",
+			"holdSeconds": "Hold (s)",
+			"holdAriaLabel": "{{label}} hold time in seconds",
+			"actions": {
+				"new-session": "New session",
+				"command-bar": "Search sessions",
+				"open-settings": "Open settings",
+				"toggle-terminal": "Toggle terminal",
+				"quit": "Quit"
+			},
+			"descriptions": {
+				"new-session": "Start a new session.",
+				"command-bar": "Open the session search bar.",
+				"open-settings": "Open the Settings view.",
+				"toggle-terminal": "Show or hide the terminal panel.",
+				"quit": "Quit the app. Holding avoids quitting by accident; set the hold time to 0 for an immediate quit."
+			}
 		}
 	},
 	"marketplace": {
