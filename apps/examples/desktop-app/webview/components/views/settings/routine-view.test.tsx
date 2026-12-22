@@ -4,6 +4,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { clineProviderCapabilities as realCapabilities } from "@/lib/cline-provider-stage";
+import "@/lib/i18n";
 import { RoutineSchedulesContent } from "./routine-view";
 
 const { invoke, subscribe, flags } = vi.hoisted(() => ({
