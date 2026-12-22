@@ -1528,6 +1528,46 @@
 		},
 		"reasoningBlock": {
 			"redacted": "[redacted]"
+		},
+		"agentHeader": {
+			"newSessionTitleFallback": "New Session",
+			"newSession": "New session",
+			"changesAriaLabel": "{{action}} changes: {{additions}} additions, {{deletions}} deletions",
+			"hideAction": "Hide",
+			"showAction": "Show",
+			"hideChanges": "Hide changes",
+			"showChanges": "Show changes",
+			"hideProjectFiles": "Hide project files",
+			"showProjectFiles": "Show project files",
+			"hideTerminal": "Hide terminal",
+			"showTerminal": "Show terminal",
+			"toggleTerminal": "Toggle terminal",
+			"toggleTerminalWithShortcut": "Toggle terminal ({{shortcut}})",
+			"sessionActions": "Session actions",
+			"deleteSession": "Delete session",
+			"mainAgentSession": "Main Agent Session",
+			"backToMainSession": "Back to the main agent session",
+			"backToMainSessionWithName": "Back to the main agent session: {{name}}",
+			"agents": "Agents",
+			"loadingAgents": "Loading agents...",
+			"waitingForFirstAgent": "Waiting for the first agent to report in...",
+			"noAgentDetails": "No agent details were recorded for this session.",
+			"staleRoster": "Could not refresh — showing the last known agents. {{error}}",
+			"openAgentSession": "Open this agent's session",
+			"untitledTask": "Untitled task",
+			"teamLabel": "team",
+			"teamWithName": "team {{name}}",
+			"startingUp": "Starting up...",
+			"noActivityRecorded": "No activity recorded ({{state}})",
+			"activity": {
+				"running": "{{n}} running",
+				"completed": "{{n}} completed",
+				"failed": "{{n}} failed",
+				"cancelled": "{{n}} cancelled",
+				"unresolved": "{{n}} with no recorded outcome",
+				"agentNoun_one": "agent",
+				"agentNoun_other": "agents"
+			}
 		}
 	},
 	"sessions": {

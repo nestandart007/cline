@@ -17,6 +17,7 @@ import {
 	Trash2,
 } from "lucide-react";
 import { type CSSProperties, memo, useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import type { ChatSessionStatus } from "@/lib/chat-schema";
 import {
 	agentEntryState,
@@ -107,6 +108,7 @@ function AgentHeaderImpl({
 	terminalOpen = false,
 	terminalShortcut,
 }: AgentHeaderProps) {
+	const { t } = useTranslation();
 	const [isEditingTitle, setIsEditingTitle] = useState(false);
 	const [titleInput, setTitleInput] = useState("");
 	const [titleEditorWidth, setTitleEditorWidth] = useState<number>();
@@ -116,8 +118,10 @@ function AgentHeaderImpl({
 	const statusTone = sessionStatusTone(status);
 	const statusColor = sessionStatusColor(status);
 	const threadTitle = useMemo(
-		() => normalizeTitle(title?.trim()) || "New Session",
-		[title],
+		() =>
+			normalizeTitle(title?.trim()) ||
+			t("chat.agentHeader.newSessionTitleFallback"),
+		[title, t],
 	);
 
 	useEffect(() => {
@@ -163,13 +167,23 @@ function AgentHeaderImpl({
 						    separate questions, so each gets its own control. */}
 						{onToggleChanges && hasChanges ? (
 							<Button
-								aria-label={`${changesOpen ? "Hide" : "Show"} changes: ${additions} additions, ${deletions} deletions`}
+								aria-label={t("chat.agentHeader.changesAriaLabel", {
+									action: changesOpen
+										? t("chat.agentHeader.hideAction")
+										: t("chat.agentHeader.showAction"),
+									additions,
+									deletions,
+								})}
 								aria-pressed={changesOpen}
 								className="h-7 gap-1.5 px-2"
 								id="toggle-changes"
 								onClick={onToggleChanges}
 								size="sm"
-								title={changesOpen ? "Hide changes" : "Show changes"}
+								title={
+									changesOpen
+										? t("chat.agentHeader.hideChanges")
+										: t("chat.agentHeader.showChanges")
+								}
 								type="button"
 								variant="toolbar"
 							>
@@ -183,13 +197,19 @@ function AgentHeaderImpl({
 						{onToggleFiles ? (
 							<Button
 								aria-label={
-									filesOpen ? "Hide project files" : "Show project files"
+									filesOpen
+										? t("chat.agentHeader.hideProjectFiles")
+										: t("chat.agentHeader.showProjectFiles")
 								}
 								aria-pressed={filesOpen}
 								id="toggle-project-files"
 								onClick={onToggleFiles}
 								size="icon-xs"
-								title={filesOpen ? "Hide project files" : "Show project files"}
+								title={
+									filesOpen
+										? t("chat.agentHeader.hideProjectFiles")
+										: t("chat.agentHeader.showProjectFiles")
+								}
 								type="button"
 								variant="toolbar"
 							>
@@ -198,14 +218,20 @@ function AgentHeaderImpl({
 						) : null}
 						{onToggleTerminal ? (
 							<Button
-								aria-label={terminalOpen ? "Hide terminal" : "Show terminal"}
+								aria-label={
+									terminalOpen
+										? t("chat.agentHeader.hideTerminal")
+										: t("chat.agentHeader.showTerminal")
+								}
 								aria-pressed={terminalOpen}
 								onClick={onToggleTerminal}
 								size="icon-xs"
 								title={
 									terminalShortcut
-										? `Toggle terminal (${terminalShortcut})`
-										: "Toggle terminal"
+										? t("chat.agentHeader.toggleTerminalWithShortcut", {
+												shortcut: terminalShortcut,
+											})
+										: t("chat.agentHeader.toggleTerminal")
 								}
 								type="button"
 								variant="toolbar"
@@ -229,7 +255,7 @@ function AgentHeaderImpl({
 							/>
 						) : (
 							<Button
-								aria-label="New session"
+								aria-label={t("chat.agentHeader.newSession")}
 								onClick={() => onNewThread?.()}
 								size="icon-xs"
 								variant="toolbar"
@@ -243,7 +269,7 @@ function AgentHeaderImpl({
 		>
 			<SessionStatus
 				className="shrink-0 font-mono"
-				label={`Session status: ${status}`}
+				label={t("sessions.sessionStatusLabel", { status: String(status) })}
 				showLabel={false}
 				style={
 					{
@@ -313,7 +339,7 @@ function AgentHeaderImpl({
 			<DropdownMenu>
 				<DropdownMenuTrigger asChild>
 					<Button
-						aria-label="Session actions"
+						aria-label={t("chat.agentHeader.sessionActions")}
 						className="shrink-0 text-muted-foreground transition-colors hover:text-foreground"
 						id="show-more-btn"
 						variant="ghost"
@@ -330,7 +356,11 @@ function AgentHeaderImpl({
 						onClick={triggerDeleteSession}
 					>
 						<Trash2 className="size-4" />
-						<span>{deletingSession ? "Deleting..." : "Delete session"}</span>
+						<span>
+							{deletingSession
+								? t("sessions.deleting")
+								: t("chat.agentHeader.deleteSession")}
+						</span>
 					</DropdownMenuItem>
 				</DropdownMenuContent>
 			</DropdownMenu>
@@ -360,10 +390,11 @@ function SubagentSessionBadge({
 	onOpenParentSession?: (parentSessionId: string) => void | Promise<void>;
 }) {
 	const parentTitle = parentSession.title?.trim();
-	const label = "Main Agent Session";
+	const { t } = useTranslation();
+	const label = t("chat.agentHeader.mainAgentSession");
 	const hint = parentTitle
-		? `Back to the main agent session: ${parentTitle}`
-		: "Back to the main agent session";
+		? t("chat.agentHeader.backToMainSessionWithName", { name: parentTitle })
+		: t("chat.agentHeader.backToMainSession");
 
 	return (
 		<Button
@@ -407,6 +438,7 @@ function AgentActivityStatus({
 }) {
 	// Controlled so selecting an agent can dismiss the popover as the session view
 	// takes over; an uncontrolled one would linger over the newly opened session.
+	const { t } = useTranslation();
 	const [open, setOpen] = useState(false);
 
 	if (!activity || activity.total === 0) {
@@ -466,7 +498,9 @@ function AgentActivityStatus({
 				id="agent-activity-panel"
 			>
 				<div className="border-b border-border/70 px-3 py-2">
-					<div className="text-sm font-medium text-foreground">Agents</div>
+					<div className="text-sm font-medium text-foreground">
+						{t("chat.agentHeader.agents")}
+					</div>
 					<div className="mt-0.5 text-[11px] text-muted-foreground">
 						{label}
 					</div>
@@ -499,11 +533,12 @@ function AgentRoster({
 	error: string | null;
 	onSelect: (agentSessionId: string) => void;
 }) {
+	const { t } = useTranslation();
 	if (loading && agents.length === 0) {
 		return (
 			<div className="flex items-center gap-2 px-3 py-4 text-xs text-muted-foreground">
 				<Loader2 aria-hidden="true" className="size-3.5 animate-spin" />
-				Loading agents...
+				{t("chat.agentHeader.loadingAgents")}
 			</div>
 		);
 	}
@@ -514,8 +549,8 @@ function AgentRoster({
 		return (
 			<div className="px-3 py-4 text-xs text-muted-foreground">
 				{activity.running > 0
-					? "Waiting for the first agent to report in..."
-					: "No agent details were recorded for this session."}
+					? t("chat.agentHeader.waitingForFirstAgent")
+					: t("chat.agentHeader.noAgentDetails")}
 				{error ? (
 					<div className="mt-1 text-[11px] text-muted-foreground/80">
 						{error}
@@ -548,7 +583,7 @@ function AgentRoster({
 					className="border-t border-border/70 px-3 py-2 text-[11px] text-muted-foreground"
 					id="agent-roster-stale"
 				>
-					Could not refresh — showing the last known agents. {error}
+					{t("chat.agentHeader.staleRoster", { error })}
 				</div>
 			) : null}
 		</>
@@ -584,6 +619,7 @@ function AgentRosterRow({
 	agent: SessionAgentEntry;
 	onSelect: () => void;
 }) {
+	const { t } = useTranslation();
 	const state = agentEntryState(agent.status);
 	const StateIcon = AGENT_STATE_ICON[state];
 	const isRunning = state === "running";
@@ -595,7 +631,7 @@ function AgentRosterRow({
 			<button
 				className="flex w-full min-w-0 items-start gap-2 px-3 py-2 text-left transition-colors hover:bg-surface-hover"
 				onClick={onSelect}
-				title="Open this agent's session"
+				title={t("chat.agentHeader.openAgentSession")}
 				type="button"
 			>
 				<StateIcon
@@ -610,12 +646,14 @@ function AgentRosterRow({
 				    min-w-0 lets the clamp/truncate win over the text's intrinsic size. */}
 				<span className="flex min-w-0 flex-1 flex-col">
 					<span className="line-clamp-2 wrap-break-word text-xs font-medium text-foreground">
-						{task || "Untitled task"}
+						{task || t("chat.agentHeader.untitledTask")}
 					</span>
 					<span className="mt-0.5 flex min-w-0 items-center gap-1.5 text-[11px] text-muted-foreground">
 						{agent.kind === "teamtask" ? (
 							<span className="shrink-0 text-[10px] uppercase tracking-wide">
-								{agent.teamName ? `team ${agent.teamName}` : "team"}
+								{agent.teamName
+									? t("chat.agentHeader.teamWithName", { name: agent.teamName })
+									: t("chat.agentHeader.teamLabel")}
 							</span>
 						) : null}
 						<span
@@ -624,8 +662,8 @@ function AgentRosterRow({
 						>
 							{lastAction ||
 								(isRunning
-									? "Starting up..."
-									: `No activity recorded (${state})`)}
+									? t("chat.agentHeader.startingUp")
+									: t("chat.agentHeader.noActivityRecorded", { state }))}
 						</span>
 					</span>
 				</span>

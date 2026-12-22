@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ChatMessage } from "@/lib/chat-schema";
+import "@/lib/i18n";
 import {
 	agentEntryState,
 	buildSessionAgentActivity,
