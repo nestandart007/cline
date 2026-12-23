@@ -1626,21 +1626,21 @@ fn setup_tray_icon(
         app,
         TRAY_NEW_SESSION_MENU_ID,
         new_session_text(language),
-        false,
+        true,
         None::<&str>,
     )?;
     let settings = MenuItem::with_id(
         app,
         TRAY_SETTINGS_MENU_ID,
         settings_menu_text(language),
-        false,
+        true,
         None::<&str>,
     )?;
     let quit = MenuItem::with_id(
         app,
         TRAY_QUIT_MENU_ID,
         quit_menu_text(language),
-        false,
+        true,
         None::<&str>,
     )?;
     let mut menu = MenuBuilder::new(app)
