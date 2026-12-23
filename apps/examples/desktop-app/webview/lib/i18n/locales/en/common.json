@@ -1871,5 +1871,69 @@
 				"creditsHeader": "Credits"
 			}
 		}
+	},
+	"page": {
+		"cloudProvisioning": {
+			"cloningRepo": "Cloning {{repo}}",
+			"cloningRepoFallback": "Cloning your repository",
+			"startingAgent": "Starting the agent",
+			"startingWorkspace": "Starting your workspace",
+			"statusRunning": "{{label}}...",
+			"statusLongRunning": "{{label}}... This may take several minutes."
+		},
+		"boot": {
+			"backendUnavailable": "Desktop backend unavailable",
+			"connecting": "Connecting...",
+			"loading": "Loading...",
+			"openingSession": "Opening session..."
+		},
+		"handoff": {
+			"draftUnchangedTitle": "Your cloud draft is unchanged",
+			"draftUnchangedDescription": "Send or clear it before restoring the handoff prompt.",
+			"currentDraftUnchangedTitle": "Your current draft is unchanged",
+			"currentDraftUnchangedDescription": "Send or clear it before restoring the /cloud draft.",
+			"alreadyInCloudTitle": "Already in Cline Cloud",
+			"alreadyInCloudDescription": "Handoff is available from local sessions.",
+			"startLocalFirstTitle": "Start the local session first",
+			"startLocalFirstDescription": "Send at least one message before handing off to cloud.",
+			"waitCurrentTurnTitle": "Wait for the current turn",
+			"waitCurrentTurnDescription": "Handoff can start once the local agent is idle and its prompt queue is empty.",
+			"notReadyTitle": "Handoff is not ready",
+			"alreadyStartingTitle": "Handoff is already starting",
+			"alreadyStartingDescription": "Wait for the current handoff request to finish.",
+			"publishingCheckpoint": "Publishing the approved Git checkpoint...",
+			"earlierTaskCompleted": "Your earlier cloud task completed. Check it before starting another task.",
+			"openBrowserFailed": "Unable to open the browser",
+			"openCloudTaskLink": "Open the cloud task: {{url}}"
+		},
+		"attachments": {
+			"unsupportedCloudTitle": "Unsupported cloud attachment",
+			"unsupportedCloudDescription": "Choose PNG, JPEG, GIF, or WebP images, or switch to Local to attach other files.",
+			"unsupportedImageTitle": "Unsupported image format",
+			"unsupportedImageDescription": "Convert the image to PNG, JPEG, GIF, or WebP before attaching it.",
+			"cloudLimitTitle": "Cloud attachment limit",
+			"dropZoneCloudDescription": "Images will be added to your next message"
+		},
+		"environment": {
+			"switchToLocalFailed": "Unable to switch to Local",
+			"connectSshFailed": "Unable to connect to SSH host",
+			"invalidSshIdentity": "The SSH host connected without a valid environment identity or home directory.",
+			"sessionUnavailable": "The session for this run is no longer available.",
+			"sessionBelongsToEnvironment": "The session belongs to environment {{actual}}, not {{requested}}.",
+			"folderPickerFailed": "The folder picker could not be opened."
+		},
+		"session": {
+			"openRunFailed": "Unable to open run",
+			"renameFailed": "Rename failed",
+			"deleteFailed": "Delete failed",
+			"deleteFailedDescription": "The session could not be removed from local history.",
+			"deleteQuestion": "Delete Session?",
+			"deleteCloudDescription": "This cloud session and its workspace will be deleted.",
+			"deleteLocalDescription": "This session will be removed from local history.",
+			"readyPlaceholder": "Getting session ready…"
+		},
+		"terminal": {
+			"label": "Terminal"
+		}
 	}
 }

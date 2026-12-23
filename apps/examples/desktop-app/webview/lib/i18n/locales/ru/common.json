@@ -1913,5 +1913,69 @@
 				"creditsHeader": "Кредиты"
 			}
 		}
+	},
+	"page": {
+		"cloudProvisioning": {
+			"cloningRepo": "Клонируем {{repo}}",
+			"cloningRepoFallback": "Клонируем ваш репозиторий",
+			"startingAgent": "Запускаем агента",
+			"startingWorkspace": "Запускаем ваше рабочее пространство",
+			"statusRunning": "{{label}}…",
+			"statusLongRunning": "{{label}}… Это может занять несколько минут."
+		},
+		"boot": {
+			"backendUnavailable": "Десктопный бэкенд недоступен",
+			"connecting": "Подключение…",
+			"loading": "Загрузка…",
+			"openingSession": "Открываем сессию…"
+		},
+		"handoff": {
+			"draftUnchangedTitle": "Ваш черновик в облаке без изменений",
+			"draftUnchangedDescription": "Отправьте его или очистите, прежде чем восстанавливать промпт облачной передачи.",
+			"currentDraftUnchangedTitle": "Ваш текущий черновик без изменений",
+			"currentDraftUnchangedDescription": "Отправьте его или очистите, прежде чем восстанавливать черновик /cloud.",
+			"alreadyInCloudTitle": "Уже в Cline Cloud",
+			"alreadyInCloudDescription": "Передача доступна из локальных сессий.",
+			"startLocalFirstTitle": "Сначала запустите локальную сессию",
+			"startLocalFirstDescription": "Отправьте хотя бы одно сообщение, прежде чем передавать задачу в облако.",
+			"waitCurrentTurnTitle": "Дождитесь текущего хода",
+			"waitCurrentTurnDescription": "Передачу можно начать, когда локальный агент простаивает, а его очередь промптов пуста.",
+			"notReadyTitle": "Передача не готова",
+			"alreadyStartingTitle": "Передача уже запускается",
+			"alreadyStartingDescription": "Дождитесь завершения текущего запроса на передачу.",
+			"publishingCheckpoint": "Публикуем одобренный чекпоинт Git…",
+			"earlierTaskCompleted": "Ваша предыдущая облачная задача завершена. Проверьте её, прежде чем начинать другую.",
+			"openBrowserFailed": "Не удалось открыть браузер",
+			"openCloudTaskLink": "Откройте облачную задачу: {{url}}"
+		},
+		"attachments": {
+			"unsupportedCloudTitle": "Неподдерживаемое вложение в облаке",
+			"unsupportedCloudDescription": "Выберите изображения PNG, JPEG, GIF или WebP либо переключитесь на Local, чтобы прикрепить другие файлы.",
+			"unsupportedImageTitle": "Неподдерживаемый формат изображения",
+			"unsupportedImageDescription": "Преобразуйте изображение в PNG, JPEG, GIF или WebP перед креплением.",
+			"cloudLimitTitle": "Лимит вложений в облаке",
+			"dropZoneCloudDescription": "Изображения будут добавлены к вашему следующему сообщению"
+		},
+		"environment": {
+			"switchToLocalFailed": "Не удалось переключиться на Local",
+			"connectSshFailed": "Не удалось подключиться к SSH-хосту",
+			"invalidSshIdentity": "SSH-хост подключился без корректной идентичности окружения или домашней директории.",
+			"sessionUnavailable": "Сессия для этого запуска больше недоступна.",
+			"sessionBelongsToEnvironment": "Сессия принадлежит окружению {{actual}}, а не {{requested}}.",
+			"folderPickerFailed": "Не удалось открыть выбор папки."
+		},
+		"session": {
+			"openRunFailed": "Не удалось открыть запуск",
+			"renameFailed": "Не удалось переименовать",
+			"deleteFailed": "Не удалось удалить",
+			"deleteFailedDescription": "Не удалось удалить сессию из локальной истории.",
+			"deleteQuestion": "Удалить сессию?",
+			"deleteCloudDescription": "Эта облачная сессия и её рабочая область будут удалены.",
+			"deleteLocalDescription": "Эта сессия будет удалена из локальной истории.",
+			"readyPlaceholder": "Готовим сессию…"
+		},
+		"terminal": {
+			"label": "Терминал"
+		}
 	}
 }

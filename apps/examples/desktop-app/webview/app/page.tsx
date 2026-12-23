@@ -14,6 +14,7 @@ import {
 	useRef,
 	useState,
 } from "react";
+import { useTranslation } from "react-i18next";
 import { AgentHeader } from "@/components/agent-header";
 import { AgentSidebar } from "@/components/agent-sidebar";
 import { ClineProviderStageNotice } from "@/components/cline-provider-stage-notice";
@@ -124,6 +125,7 @@ import {
 	watchDesktopTrayStatus,
 } from "@/lib/desktop-tray";
 import { syncDesktopWindowTitle } from "@/lib/desktop-window-title";
+import i18n from "@/lib/i18n";
 import {
 	cloudImageAttachmentError,
 	imageAttachmentMediaType,
@@ -323,6 +325,7 @@ function useCloudProvisioningPhase(
 	phase: CloudProvisioningPhase | undefined,
 	startedAt: string | undefined,
 ): string {
+	const { t } = useTranslation();
 	const repoLabel = cloudRepositoryLabel(repoUrl ?? "");
 	const [longRunning, setLongRunning] = useState(false);
 	useEffect(() => {
@@ -348,14 +351,14 @@ function useCloudProvisioningPhase(
 	const label =
 		phase === "cloning_repo"
 			? repoLabel
-				? `Cloning ${repoLabel}`
-				: "Cloning your repository"
+				? t("page.cloudProvisioning.cloningRepo", { repo: repoLabel })
+				: t("page.cloudProvisioning.cloningRepoFallback")
 			: phase === "agent_starting"
-				? "Starting the agent"
-				: "Starting your workspace";
+				? t("page.cloudProvisioning.startingAgent")
+				: t("page.cloudProvisioning.startingWorkspace");
 	return longRunning
-		? `${label}... This may take several minutes.`
-		: `${label}...`;
+		? t("page.cloudProvisioning.statusLongRunning", { label })
+		: t("page.cloudProvisioning.statusRunning", { label });
 }
 
 type OpenSessionOptions = {
@@ -386,7 +389,7 @@ function toThreadTitle(options: { title?: string; prompt?: string }): string {
 	}
 	const line = normalizeTitle(options.prompt).split("\n")[0]?.trim();
 	if (line) return line.slice(0, 70);
-	return "New session";
+	return i18n.t("chat.agentHeader.newSession");
 }
 
 // A reload discards every terminal tab, so shells from the previous page
@@ -432,6 +435,10 @@ export default function Home() {
 }
 
 function App() {
+	const { t } = useTranslation();
+	// The handoff lifecycle is created once; read the live language through a ref.
+	const tRef = useRef(t);
+	tRef.current = t;
 	const [initialThreadId] = useState(makeThreadId);
 	// Outlive keyed chat panes without re-rendering the app on every keystroke.
 	const { current: promptDrafts } = useRef(new PromptDraftCache());
@@ -736,9 +743,7 @@ function App() {
 					result.activeProfileId !== connectedEnvironmentId ||
 					!homeDir
 				) {
-					throw new Error(
-						"The SSH host connected without a valid environment identity or home directory.",
-					);
+					throw new Error(t("page.environment.invalidSshIdentity"));
 				}
 
 				const storedWorkspace = readWorkspaceSelectionFromWindow(
@@ -759,8 +764,8 @@ function App() {
 				toast({
 					title:
 						environmentId === LOCAL_WORKSPACE_ENVIRONMENT_ID
-							? "Unable to switch to Local"
-							: "Unable to connect to SSH host",
+							? t("page.environment.switchToLocalFailed")
+							: t("page.environment.connectSshFailed"),
 					description: error instanceof Error ? error.message : String(error),
 					variant: "destructive",
 				});
@@ -771,6 +776,7 @@ function App() {
 			activeRemoteEnvironment,
 			localEnvironmentSelection,
 			selectEnvironmentDraft,
+			t,
 		],
 	);
 	const pickRemoteWorkspaceDirectory = useCallback(
@@ -872,9 +878,8 @@ function App() {
 				const draft = thread && promptDrafts.get(thread.id);
 				if (draft && (draft.text.trim() || draft.attachments.length)) {
 					toast({
-						title: "Your cloud draft is unchanged",
-						description:
-							"Send or clear it before restoring the handoff prompt.",
+						title: t("page.handoff.draftUnchangedTitle"),
+						description: t("page.handoff.draftUnchangedDescription"),
 					});
 					return { opened: false };
 				}
@@ -888,7 +893,7 @@ function App() {
 			});
 			return { opened: true };
 		},
-		[promptDrafts],
+		[promptDrafts, t],
 	);
 
 	const handleDeleteSession = useCallback(
@@ -1082,7 +1087,7 @@ function App() {
 					},
 				);
 				if (!session) {
-					throw new Error("The session for this run is no longer available.");
+					throw new Error(t("page.environment.sessionUnavailable"));
 				}
 				if (
 					!isExpectedHandoffSourceActive(
@@ -1098,7 +1103,10 @@ function App() {
 					session.environmentId !== environmentId
 				) {
 					throw new Error(
-						`The session belongs to environment ${session.environmentId}, not ${environmentId}.`,
+						t("page.environment.sessionBelongsToEnvironment", {
+							actual: session.environmentId,
+							requested: environmentId,
+						}),
 					);
 				}
 				return await handleOpenSession(
@@ -1109,7 +1117,7 @@ function App() {
 			} catch (error) {
 				if (!options.silent) {
 					toast({
-						title: "Unable to open run",
+						title: t("page.session.openRunFailed"),
 						description: humanizeCloudSessionError(
 							error instanceof Error ? error.message : String(error),
 						),
@@ -1119,7 +1127,7 @@ function App() {
 				return { opened: false };
 			}
 		},
-		[handleOpenSession],
+		[handleOpenSession, t],
 	);
 	const openSessionFromNavigation = useCallback(
 		async (sessionId: string) => {
@@ -1150,10 +1158,10 @@ function App() {
 					...toastFields,
 					action: connectUrl ? (
 						<ToastAction
-							altText="Connect GitHub"
+							altText={tRef.current("chat.cloudHandoff.connectGitHub")}
 							onClick={() => void openExternalUrl(connectUrl)}
 						>
-							Connect GitHub
+							{tRef.current("chat.cloudHandoff.connectGitHub")}
 						</ToastAction>
 					) : undefined,
 				}),
@@ -1577,6 +1585,7 @@ function ChatThreadPane({
 		onHeightChange: (height: number) => void;
 	};
 }) {
+	const { t } = useTranslation();
 	const {
 		sessionId,
 		status,
@@ -1838,12 +1847,18 @@ function ChatThreadPane({
 		!isCloudSession &&
 		environmentId === LOCAL_WORKSPACE_ENVIRONMENT_ID;
 	const terminalTitle = terminal?.shortcut
-		? `Toggle terminal (${terminal.shortcut})`
-		: "Toggle terminal";
+		? t("chat.agentHeader.toggleTerminalWithShortcut", {
+				shortcut: terminal.shortcut,
+			})
+		: t("chat.agentHeader.toggleTerminal");
 	const terminalToggle =
 		terminalEnabled && terminal ? (
 			<Button
-				aria-label={terminal.open ? "Hide terminal" : "Show terminal"}
+				aria-label={
+					terminal.open
+						? t("chat.agentHeader.hideTerminal")
+						: t("chat.agentHeader.showTerminal")
+				}
 				aria-pressed={terminal.open}
 				className={cn(
 					"inline-flex items-center gap-1.5 rounded-md border border-border/70 bg-background/80 px-3 py-1.5 text-sm font-medium text-foreground hover:bg-surface-hover",
@@ -1856,7 +1871,7 @@ function ChatThreadPane({
 				variant="ghost"
 			>
 				<SquareTerminal className="size-3.5" />
-				Terminal
+				{t("page.terminal.label")}
 			</Button>
 		) : undefined;
 	// Threads opened on Cloud have no captured Local config.
@@ -2227,11 +2242,11 @@ function ChatThreadPane({
 				throw new Error(
 					error instanceof Error && error.message.trim()
 						? error.message
-						: "The folder picker could not be opened.",
+						: t("page.environment.folderPickerFailed"),
 				);
 			}
 		},
-		[environmentId, onPickRemoteWorkspaceDirectory, remoteEnvironment],
+		[environmentId, onPickRemoteWorkspaceDirectory, remoteEnvironment, t],
 	);
 
 	useEffect(() => {
@@ -2347,11 +2362,11 @@ function ChatThreadPane({
 			if (supportedFiles.length !== files.length) {
 				toast({
 					title: isCloudSession
-						? "Unsupported cloud attachment"
-						: "Unsupported image format",
+						? t("page.attachments.unsupportedCloudTitle")
+						: t("page.attachments.unsupportedImageTitle"),
 					description: isCloudSession
-						? "Choose PNG, JPEG, GIF, or WebP images, or switch to Local to attach other files."
-						: "Convert the image to PNG, JPEG, GIF, or WebP before attaching it.",
+						? t("page.attachments.unsupportedCloudDescription")
+						: t("page.attachments.unsupportedImageDescription"),
 				});
 			}
 			setPendingAttachments((current) => {
@@ -2370,13 +2385,16 @@ function ChatThreadPane({
 				}
 				const error = isCloudSession && cloudImageAttachmentError(next);
 				if (error) {
-					toast({ title: "Cloud attachment limit", description: error });
+					toast({
+						title: t("page.attachments.cloudLimitTitle"),
+						description: error,
+					});
 					return current;
 				}
 				return next;
 			});
 		},
-		[isCloudSession, setPendingAttachments],
+		[isCloudSession, setPendingAttachments, t],
 	);
 
 	const handleRestoreHandoffDraft = useCallback(
@@ -2411,8 +2429,8 @@ function ChatThreadPane({
 			if (!draft) return;
 			if (draftRef.current.text.trim() || draftRef.current.attachments.length) {
 				toast({
-					title: "Your current draft is unchanged",
-					description: "Send or clear it before restoring the /cloud draft.",
+					title: t("page.handoff.currentDraftUnchangedTitle"),
+					description: t("page.handoff.currentDraftUnchangedDescription"),
 				});
 				return;
 			}
@@ -2435,6 +2453,7 @@ function ChatThreadPane({
 			onOpenSessionById,
 			threadId,
 			sourceSessionId,
+			t,
 		],
 	);
 
@@ -2445,16 +2464,16 @@ function ChatThreadPane({
 			if (isCloudSession) {
 				setPromptInput(commandDraft);
 				toast({
-					title: "Already in Cline Cloud",
-					description: "Handoff is available from local sessions.",
+					title: t("page.handoff.alreadyInCloudTitle"),
+					description: t("page.handoff.alreadyInCloudDescription"),
 				});
 				return;
 			}
 			if (!sourceSessionId) {
 				setPromptInput(commandDraft);
 				toast({
-					title: "Start the local session first",
-					description: "Send at least one message before handing off to cloud.",
+					title: t("page.handoff.startLocalFirstTitle"),
+					description: t("page.handoff.startLocalFirstDescription"),
 				});
 				return;
 			}
@@ -2466,9 +2485,8 @@ function ChatThreadPane({
 			) {
 				setPromptInput(commandDraft);
 				toast({
-					title: "Wait for the current turn",
-					description:
-						"Handoff can start once the local agent is idle and its prompt queue is empty.",
+					title: t("page.handoff.waitCurrentTurnTitle"),
+					description: t("page.handoff.waitCurrentTurnDescription"),
 				});
 				return;
 			}
@@ -2476,7 +2494,7 @@ function ChatThreadPane({
 			if (attachmentError) {
 				setPromptInput(commandDraft);
 				toast({
-					title: "Handoff is not ready",
+					title: t("page.handoff.notReadyTitle"),
 					description: attachmentError,
 					variant: "destructive",
 				});
@@ -2490,8 +2508,8 @@ function ChatThreadPane({
 			if (!signal) {
 				setPromptInput(commandDraft);
 				toast({
-					title: "Handoff is already starting",
-					description: "Wait for the current handoff request to finish.",
+					title: t("page.handoff.alreadyStartingTitle"),
+					description: t("page.handoff.alreadyStartingDescription"),
 				});
 				return;
 			}
@@ -2526,9 +2544,7 @@ function ChatThreadPane({
 				}
 				if ("previousHandoff" in preparation) {
 					handoffLifecycle.onPreparationRejected(sourceSessionId, {
-						error: new Error(
-							"Your earlier cloud task completed. Check it before starting another task.",
-						),
+						error: new Error(t("page.handoff.earlierTaskCompleted")),
 						nextCommand,
 						sourceAttachments,
 						silent: true,
@@ -2570,7 +2586,7 @@ function ChatThreadPane({
 					type: "progress",
 					sourceSessionId,
 					phase: "checking",
-					message: "Publishing the approved Git checkpoint...",
+					message: t("page.handoff.publishingCheckpoint"),
 				});
 				const result = await desktopClient.invoke<HandoffResponse>(
 					"chat_session_command",
@@ -2634,6 +2650,7 @@ function ChatThreadPane({
 			setPromptInput,
 			status,
 			onHandoffUiAction,
+			t,
 		],
 	);
 
@@ -2826,8 +2843,8 @@ function ChatThreadPane({
 			if (!deleted) {
 				toast({
 					variant: "destructive",
-					title: "Delete failed",
-					description: "The session could not be removed from local history.",
+					title: t("page.session.deleteFailed"),
+					description: t("page.session.deleteFailedDescription"),
 				});
 				return;
 			}
@@ -2851,10 +2868,10 @@ function ChatThreadPane({
 			const description =
 				error instanceof Error
 					? error.message
-					: "The session could not be removed from local history.";
+					: t("page.session.deleteFailedDescription");
 			toast({
 				variant: "destructive",
-				title: "Delete failed",
+				title: t("page.session.deleteFailed"),
 				description,
 			});
 		} finally {
@@ -2870,6 +2887,7 @@ function ChatThreadPane({
 		threadId,
 		setPendingAttachments,
 		setPromptInput,
+		t,
 	]);
 
 	const handleExecutionTargetChange = useCallback(
@@ -3059,12 +3077,12 @@ function ChatThreadPane({
 			await openExternalUrl(dashboardUrl);
 		})().catch(() =>
 			toast({
-				title: "Unable to open the browser",
-				description: `Open the cloud task: ${dashboardUrl}`,
+				title: t("page.handoff.openBrowserFailed"),
+				description: t("page.handoff.openCloudTaskLink", { url: dashboardUrl }),
 				variant: "destructive",
 			}),
 		);
-	}, [handoffUi, cloudAgentsEnabled, onOpenSessionById, threadId]);
+	}, [handoffUi, cloudAgentsEnabled, onOpenSessionById, threadId, t]);
 
 	const firstUserMessage = messages.find(
 		(message) => message.role === "user",
@@ -3185,7 +3203,7 @@ function ChatThreadPane({
 				);
 			} catch (error) {
 				toast({
-					title: "Rename failed",
+					title: t("page.session.renameFailed"),
 					description: humanizeCloudSessionError(
 						error instanceof Error ? error.message : String(error),
 					),
@@ -3201,6 +3219,7 @@ function ChatThreadPane({
 			historySession?.metadata,
 			onUpdateSessionMetadata,
 			renamingSession,
+			t,
 		],
 	);
 
@@ -3285,10 +3304,10 @@ function ChatThreadPane({
 				<div className="h-5 w-5 animate-spin rounded-full border-2 border-muted-foreground border-t-transparent" />
 				<p className="text-sm text-muted-foreground">
 					{chatTransportState === "unavailable"
-						? "Desktop backend unavailable"
+						? t("page.boot.backendUnavailable")
 						: chatTransportState !== "connected"
-							? "Connecting..."
-							: "Loading..."}
+							? t("page.boot.connecting")
+							: t("page.boot.loading")}
 				</p>
 				{chatTransportError ? (
 					<p className="max-w-xl px-6 text-center text-xs text-muted-foreground">
@@ -3348,7 +3367,9 @@ function ChatThreadPane({
 			provider={config.provider}
 			reasoningEffort={config.reasoningEffort}
 			status={status}
-			placeholder={showingHistoryPreview ? "Getting session ready…" : undefined}
+			placeholder={
+				showingHistoryPreview ? t("page.session.readyPlaceholder") : undefined
+			}
 			isCompacting={isCompacting}
 			summary={summary}
 			thinking={config.thinking}
@@ -3403,7 +3424,7 @@ function ChatThreadPane({
 				disabled={isCloudSessionExpired || showingHistoryPreview}
 				description={
 					isCloudSession
-						? "Images will be added to your next message"
+						? t("page.attachments.dropZoneCloudDescription")
 						: undefined
 				}
 				onAttachFiles={handleAttachFiles}
@@ -3455,7 +3476,7 @@ function ChatThreadPane({
 						displayedIsSwitching &&
 						displayedMessages.length === 0 ? (
 							// Keep opening an existing cloud session visually continuous.
-							<CloudProvisioningPane phase="Opening session..." />
+							<CloudProvisioningPane phase={t("page.boot.openingSession")} />
 						) : (
 							<ChatMessages
 								onAnswerAskQuestion={handleAnswerAskQuestion}
@@ -3467,7 +3488,7 @@ function ChatThreadPane({
 								errorAction={
 									cloudConnectUrl
 										? {
-												label: "Connect GitHub",
+												label: t("chat.cloudHandoff.connectGitHub"),
 												onClick: () => openGitHubConnect(cloudConnectUrl),
 											}
 										: undefined
@@ -3605,11 +3626,13 @@ function ChatThreadPane({
 			>
 				<AlertDialogContent>
 					<AlertDialogHeader>
-						<AlertDialogTitle>Delete Session?</AlertDialogTitle>
+						<AlertDialogTitle>
+							{t("page.session.deleteQuestion")}
+						</AlertDialogTitle>
 						<AlertDialogDescription>
 							{isCloudSession
-								? "This cloud session and its workspace will be deleted."
-								: "This session will be removed from local history."}
+								? t("page.session.deleteCloudDescription")
+								: t("page.session.deleteLocalDescription")}
 							{!isCloudSession &&
 							isTaskWorktreePath(config.workspaceRoot || config.cwd || "")
 								? ` ${TASK_WORKTREE_DELETE_WARNING}`
@@ -3618,14 +3641,14 @@ function ChatThreadPane({
 					</AlertDialogHeader>
 					<AlertDialogFooter>
 						<AlertDialogCancel disabled={deletingSession}>
-							Cancel
+							{t("sessions.cancel")}
 						</AlertDialogCancel>
 						<AlertDialogAction
 							className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
 							disabled={deletingSession}
 							onClick={() => void handleDeleteSession()}
 						>
-							{deletingSession ? "Deleting..." : "Delete"}
+							{deletingSession ? t("sessions.deleting") : t("sessions.delete")}
 						</AlertDialogAction>
 					</AlertDialogFooter>
 				</AlertDialogContent>
