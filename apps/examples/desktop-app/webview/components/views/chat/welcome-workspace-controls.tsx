@@ -999,7 +999,7 @@ function WorktreeToggle({
 						onChange(checked ? "worktree" : "local")
 					}
 				/>
-				Worktree
+				{t("chat.welcomeWorkspaceControls.worktree")}
 			</label>
 			<Tooltip>
 				<TooltipTrigger asChild>

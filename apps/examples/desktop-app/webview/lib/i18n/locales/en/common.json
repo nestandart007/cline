@@ -1459,6 +1459,7 @@
 			"loading": "Loading...",
 			"noBranchesFound": "No branches found",
 			"aboutWorktrees": "About worktrees",
+			"worktree": "Worktree",
 			"worktreeTooltip": "Runs the task on a separate copy of this folder on its own branch, so your files stay untouched until you merge.",
 			"waitingForBrowserDots": "Waiting for browser...",
 			"signInToUseCloud": "Sign in to use Cloud"

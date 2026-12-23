@@ -1488,7 +1488,8 @@
 			"searchBranchesShort": "Поиск веток",
 			"loading": "Загрузка...",
 			"noBranchesFound": "Ветки не найдены",
-			"aboutWorktrees": "О worktree",
+			"aboutWorktrees": "О рабочем дереве",
+			"worktree": "Рабочее дерево",
 			"worktreeTooltip": "Задача выполняется на отдельной копии этой папки в собственной ветке, поэтому ваши файлы останутся нетронутыми до слияния.",
 			"waitingForBrowserDots": "Ожидание браузера...",
 			"signInToUseCloud": "Войдите, чтобы использовать Cloud"
