@@ -14,6 +14,7 @@ import type {
 	ReactNode,
 } from "react";
 import { isValidElement, memo, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
 	type Components,
 	defaultRemarkPlugins,
@@ -56,6 +57,7 @@ export function MarkdownLinkSafetyModal({
 	onConfirm,
 	url,
 }: LinkSafetyModalProps) {
+	const { t } = useTranslation();
 	return (
 		<AlertDialog
 			onOpenChange={(open) => {
@@ -65,17 +67,21 @@ export function MarkdownLinkSafetyModal({
 		>
 			<AlertDialogContent>
 				<AlertDialogHeader>
-					<AlertDialogTitle>Open external link?</AlertDialogTitle>
+					<AlertDialogTitle>
+						{t("ui.markdown.openExternalLinkTitle")}
+					</AlertDialogTitle>
 					<AlertDialogDescription>
-						You are about to leave Cline and visit this address.
+						{t("ui.markdown.openExternalLinkDescription")}
 					</AlertDialogDescription>
 				</AlertDialogHeader>
 				<div className="max-h-32 overflow-y-auto wrap-break-word rounded-md bg-muted p-3 font-mono text-sm">
 					{url}
 				</div>
 				<AlertDialogFooter>
-					<AlertDialogCancel>Cancel</AlertDialogCancel>
-					<AlertDialogAction onClick={onConfirm}>Open link</AlertDialogAction>
+					<AlertDialogCancel>{t("ui.markdown.cancel")}</AlertDialogCancel>
+					<AlertDialogAction onClick={onConfirm}>
+						{t("ui.markdown.openLink")}
+					</AlertDialogAction>
 				</AlertDialogFooter>
 			</AlertDialogContent>
 		</AlertDialog>

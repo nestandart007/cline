@@ -4,6 +4,7 @@ import { clineProviderStageNotice } from "@cline/shared/browser";
 import { Button } from "@cline/ui";
 import { CircleAlert, ExternalLink } from "lucide-react";
 import { type ReactNode, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
 	Dialog,
 	DialogContent,
@@ -70,6 +71,7 @@ export function ClineProviderStageNotice({
 	visible: boolean;
 	onConfigure: () => void;
 }) {
+	const { t } = useTranslation();
 	const { clineProviderStage } = useFeatureFlags();
 	const [dismissedStage, setDismissedStage] = useState(readDismissedStage);
 	const notice = clineProviderStageNotice(clineProviderStage, "conversations");
@@ -91,7 +93,7 @@ export function ClineProviderStageNotice({
 				<CircleAlert aria-hidden className="size-3.5 shrink-0" />
 				<span className="min-w-0 truncate">{notice.title}</span>
 				<NoticeLink className="shrink-0" href={notice.announcementUrl}>
-					Read the announcement
+					{t("providerNotice.readAnnouncement")}
 				</NoticeLink>
 			</div>
 		);
@@ -143,10 +145,12 @@ export function ClineProviderStageNotice({
 				<div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-foreground">
 					{linkAt < 0 && (
 						<NoticeLink href={notice.announcementUrl}>
-							Read the announcement
+							{t("providerNotice.readAnnouncement")}
 						</NoticeLink>
 					)}
-					<NoticeLink href={notice.refundsUrl}>Refunds and billing</NoticeLink>
+					<NoticeLink href={notice.refundsUrl}>
+						{t("providerNotice.refundsAndBilling")}
+					</NoticeLink>
 				</div>
 				<div className="flex justify-end gap-2">
 					<Button
@@ -157,7 +161,7 @@ export function ClineProviderStageNotice({
 						tone="neutral"
 						type="button"
 					>
-						Choose another provider
+						{t("providerNotice.chooseAnotherProvider")}
 					</Button>
 				</div>
 			</DialogContent>

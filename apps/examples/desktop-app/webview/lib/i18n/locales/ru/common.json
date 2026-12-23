@@ -991,6 +991,67 @@
 				"commandRequired": "Для локальных серверов требуется команда.",
 				"urlRequired": "Для удалённых серверов требуется URL сервера."
 			}
+		},
+		"account": {
+			"description": "Лучшие модели Anthropic, OpenAI, Google и другие в одном аккаунте. Платите по мере использования или оформите подписку ClinePass.",
+			"sidecarTooOld": "Десктопный бэкенд запущен из старой сборки и не поддерживает команды аккаунта. Перезапустите бэкенд или перезагрузите приложение, затем повторите попытку.",
+			"retry": "Повторить",
+			"signOut": "Выйти",
+			"signingOut": "Выход…",
+			"tabs": {
+				"overview": "Обзор",
+				"usage": "Использование",
+				"billing": "Биллинг"
+			},
+			"signedOut": {
+				"title": "Войдите в Cline",
+				"description": "Подключите аккаунт Cline, чтобы просматривать кредиты, использование, биллинг и данные организации.",
+				"signIn": "Войти",
+				"signingIn": "Вход…",
+				"createAccount": "Создать аккаунт",
+				"cancel": "Отмена",
+				"confirmCode": "Подтвердите этот код в браузере:"
+			},
+			"memberSince": "В аккаунте с {{date}}",
+			"privacySettings": "Настройки приватности",
+			"openDashboard": "Открыть панель управления",
+			"active": "Активен",
+			"switch": "Переключить",
+			"personal": "Личный",
+			"personalAccount": "Личный аккаунт",
+			"clinePass": {
+				"manage": "Управлять",
+				"includedModels": "Включённые модели",
+				"orgNotice": "Аккаунты организаций не могут использовать ClinePass. Переключитесь на личный аккаунт ниже, чтобы им пользоваться.",
+				"personalNotice": "Выберите провайдера ClinePass, чтобы использовать эти модели. Остальные модели расходуют ваши кредиты."
+			},
+			"balance": {
+				"organizationTitle": "Баланс {{name}}",
+				"creditsTitle": "Баланс кредитов",
+				"buy": "Пополнить",
+				"personalCredits": "Личный аккаунт: {{amount}} кредитов"
+			},
+			"organizations": {
+				"title": "Организации",
+				"create": "Создать"
+			},
+			"usage": {
+				"organizationDescription": "Недавнее использование API и расход токенов для {{name}}.",
+				"description": "Недавнее использование API и расход токенов по всем провайдерам.",
+				"modelHeader": "Модель",
+				"tokensHeader": "Токены",
+				"creditsHeader": "Кредиты",
+				"timeHeader": "Время",
+				"empty": "Транзакции использования пока отсутствуют.",
+				"seeMore": "Подробнее"
+			},
+			"billing": {
+				"description": "История платежей и покупки кредитов.",
+				"empty": "Платежи пока отсутствуют.",
+				"dateHeader": "Дата",
+				"amountHeader": "Сумма",
+				"creditsHeader": "Кредиты"
+			}
 		}
 	},
 	"marketplace": {
@@ -1879,67 +1940,6 @@
 			"skipForNow": "Пропустить",
 			"sessionEnded": "Сессия вашего аккаунта Cline завершилась. Войдите снова, чтобы подключить GitHub.",
 			"connectFailed": "Не удалось начать подключение к GitHub: {{reason}}"
-		},
-		"account": {
-			"description": "Лучшие модели Anthropic, OpenAI, Google и другие в одном аккаунте. Платите по мере использования или оформите подписку ClinePass.",
-			"sidecarTooOld": "Десктопный бэкенд запущен из старой сборки и не поддерживает команды аккаунта. Перезапустите бэкенд или перезагрузите приложение, затем повторите попытку.",
-			"retry": "Повторить",
-			"signOut": "Выйти",
-			"signingOut": "Выход…",
-			"tabs": {
-				"overview": "Обзор",
-				"usage": "Использование",
-				"billing": "Биллинг"
-			},
-			"signedOut": {
-				"title": "Войдите в Cline",
-				"description": "Подключите аккаунт Cline, чтобы просматривать кредиты, использование, биллинг и данные организации.",
-				"signIn": "Войти",
-				"signingIn": "Вход…",
-				"createAccount": "Создать аккаунт",
-				"cancel": "Отмена",
-				"confirmCode": "Подтвердите этот код в браузере:"
-			},
-			"memberSince": "В аккаунте с {{date}}",
-			"privacySettings": "Настройки приватности",
-			"openDashboard": "Открыть панель управления",
-			"active": "Активен",
-			"switch": "Переключить",
-			"personal": "Личный",
-			"personalAccount": "Личный аккаунт",
-			"clinePass": {
-				"manage": "Управлять",
-				"includedModels": "Включённые модели",
-				"orgNotice": "Аккаунты организаций не могут использовать ClinePass. Переключитесь на личный аккаунт ниже, чтобы им пользоваться.",
-				"personalNotice": "Выберите провайдера ClinePass, чтобы использовать эти модели. Остальные модели расходуют ваши кредиты."
-			},
-			"balance": {
-				"organizationTitle": "Баланс {{name}}",
-				"creditsTitle": "Баланс кредитов",
-				"buy": "Пополнить",
-				"personalCredits": "Личный аккаунт: {{amount}} кредитов"
-			},
-			"organizations": {
-				"title": "Организации",
-				"create": "Создать"
-			},
-			"usage": {
-				"organizationDescription": "Недавнее использование API и расход токенов для {{name}}.",
-				"description": "Недавнее использование API и расход токенов по всем провайдерам.",
-				"modelHeader": "Модель",
-				"tokensHeader": "Токены",
-				"creditsHeader": "Кредиты",
-				"timeHeader": "Время",
-				"empty": "Транзакции использования пока отсутствуют.",
-				"seeMore": "Подробнее"
-			},
-			"billing": {
-				"description": "История платежей и покупки кредитов.",
-				"empty": "Платежи пока отсутствуют.",
-				"dateHeader": "Дата",
-				"amountHeader": "Сумма",
-				"creditsHeader": "Кредиты"
-			}
 		}
 	},
 	"page": {
@@ -2082,5 +2082,65 @@
 		"hideWithShortcut": "Скрыть терминал (Ctrl+`)",
 		"closeTab": "Закрыть {{label}}",
 		"kill": "Завершить терминал"
+	},
+	"hubStartup": {
+		"exportingDiagnostics": "Экспорт диагностики…",
+		"savedTo": "Диагностика сохранена в {{path}}",
+		"backendUnresponsiveTitle": "Десктопный бэкенд Cline не отвечает",
+		"backendUnresponsiveBody": "Cline продолжает попытки в фоновом режиме. Перезагрузите, чтобы попробовать прямо сейчас.",
+		"reload": "Перезагрузить",
+		"hubFailedTitle": "Cline не удалось подключиться к Hub",
+		"hubFailedBody": "{{error}} Повторите попытку или экспортируйте диагностику и отправьте файл команде Cline, если это повторяется.",
+		"retry": "Повторить",
+		"exportDiagnostics": "Экспортировать диагностику",
+		"starting": "Запуск Cline…"
+	},
+	"sessionCommandBar": {
+		"dialogDescription": "Поиск сообщений во всех сессиях Cline",
+		"title": "Поиск по истории сессий",
+		"placeholder": "Поиск по всей истории сессий…",
+		"searching": "Поиск по сессиям…",
+		"noResults": "Совпадений в истории сессий нет.",
+		"heading": "История сессий"
+	},
+	"windowControls": {
+		"minimize": "Свернуть",
+		"restore": "Восстановить",
+		"maximize": "Развернуть",
+		"close": "Закрыть"
+	},
+	"providerNotice": {
+		"readAnnouncement": "Читать анонс",
+		"refundsAndBilling": "Возвраты и оплата",
+		"chooseAnotherProvider": "Выбрать другого провайдера"
+	},
+	"ui": {
+		"pagination": {
+			"label": "Пагинация",
+			"goToPrevious": "Предыдущая страница",
+			"previous": "Назад",
+			"goToNext": "Следующая страница",
+			"next": "Вперёд",
+			"morePages": "Ещё страницы"
+		},
+		"breadcrumb": {
+			"label": "Навигационная цепочка",
+			"more": "Ещё"
+		},
+		"spinner": {
+			"loading": "Загрузка"
+		},
+		"sidebar": {
+			"title": "Боковая панель",
+			"mobileDescription": "Отображает мобильную боковую панель.",
+			"toggle": "Переключить боковую панель",
+			"railHint": "Перетащите, чтобы изменить размер, или нажмите, чтобы переключить боковую панель"
+		},
+		"markdown": {
+			"openExternalLinkTitle": "Открыть внешнюю ссылку?",
+			"openExternalLinkDescription": "Вы собираетесь покинуть Cline и перейти по этому адресу.",
+			"cancel": "Отмена",
+			"openLink": "Открыть ссылку"
+		}
 	}
 }

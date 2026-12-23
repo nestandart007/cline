@@ -971,6 +971,67 @@
 				"commandRequired": "Command is required for local servers.",
 				"urlRequired": "Server URL is required for remote servers."
 			}
+		},
+		"account": {
+			"description": "The latest models from Anthropic, OpenAI, Google, and more with one account. Pay as you go, or subscribe with ClinePass.",
+			"sidecarTooOld": "The desktop sidecar is running an older build that does not support account commands. Restart the sidecar or reload the app, then try again.",
+			"retry": "Retry",
+			"signOut": "Sign Out",
+			"signingOut": "Signing Out",
+			"tabs": {
+				"overview": "Overview",
+				"usage": "Usage",
+				"billing": "Billing"
+			},
+			"signedOut": {
+				"title": "Sign in to Cline",
+				"description": "Connect your Cline account to review credits, usage, billing, and organization details.",
+				"signIn": "Sign in",
+				"signingIn": "Signing in",
+				"createAccount": "Create account",
+				"cancel": "Cancel",
+				"confirmCode": "Confirm this code in your browser:"
+			},
+			"memberSince": "Member since {{date}}",
+			"privacySettings": "Privacy settings",
+			"openDashboard": "Open dashboard",
+			"active": "Active",
+			"switch": "Switch",
+			"personal": "Personal",
+			"personalAccount": "Personal account",
+			"clinePass": {
+				"manage": "Manage",
+				"includedModels": "Included models",
+				"orgNotice": "Organization accounts can't use ClinePass. Switch to your personal account below to use it.",
+				"personalNotice": "Choose the ClinePass provider to use these. Other models use your credits."
+			},
+			"balance": {
+				"organizationTitle": "{{name}} Balance",
+				"creditsTitle": "Credits Balance",
+				"buy": "Credit",
+				"personalCredits": "Personal account: {{amount}} credits"
+			},
+			"organizations": {
+				"title": "Organizations",
+				"create": "Create"
+			},
+			"usage": {
+				"organizationDescription": "Recent API usage and token consumption for {{name}}.",
+				"description": "Recent API usage and token consumption across all providers.",
+				"modelHeader": "Model",
+				"tokensHeader": "Tokens",
+				"creditsHeader": "Credits",
+				"timeHeader": "Time",
+				"empty": "No usage transactions yet.",
+				"seeMore": "See More"
+			},
+			"billing": {
+				"description": "Payment history and credit purchases.",
+				"empty": "No payment transactions yet.",
+				"dateHeader": "Date",
+				"amountHeader": "Amount",
+				"creditsHeader": "Credits"
+			}
 		}
 	},
 	"marketplace": {
@@ -1833,67 +1894,6 @@
 			"skipForNow": "Skip for now",
 			"sessionEnded": "Your Cline account session ended. Sign in again to connect GitHub.",
 			"connectFailed": "Failed to start the GitHub connection: {{reason}}"
-		},
-		"account": {
-			"description": "The latest models from Anthropic, OpenAI, Google, and more with one account. Pay as you go, or subscribe with ClinePass.",
-			"sidecarTooOld": "The desktop sidecar is running an older build that does not support account commands. Restart the sidecar or reload the app, then try again.",
-			"retry": "Retry",
-			"signOut": "Sign Out",
-			"signingOut": "Signing Out",
-			"tabs": {
-				"overview": "Overview",
-				"usage": "Usage",
-				"billing": "Billing"
-			},
-			"signedOut": {
-				"title": "Sign in to Cline",
-				"description": "Connect your Cline account to review credits, usage, billing, and organization details.",
-				"signIn": "Sign in",
-				"signingIn": "Signing in",
-				"createAccount": "Create account",
-				"cancel": "Cancel",
-				"confirmCode": "Confirm this code in your browser:"
-			},
-			"memberSince": "Member since {{date}}",
-			"privacySettings": "Privacy settings",
-			"openDashboard": "Open dashboard",
-			"active": "Active",
-			"switch": "Switch",
-			"personal": "Personal",
-			"personalAccount": "Personal account",
-			"clinePass": {
-				"manage": "Manage",
-				"includedModels": "Included models",
-				"orgNotice": "Organization accounts can't use ClinePass. Switch to your personal account below to use it.",
-				"personalNotice": "Choose the ClinePass provider to use these. Other models use your credits."
-			},
-			"balance": {
-				"organizationTitle": "{{name}} Balance",
-				"creditsTitle": "Credits Balance",
-				"buy": "Credit",
-				"personalCredits": "Personal account: {{amount}} credits"
-			},
-			"organizations": {
-				"title": "Organizations",
-				"create": "Create"
-			},
-			"usage": {
-				"organizationDescription": "Recent API usage and token consumption for {{name}}.",
-				"description": "Recent API usage and token consumption across all providers.",
-				"modelHeader": "Model",
-				"tokensHeader": "Tokens",
-				"creditsHeader": "Credits",
-				"timeHeader": "Time",
-				"empty": "No usage transactions yet.",
-				"seeMore": "See More"
-			},
-			"billing": {
-				"description": "Payment history and credit purchases.",
-				"empty": "No payment transactions yet.",
-				"dateHeader": "Date",
-				"amountHeader": "Amount",
-				"creditsHeader": "Credits"
-			}
 		}
 	},
 	"page": {
@@ -2034,5 +2034,65 @@
 		"hideWithShortcut": "Hide terminal (Ctrl+`)",
 		"closeTab": "Close {{label}}",
 		"kill": "Kill terminal"
+	},
+	"hubStartup": {
+		"exportingDiagnostics": "Exporting diagnostics…",
+		"savedTo": "Diagnostics saved to {{path}}",
+		"backendUnresponsiveTitle": "Cline's desktop backend isn't responding",
+		"backendUnresponsiveBody": "Cline keeps trying in the background. Reload to try again now.",
+		"reload": "Reload",
+		"hubFailedTitle": "Cline couldn't connect to its Hub",
+		"hubFailedBody": "{{error}} Retry, or export diagnostics and share the file with the Cline team if this keeps happening.",
+		"retry": "Retry",
+		"exportDiagnostics": "Export diagnostics",
+		"starting": "Starting Cline…"
+	},
+	"sessionCommandBar": {
+		"dialogDescription": "Search messages across all Cline sessions",
+		"title": "Search session history",
+		"placeholder": "Search all session history…",
+		"searching": "Searching sessions…",
+		"noResults": "No matching session history.",
+		"heading": "Session history"
+	},
+	"windowControls": {
+		"minimize": "Minimize",
+		"restore": "Restore",
+		"maximize": "Maximize",
+		"close": "Close"
+	},
+	"providerNotice": {
+		"readAnnouncement": "Read the announcement",
+		"refundsAndBilling": "Refunds and billing",
+		"chooseAnotherProvider": "Choose another provider"
+	},
+	"ui": {
+		"pagination": {
+			"label": "Pagination",
+			"goToPrevious": "Go to previous page",
+			"previous": "Previous",
+			"goToNext": "Go to next page",
+			"next": "Next",
+			"morePages": "More pages"
+		},
+		"breadcrumb": {
+			"label": "Breadcrumb",
+			"more": "More"
+		},
+		"spinner": {
+			"loading": "Loading"
+		},
+		"sidebar": {
+			"title": "Sidebar",
+			"mobileDescription": "Displays the mobile sidebar.",
+			"toggle": "Toggle Sidebar",
+			"railHint": "Drag to resize or click to toggle sidebar"
+		},
+		"markdown": {
+			"openExternalLinkTitle": "Open external link?",
+			"openExternalLinkDescription": "You are about to leave Cline and visit this address.",
+			"cancel": "Cancel",
+			"openLink": "Open link"
+		}
 	}
 }
