@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import "@/lib/i18n";
 
 const mocks = vi.hoisted(() => ({
 	invoke: vi.fn(),

@@ -263,7 +263,31 @@
 			"alreadyImported_other": "{{count}} already imported",
 			"scanFailedLabel": "Scan failed",
 			"scanning": "Scanning…",
-			"scanFailed": "Couldn't scan for sessions: {{error}}"
+			"scanFailed": "Couldn't scan for sessions: {{error}}",
+			"scanningForSessions": "Scanning for sessions…",
+			"emptyHint": "Cline looks for local history from Claude Code, Codex, and opencode. Nothing importable turned up on this machine.",
+			"filterAriaLabel": "Filter sessions",
+			"filterPlaceholder": "Filter by title or folder",
+			"selectAll": "Select all",
+			"selectAllAriaLabel": "Select all sessions",
+			"selectAllToolAriaLabel": "Select all {{tool}} sessions",
+			"selectedOf": "{{selected}} of {{total}} selected",
+			"selectedCount": "{{count}} selected",
+			"importAriaLabel": "Import \"{{title}}\"",
+			"importedBadge": "Imported",
+			"messageCount_one": "{{count}} message",
+			"messageCount_other": "{{count}} messages",
+			"noMatch": "No sessions match \"{{query}}\".",
+			"importing": "Importing sessions…",
+			"importingShort": "Importing…",
+			"importedCount_one": "Imported {{count}} session.",
+			"importedCount_other": "Imported {{count}} sessions.",
+			"noneImported": "No sessions were imported.",
+			"failedCount": "{{count}} failed.",
+			"inHistory": "They're in your history now.",
+			"availableCount": "{{count}} available",
+			"importAction": "Import",
+			"done": "Done"
 		},
 		"inUse": "In use",
 		"audioBadges": {
@@ -1935,5 +1959,80 @@
 		"terminal": {
 			"label": "Terminal"
 		}
+	},
+	"appUpdate": {
+		"restartFailed": "Restart failed",
+		"checking": "Checking for updates...",
+		"checkFailedTitle": "Unable to check for updates",
+		"checkFailedDescription": "The update check could not be started. Try again in a moment.",
+		"checkErrorTitle": "Update check failed",
+		"unknownError": "Unknown error",
+		"upToDateTitle": "You're up to date",
+		"upToDateDescription": "You're already running the latest version of Cline.",
+		"readyDescription": "The new version has been downloaded. Restart now, or later from the update button next to the Cline logo."
+	},
+	"speechInput": {
+		"recordSpeech": "Record speech",
+		"stopRecording": "Stop recording",
+		"stopBrowserRecognition": "Stop browser speech recognition",
+		"recordWithBrowserRecognition": "Record with browser speech recognition",
+		"unsupported": "Speech input is not supported in this browser",
+		"stopHint": "Click Stop to transcribe your recording.",
+		"recognitionFailed": "Speech recognition failed",
+		"recordingFailed": "Audio recording failed"
+	},
+	"agenda": {
+		"reviewDialog": {
+			"description": "Review the exact revision before it can start a new agent session.",
+			"approve": "Approve",
+			"reject": "Reject",
+			"notNow": "Not now",
+			"revision": "Revision",
+			"priority": "Priority",
+			"type": "Type",
+			"mode": "Mode",
+			"scope": "Scope",
+			"expires": "Expires",
+			"available": "Available",
+			"assignee": "Assignee",
+			"model": "Model",
+			"workingDirectory": "Working directory",
+			"runLimits": "Run limits",
+			"taskDescription": "Description",
+			"instructions": "Instructions",
+			"systemPromptOverride": "System prompt override",
+			"files": "Files",
+			"generalScope": "General / chat workspace",
+			"defaultAgent": "Default agent",
+			"clineDefault": "Cline default",
+			"defaultModel": "default",
+			"hubDefaults": "Hub defaults",
+			"iterations_one": "{{count}} iteration",
+			"iterations_other": "{{count}} iterations",
+			"timeoutSeconds": "{{seconds}}s timeout"
+		}
+	},
+	"hubUpdate": {
+		"requiredTitle": "Cline Hub update required",
+		"requiredSessionsDescription": "Cline needs a newer Cline Hub, but the running one is still serving {{sessions}}.",
+		"requiredChoiceDescription": "Update Now stops that Hub and interrupts its sessions. Quit Cline closes this app and leaves the Hub running, so you can update later.",
+		"quitCline": "Quit Cline",
+		"updateNow": "Update Now",
+		"updating": "Updating…",
+		"tryAgain": "Try again",
+		"hubUpgradeFailed": "Updating the Cline Hub failed. Try again, or run 'cline doctor fix' in a terminal.",
+		"updatedTitle": "Cline Hub was updated",
+		"updatedDescription": "Another Cline installation updated the shared Cline Hub, and it no longer matches this app. Update and restart Cline to stay in sync with the running Hub.",
+		"updatedDescriptionWithVersion": "Another Cline installation updated the shared Cline Hub (core {{version}}), and it no longer matches this app. Update and restart Cline to stay in sync with the running Hub.",
+		"later": "Later",
+		"checkingUpdates": "Checking for updates…",
+		"updateAndRestart": "Update and restart"
+	},
+	"terminal": {
+		"resize": "Resize terminal",
+		"new": "New terminal",
+		"hideWithShortcut": "Hide terminal (Ctrl+`)",
+		"closeTab": "Close {{label}}",
+		"kill": "Kill terminal"
 	}
 }

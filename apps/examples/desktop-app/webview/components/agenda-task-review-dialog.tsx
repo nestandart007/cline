@@ -2,6 +2,7 @@
 
 import type { AgendaTaskRecord } from "@cline/shared";
 import { Loader2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -16,8 +17,8 @@ export function AgendaTaskReviewDialog({
 	task,
 	open,
 	pending,
-	confirmLabel = "Approve",
-	rejectLabel = "Reject",
+	confirmLabel,
+	rejectLabel,
 	onOpenChange,
 	onConfirm,
 	onReject,
@@ -31,6 +32,8 @@ export function AgendaTaskReviewDialog({
 	onConfirm: (task: AgendaTaskRecord) => void | Promise<void>;
 	onReject?: (task: AgendaTaskRecord) => void | Promise<void>;
 }) {
+	const { t } = useTranslation();
+
 	return (
 		<Dialog onOpenChange={onOpenChange} open={open}>
 			<DialogContent className="h-[min(720px,calc(100dvh-2rem))] w-[min(640px,calc(100vw-2rem))] max-w-none grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden">
@@ -39,76 +42,102 @@ export function AgendaTaskReviewDialog({
 						<DialogHeader>
 							<DialogTitle>{task.title}</DialogTitle>
 							<DialogDescription>
-								Review the exact revision before it can start a new agent
-								session.
+								{t("agenda.reviewDialog.description")}
 							</DialogDescription>
 						</DialogHeader>
 						<div className="min-h-0 space-y-4 overflow-y-auto pr-1">
 							<div className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-md border bg-muted/20 p-3 text-xs">
-								<ReviewField label="Revision" value={String(task.revision)} />
-								<ReviewField label="Priority" value={`P${task.priority}`} />
-								<ReviewField label="Type" value={task.type} />
-								<ReviewField label="Mode" value={task.mode ?? "act"} />
 								<ReviewField
-									label="Scope"
+									label={t("agenda.reviewDialog.revision")}
+									value={String(task.revision)}
+								/>
+								<ReviewField
+									label={t("agenda.reviewDialog.priority")}
+									value={`P${task.priority}`}
+								/>
+								<ReviewField
+									label={t("agenda.reviewDialog.type")}
+									value={task.type}
+								/>
+								<ReviewField
+									label={t("agenda.reviewDialog.mode")}
+									value={task.mode ?? "act"}
+								/>
+								<ReviewField
+									label={t("agenda.reviewDialog.scope")}
 									value={
 										task.scope === "workspace"
 											? (task.workspaceRoot ?? "workspace")
-											: "General / chat workspace"
+											: t("agenda.reviewDialog.generalScope")
 									}
 								/>
 								<ReviewField
-									label="Expires"
+									label={t("agenda.reviewDialog.expires")}
 									value={new Date(task.expiresAt).toLocaleString()}
 								/>
 								<ReviewField
-									label="Available"
+									label={t("agenda.reviewDialog.available")}
 									value={new Date(task.availableAt).toLocaleString()}
 								/>
 								<ReviewField
-									label="Assignee"
-									value={task.assignee ?? "Default agent"}
+									label={t("agenda.reviewDialog.assignee")}
+									value={task.assignee ?? t("agenda.reviewDialog.defaultAgent")}
 								/>
 								<ReviewField
-									label="Model"
+									label={t("agenda.reviewDialog.model")}
 									value={
 										task.modelSelection
-											? `${task.modelSelection.providerId}/${task.modelSelection.modelId ?? "default"}`
-											: "Cline default"
+											? `${task.modelSelection.providerId}/${task.modelSelection.modelId ?? t("agenda.reviewDialog.defaultModel")}`
+											: t("agenda.reviewDialog.clineDefault")
 									}
 								/>
 								{task.cwd ? (
-									<ReviewField label="Working directory" value={task.cwd} />
+									<ReviewField
+										label={t("agenda.reviewDialog.workingDirectory")}
+										value={task.cwd}
+									/>
 								) : null}
 								<ReviewField
-									label="Run limits"
+									label={t("agenda.reviewDialog.runLimits")}
 									value={
 										[
 											task.maxIterations
-												? `${task.maxIterations} iterations`
+												? t("agenda.reviewDialog.iterations", {
+														count: task.maxIterations,
+													})
 												: undefined,
 											task.timeoutSeconds
-												? `${task.timeoutSeconds}s timeout`
+												? t("agenda.reviewDialog.timeoutSeconds", {
+														seconds: task.timeoutSeconds,
+													})
 												: undefined,
 										]
 											.filter(Boolean)
-											.join(" · ") || "Hub defaults"
+											.join(" · ") || t("agenda.reviewDialog.hubDefaults")
 									}
 								/>
 							</div>
 							{task.description ? (
-								<ReviewText label="Description" value={task.description} />
+								<ReviewText
+									label={t("agenda.reviewDialog.taskDescription")}
+									value={task.description}
+								/>
 							) : null}
-							<ReviewText label="Instructions" value={task.instructions} />
+							<ReviewText
+								label={t("agenda.reviewDialog.instructions")}
+								value={task.instructions}
+							/>
 							{task.systemPrompt ? (
 								<ReviewText
-									label="System prompt override"
+									label={t("agenda.reviewDialog.systemPromptOverride")}
 									value={task.systemPrompt}
 								/>
 							) : null}
 							{task.resourcePaths.length > 0 ? (
 								<div className="space-y-1.5">
-									<h4 className="text-xs font-medium">Files</h4>
+									<h4 className="text-xs font-medium">
+										{t("agenda.reviewDialog.files")}
+									</h4>
 									<ul className="space-y-1 rounded-md border bg-muted/20 p-3 font-mono text-[11px]">
 										{task.resourcePaths.map((path) => (
 											<li className="break-all" key={path}>
@@ -129,7 +158,9 @@ export function AgendaTaskReviewDialog({
 								type="button"
 								variant={onReject ? "destructive" : "outline"}
 							>
-								{onReject ? rejectLabel : "Not now"}
+								{onReject
+									? (rejectLabel ?? t("agenda.reviewDialog.reject"))
+									: t("agenda.reviewDialog.notNow")}
 							</Button>
 							<Button
 								disabled={pending}
@@ -137,7 +168,7 @@ export function AgendaTaskReviewDialog({
 								type="button"
 							>
 								{pending ? <Loader2 className="size-4 animate-spin" /> : null}
-								{confirmLabel}
+								{confirmLabel ?? t("agenda.reviewDialog.approve")}
 							</Button>
 						</DialogFooter>
 					</>

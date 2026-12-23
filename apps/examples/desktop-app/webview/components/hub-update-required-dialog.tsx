@@ -2,6 +2,7 @@
 
 import { describeOutdatedHubSessions } from "@cline/shared/browser";
 import { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -18,6 +19,7 @@ import {
 	useAppUpdateStatus,
 } from "@/hooks/use-app-update";
 import { desktopClient } from "@/lib/desktop-client";
+import i18n from "@/lib/i18n";
 import {
 	isPersistableHubMismatchKey,
 	resolveHubUpdateRestartDecision,
@@ -89,6 +91,7 @@ let updateCheckKickedForKey: string | null = null;
  *   and quitting the app (the old Hub keeps running for its clients).
  */
 export function HubUpdateRequiredDialog() {
+	const { t } = useTranslation();
 	const [mismatch, setMismatch] = useState<HubBuildMismatchPayload | null>(
 		null,
 	);
@@ -175,7 +178,7 @@ export function HubUpdateRequiredDialog() {
 			setUpdateHint(
 				error instanceof Error && error.message
 					? error.message
-					: "Updating the Cline Hub failed. Try again, or run 'cline doctor fix' in a terminal.",
+					: i18n.t("hubUpdate.hubUpgradeFailed"),
 			);
 			setPhase("idle");
 			return;
@@ -210,15 +213,14 @@ export function HubUpdateRequiredDialog() {
 			<AlertDialog open>
 				<AlertDialogContent>
 					<AlertDialogHeader>
-						<AlertDialogTitle>Cline Hub update required</AlertDialogTitle>
+						<AlertDialogTitle>{t("hubUpdate.requiredTitle")}</AlertDialogTitle>
 						<AlertDialogDescription>
-							Cline needs a newer Cline Hub, but the running one is still
-							serving {describeOutdatedHubSessions(mismatch)}.
+							{t("hubUpdate.requiredSessionsDescription", {
+								sessions: describeOutdatedHubSessions(mismatch),
+							})}
 						</AlertDialogDescription>
 						<AlertDialogDescription>
-							Update Now stops that Hub and interrupts its sessions. Quit Cline
-							closes this app and leaves the Hub running, so you can update
-							later.
+							{t("hubUpdate.requiredChoiceDescription")}
 						</AlertDialogDescription>
 						{updateHint ? (
 							<AlertDialogDescription>{updateHint}</AlertDialogDescription>
@@ -232,7 +234,7 @@ export function HubUpdateRequiredDialog() {
 								void handleQuit();
 							}}
 						>
-							Quit Cline
+							{t("hubUpdate.quitCline")}
 						</AlertDialogCancel>
 						<AlertDialogAction
 							disabled={phase !== "idle"}
@@ -242,12 +244,12 @@ export function HubUpdateRequiredDialog() {
 							}}
 						>
 							{phase === "restarting"
-								? "Restarting…"
+								? t("settings.hub.restarting")
 								: phase === "updating"
-									? "Updating…"
+									? t("hubUpdate.updating")
 									: updateHint
-										? "Try again"
-										: "Update Now"}
+										? t("hubUpdate.tryAgain")
+										: t("hubUpdate.updateNow")}
 						</AlertDialogAction>
 					</AlertDialogFooter>
 				</AlertDialogContent>
@@ -277,14 +279,13 @@ export function HubUpdateRequiredDialog() {
 		>
 			<AlertDialogContent>
 				<AlertDialogHeader>
-					<AlertDialogTitle>Cline Hub was updated</AlertDialogTitle>
+					<AlertDialogTitle>{t("hubUpdate.updatedTitle")}</AlertDialogTitle>
 					<AlertDialogDescription>
-						Another Cline installation updated the shared Cline Hub
 						{mismatch?.hubCoreVersion
-							? ` (core ${mismatch.hubCoreVersion})`
-							: ""}
-						, and it no longer matches this app. Update and restart Cline to
-						stay in sync with the running Hub.
+							? t("hubUpdate.updatedDescriptionWithVersion", {
+									version: mismatch.hubCoreVersion,
+								})
+							: t("hubUpdate.updatedDescription")}
 					</AlertDialogDescription>
 					{updateHint ? (
 						<AlertDialogDescription>{updateHint}</AlertDialogDescription>
@@ -292,7 +293,7 @@ export function HubUpdateRequiredDialog() {
 				</AlertDialogHeader>
 				<AlertDialogFooter>
 					<AlertDialogCancel disabled={phase !== "idle"}>
-						Later
+						{t("hubUpdate.later")}
 					</AlertDialogCancel>
 					<AlertDialogAction
 						disabled={phase !== "idle"}
@@ -302,12 +303,12 @@ export function HubUpdateRequiredDialog() {
 						}}
 					>
 						{phase === "restarting"
-							? "Restarting…"
+							? t("settings.hub.restarting")
 							: phase === "updating"
-								? "Checking for updates…"
+								? t("hubUpdate.checkingUpdates")
 								: updateHint
-									? "Try again"
-									: "Update and restart"}
+									? t("hubUpdate.tryAgain")
+									: t("hubUpdate.updateAndRestart")}
 					</AlertDialogAction>
 				</AlertDialogFooter>
 			</AlertDialogContent>
