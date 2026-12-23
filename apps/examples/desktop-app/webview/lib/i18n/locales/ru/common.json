@@ -1,4 +1,5 @@
 {
+	"cliCommandHint": "Соответствующая CLI-команда",
 	"settings": {
 		"connectors": {
 			"loadFailed": "Не удалось загрузить коннекторы: {{error}}",

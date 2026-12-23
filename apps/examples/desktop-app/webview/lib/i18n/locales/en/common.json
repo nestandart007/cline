@@ -1,4 +1,5 @@
 {
+	"cliCommandHint": "Corresponding CLI command",
 	"settings": {
 		"connectors": {
 			"loadFailed": "Failed to load connectors: {{error}}",
