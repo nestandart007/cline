@@ -72,6 +72,7 @@ function profileIdOrThrow(profile: RemoteEnvironmentProfile): string {
 const STATUS_LABEL_KEYS: Record<string, string> = {
 	active: "settings.remoteEnvironments.status.active",
 	connected: "settings.remoteEnvironments.status.connected",
+	disconnected: "settings.remoteEnvironments.status.disconnected",
 	connecting: "settings.remoteEnvironments.status.connecting",
 	disconnecting: "settings.remoteEnvironments.status.disconnecting",
 	error: "settings.remoteEnvironments.status.error",
@@ -82,6 +83,7 @@ const STATUS_LABEL_KEYS: Record<string, string> = {
 	ready: "settings.remoteEnvironments.status.ready",
 	testing: "settings.remoteEnvironments.status.testing",
 	untested: "settings.remoteEnvironments.status.untested",
+	unknown: "settings.remoteEnvironments.status.unknown",
 };
 
 function statusLabel(value: string): string {

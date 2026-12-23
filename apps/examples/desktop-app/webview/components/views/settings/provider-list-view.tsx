@@ -469,6 +469,41 @@ export function ProviderListContent({
 // Provider DETAIL content
 // -----------------------------------------------------------
 
+const CONFIG_FIELD_TEXT_KEYS: Record<
+	string,
+	Partial<Record<"label" | "description" | "placeholder", string>>
+> = {
+	apiKey: {
+		label: "settings.providers.configFieldApiKeyLabel",
+		description: "settings.providers.configFieldApiKeyDescription",
+		placeholder: "settings.providers.configFieldApiKeyPlaceholder",
+	},
+	baseUrl: {
+		label: "settings.providers.configFieldBaseUrlLabel",
+		description: "settings.providers.configFieldBaseUrlDescription",
+	},
+};
+
+function localizedFieldText(
+	t: (key: string) => string,
+	field: ProviderConfigField,
+	part: "label" | "description" | "placeholder",
+): string {
+	const key = CONFIG_FIELD_TEXT_KEYS[field.path]?.[part];
+	return key ? t(key) : field[part] ?? "";
+}
+
+function translateModelsError(
+	message: string,
+	t: (key: string) => string,
+): string {
+	// Bun's fetch surfaces this engine-level message when the endpoint is
+	// unreachable; it never reaches us from the webview source itself.
+	return /unable to connect.*able to access the url/i.test(message)
+		? t("settings.providers.modelsConnectFailed")
+		: message;
+}
+
 function ConfigFieldRow({
 	field,
 	value,
@@ -488,16 +523,19 @@ function ConfigFieldRow({
 }) {
 	const { t } = useTranslation();
 
+	const fieldLabel = localizedFieldText(t, field, "label");
+	const fieldDescription = localizedFieldText(t, field, "description");
+	const fieldPlaceholder = localizedFieldText(t, field, "placeholder");
 	const valueText = fieldValueToString(value);
 	const isSecret = field.type === "password" || field.secret;
 	const providerKeyUrl = getProviderApiKeyUrl(provider);
 	return (
 		<div className="grid min-h-18 grid-cols-1 items-center gap-3 border-b py-4 @2xl:grid-cols-[minmax(12rem,0.55fr)_minmax(16rem,0.45fr)] @2xl:gap-6">
 			<header>
-				<h3 className="text-lg font-semibold text-foreground">{field.label}</h3>
-				{field.description ? (
+				<h3 className="text-lg font-semibold text-foreground">{fieldLabel}</h3>
+				{fieldDescription ? (
 					<p className="mt-1 text-base leading-relaxed text-muted-foreground">
-						{field.description}
+						{fieldDescription}
 					</p>
 				) : null}
 				{field.path === "apiKey" && providerKeyUrl ? (
@@ -514,9 +552,9 @@ function ConfigFieldRow({
 			</header>
 			{field.type === "boolean" ? (
 				<div className="flex items-center justify-end">
-					<span className="text-sm text-muted-foreground">{field.label}</span>
+					<span className="text-sm text-muted-foreground">{fieldLabel}</span>
 					<Switch
-						aria-label={field.label}
+						aria-label={fieldLabel}
 						checked={Boolean(value)}
 						onCheckedChange={(checked) => onCommit(checked)}
 					/>
@@ -543,7 +581,7 @@ function ConfigFieldRow({
 						className={EMBEDDED_INPUT_CLASS}
 						onBlur={() => onCommit(valueText)}
 						onChange={(event) => onDraftChange(event.target.value)}
-						placeholder={field.placeholder}
+						placeholder={fieldPlaceholder}
 						spellCheck={false}
 						type={
 							isSecret && !shown
@@ -1102,7 +1140,9 @@ export function ProviderDetailContent({
 
 				{modelsError ? (
 					<div className="border-t border-destructive/30 bg-destructive/5 px-4 py-2">
-						<p className="text-sm text-destructive">{modelsError}</p>
+						<p className="text-sm text-destructive">
+							{translateModelsError(modelsError, t)}
+						</p>
 					</div>
 				) : null}
 				{/* A failed refresh means the endpoint's list is unknown; the
