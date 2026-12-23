@@ -91,6 +91,12 @@ struct TrayMenuState {
     status: MenuItem<tauri::Wry>,
     hub_healthy: Mutex<bool>,
     running_sessions: MenuItem<tauri::Wry>,
+    new_session: MenuItem<tauri::Wry>,
+    settings: MenuItem<tauri::Wry>,
+    quit: MenuItem<tauri::Wry>,
+    // Last session count reported by the shell, so a language change can
+    // rebuild the tooltip without waiting for the next status update.
+    running_session_count: Mutex<u32>,
     // Shared by the tray menu and (on macOS) the application menu; None when
     // this build cannot update itself. Its label follows the updater state.
     check_for_updates: Option<MenuItem<tauri::Wry>>,
@@ -169,31 +175,102 @@ impl UpdateState {
     }
 }
 
-fn tray_status_text(update_status: &UpdateStatus, hub_healthy: bool) -> &'static str {
+// The native tray lives outside the webview bundle, so it carries its own
+// tiny en/ru string table. The webview reports the stored UI language
+// through the `set_ui_language` command; before the first report the tray
+// keeps the default (English) strings.
+const DEFAULT_TRAY_LANGUAGE: &str = "en";
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum TrayLanguage {
+    En,
+    Ru,
+}
+
+impl TrayLanguage {
+    fn from_id(id: &str) -> TrayLanguage {
+        if id == "ru" {
+            TrayLanguage::Ru
+        } else {
+            TrayLanguage::En
+        }
+    }
+}
+
+struct UiLanguageState(Mutex<String>);
+
+fn tray_language(app: &tauri::AppHandle) -> TrayLanguage {
+    app.state::<UiLanguageState>()
+        .0
+        .lock()
+        .map(|guard| TrayLanguage::from_id(&guard))
+        .unwrap_or(TrayLanguage::En)
+}
+
+fn tray_status_text(
+    language: TrayLanguage,
+    update_status: &UpdateStatus,
+    hub_healthy: bool,
+) -> &'static str {
     match update_status.state.as_str() {
-        "checking" => "Status: Checking for Updates",
-        "downloading" => "Status: Downloading Update",
-        "ready" => "Status: Update Available",
-        "error" => "Status: Update Check Failed",
-        _ if hub_healthy => "Status: Healthy",
-        _ => "Status: Hub Disconnected",
+        "checking" => match language {
+            TrayLanguage::En => "Status: Checking for Updates",
+            TrayLanguage::Ru => "Статус: идёт проверка обновлений",
+        },
+        "downloading" => match language {
+            TrayLanguage::En => "Status: Downloading Update",
+            TrayLanguage::Ru => "Статус: загрузка обновления",
+        },
+        "ready" => match language {
+            TrayLanguage::En => "Status: Update Available",
+            TrayLanguage::Ru => "Статус: доступно обновление",
+        },
+        "error" => match language {
+            TrayLanguage::En => "Status: Update Check Failed",
+            TrayLanguage::Ru => "Статус: проверка обновлений не удалась",
+        },
+        _ if hub_healthy => match language {
+            TrayLanguage::En => "Status: Healthy",
+            TrayLanguage::Ru => "Статус: работает штатно",
+        },
+        _ => match language {
+            TrayLanguage::En => "Status: Hub Disconnected",
+            TrayLanguage::Ru => "Статус: хаб отключён",
+        },
     }
 }
 
 // Label for the "Check for Updates..." menu item. While a cycle is in flight
 // the item is disabled (see update_menu_item_enabled) and narrates progress;
 // once an update is staged it turns into the restart action instead.
-fn update_menu_item_text(update_status: &UpdateStatus) -> String {
+fn update_menu_item_text(language: TrayLanguage, update_status: &UpdateStatus) -> String {
     match (
+        language,
         update_status.state.as_str(),
         update_status.version.as_deref(),
     ) {
-        ("checking", _) => "Checking for Updates...".to_string(),
-        ("downloading", Some(version)) => format!("Downloading Update v{version}..."),
-        ("downloading", None) => "Downloading Update...".to_string(),
-        ("ready", Some(version)) => format!("Restart to Update to v{version}"),
-        ("ready", None) => "Restart to Update".to_string(),
-        _ => "Check for Updates...".to_string(),
+        (TrayLanguage::En, "checking", _) => "Checking for Updates...".to_string(),
+        (TrayLanguage::Ru, "checking", _) => "Проверка обновлений...".to_string(),
+        (TrayLanguage::En, "downloading", Some(version)) => {
+            format!("Downloading Update v{version}...")
+        }
+        (TrayLanguage::Ru, "downloading", Some(version)) => {
+            format!("Загрузка обновления v{version}...")
+        }
+        (TrayLanguage::En, "downloading", None) => "Downloading Update...".to_string(),
+        (TrayLanguage::Ru, "downloading", None) => "Загрузка обновления...".to_string(),
+        (TrayLanguage::En, "ready", Some(version)) => {
+            format!("Restart to Update to v{version}")
+        }
+        (TrayLanguage::Ru, "ready", Some(version)) => {
+            format!("Перезапустить для обновления v{version}")
+        }
+        (TrayLanguage::En, "ready", None) => "Restart to Update".to_string(),
+        (TrayLanguage::Ru, "ready", None) => "Перезапустить для обновления".to_string(),
+        _ => match language {
+            TrayLanguage::En => "Check for Updates...".to_string(),
+            TrayLanguage::Ru => "Проверить обновления...".to_string(),
+        },
     }
 }
 
@@ -201,20 +278,62 @@ fn update_menu_item_enabled(update_status: &UpdateStatus) -> bool {
     !matches!(update_status.state.as_str(), "checking" | "downloading")
 }
 
-fn running_sessions_text(running_sessions: u32) -> String {
-    match running_sessions {
-        1 => "1 session running".to_string(),
-        count => format!("{count} sessions running"),
+fn new_session_text(language: TrayLanguage) -> &'static str {
+    match language {
+        TrayLanguage::En => "New Session",
+        TrayLanguage::Ru => "Новая сессия",
+    }
+}
+
+fn settings_menu_text(language: TrayLanguage) -> &'static str {
+    match language {
+        TrayLanguage::En => "Settings",
+        TrayLanguage::Ru => "Настройки",
+    }
+}
+
+fn quit_menu_text(language: TrayLanguage) -> &'static str {
+    match language {
+        TrayLanguage::En => "Quit",
+        TrayLanguage::Ru => "Выход",
+    }
+}
+
+fn russian_session_noun(count: u32) -> &'static str {
+    let mod10 = count % 10;
+    let mod100 = count % 100;
+    if mod10 == 1 && mod100 != 11 {
+        "сессия"
+    } else if (2..=4).contains(&mod10) && !(12..=14).contains(&mod100) {
+        "сессии"
+    } else {
+        "сессий"
+    }
+}
+
+fn running_sessions_text(language: TrayLanguage, running_sessions: u32) -> String {
+    match language {
+        TrayLanguage::En => match running_sessions {
+            1 => "1 session running".to_string(),
+            count => format!("{count} sessions running"),
+        },
+        TrayLanguage::Ru => format!(
+            "{running_sessions} {} в работе",
+            russian_session_noun(running_sessions)
+        ),
     }
 }
 
 // app_name is package_info().name (the configured productName), so beta
 // builds ("Cline Beta") identify themselves in the tooltip too.
-fn tray_tooltip_text(app_name: &str, running_sessions: u32) -> String {
+fn tray_tooltip_text(language: TrayLanguage, app_name: &str, running_sessions: u32) -> String {
     if running_sessions == 0 {
         app_name.to_string()
     } else {
-        format!("{app_name} — {}", running_sessions_text(running_sessions))
+        format!(
+            "{app_name} — {}",
+            running_sessions_text(language, running_sessions)
+        )
     }
 }
 
@@ -224,6 +343,7 @@ fn tray_badge_text(running_sessions: u32) -> Option<String> {
 
 fn refresh_tray_status(app: &tauri::AppHandle, update_state: &UpdateState) {
     let tray_menu = app.state::<TrayMenuState>();
+    let language = tray_language(app);
     let hub_healthy = tray_menu
         .hub_healthy
         .lock()
@@ -232,9 +352,9 @@ fn refresh_tray_status(app: &tauri::AppHandle, update_state: &UpdateState) {
     let update_status = update_state.snapshot();
     let _ = tray_menu
         .status
-        .set_text(tray_status_text(&update_status, hub_healthy));
+        .set_text(tray_status_text(language, &update_status, hub_healthy));
     if let Some(item) = &tray_menu.check_for_updates {
-        let _ = item.set_text(update_menu_item_text(&update_status));
+        let _ = item.set_text(update_menu_item_text(language, &update_status));
         let _ = item.set_enabled(update_menu_item_enabled(&update_status));
     }
 }
@@ -1493,8 +1613,36 @@ fn setup_tray_icon(
     app: &tauri::App,
     check_for_updates: Option<MenuItem<tauri::Wry>>,
 ) -> tauri::Result<()> {
-    let status = MenuItem::new(app, "Status: Healthy", false, None::<&str>)?;
-    let running_sessions = MenuItem::new(app, running_sessions_text(0), false, None::<&str>)?;
+    let language = tray_language(app.handle());
+    let status = MenuItem::new(
+        app,
+        tray_status_text(language, &UpdateStatus::default(), true),
+        false,
+        None::<&str>,
+    )?;
+    let running_sessions =
+        MenuItem::new(app, running_sessions_text(language, 0), false, None::<&str>)?;
+    let new_session = MenuItem::with_id(
+        app,
+        TRAY_NEW_SESSION_MENU_ID,
+        new_session_text(language),
+        false,
+        None::<&str>,
+    )?;
+    let settings = MenuItem::with_id(
+        app,
+        TRAY_SETTINGS_MENU_ID,
+        settings_menu_text(language),
+        false,
+        None::<&str>,
+    )?;
+    let quit = MenuItem::with_id(
+        app,
+        TRAY_QUIT_MENU_ID,
+        quit_menu_text(language),
+        false,
+        None::<&str>,
+    )?;
     let mut menu = MenuBuilder::new(app)
         .text(
             TRAY_OPEN_MENU_ID,
@@ -1512,12 +1660,12 @@ fn setup_tray_icon(
     }
     let menu = menu
         .separator()
-        .text(TRAY_NEW_SESSION_MENU_ID, "New Session")
+        .item(&new_session)
         .item(&running_sessions)
         .separator()
-        .text(TRAY_SETTINGS_MENU_ID, "Settings")
+        .item(&settings)
         .separator()
-        .text(TRAY_QUIT_MENU_ID, "Quit")
+        .item(&quit)
         .build()?;
 
     // This is the same glyph used by webview/components/cline-logo.tsx,
@@ -1534,7 +1682,7 @@ fn setup_tray_icon(
     let tray = TrayIconBuilder::with_id(TRAY_ICON_ID)
         .icon(icon)
         .menu(&menu)
-        .tooltip(tray_tooltip_text(app.package_info().name.as_str(), 0));
+        .tooltip(tray_tooltip_text(language, app.package_info().name.as_str(), 0));
     #[cfg(target_os = "macos")]
     let tray = tray.icon_as_template(true);
 
@@ -1551,6 +1699,10 @@ fn setup_tray_icon(
         status,
         hub_healthy: Mutex::new(true),
         running_sessions,
+        new_session,
+        settings,
+        quit,
+        running_session_count: Mutex::new(0),
         check_for_updates,
     });
     Ok(())
@@ -1572,22 +1724,64 @@ fn set_tray_status(
     if let Ok(mut healthy) = tray_menu.hub_healthy.lock() {
         *healthy = hub_healthy;
     }
+    if let Ok(mut count) = tray_menu.running_session_count.lock() {
+        *count = running_sessions;
+    }
+    let language = tray_language(&app);
     tray_menu
         .status
-        .set_text(tray_status_text(&update_state.snapshot(), hub_healthy))
+        .set_text(tray_status_text(language, &update_state.snapshot(), hub_healthy))
         .map_err(|error| format!("failed updating tray status: {error}"))?;
     tray_menu
         .running_sessions
-        .set_text(running_sessions_text(running_sessions))
+        .set_text(running_sessions_text(language, running_sessions))
         .map_err(|error| format!("failed updating tray session count: {error}"))?;
     if let Some(tray) = app.tray_by_id(TRAY_ICON_ID) {
         tray.set_tooltip(Some(tray_tooltip_text(
+            language,
             app.package_info().name.as_str(),
             running_sessions,
         )))
         .map_err(|error| format!("failed updating tray tooltip: {error}"))?;
         tray.set_title(tray_badge_text(running_sessions))
             .map_err(|error| format!("failed updating tray badge: {error}"))?;
+    }
+    Ok(())
+}
+
+/// Stores the webview's UI language and re-labels every native tray string.
+/// The webview calls this on load and whenever the stored language changes;
+/// before the first call the tray keeps its default English strings.
+#[tauri::command]
+fn set_ui_language(
+    app: tauri::AppHandle,
+    tray_menu: State<'_, TrayMenuState>,
+    language_state: State<'_, UiLanguageState>,
+    update_state: State<'_, Arc<UpdateState>>,
+    language: String,
+) -> Result<(), String> {
+    if language != "en" && language != "ru" {
+        return Err(format!("unsupported ui language: {language}"));
+    }
+    let tray_language = TrayLanguage::from_id(&language);
+    if let Ok(mut stored) = language_state.0.lock() {
+        *stored = language;
+    }
+    refresh_tray_status(&app, &update_state);
+    let _ = tray_menu.new_session.set_text(new_session_text(tray_language));
+    let _ = tray_menu.settings.set_text(settings_menu_text(tray_language));
+    let _ = tray_menu.quit.set_text(quit_menu_text(tray_language));
+    if let Some(tray) = app.tray_by_id(TRAY_ICON_ID) {
+        let count = tray_menu
+            .running_session_count
+            .lock()
+            .map(|count| *count)
+            .unwrap_or(0);
+        let _ = tray.set_tooltip(Some(tray_tooltip_text(
+            tray_language,
+            app.package_info().name.as_str(),
+            count,
+        )));
     }
     Ok(())
 }
@@ -1618,6 +1812,7 @@ fn main() {
         .manage(desktop_backend)
         .manage(Arc::new(UpdateState::default()))
         .manage(DesktopActionState::default())
+        .manage(UiLanguageState(Mutex::new(DEFAULT_TRAY_LANGUAGE.to_string())))
         .manage(terminal::TerminalState::default())
         .setup(move |app| {
             app.manage(AppContext {
@@ -1648,7 +1843,10 @@ fn main() {
                     MenuItem::with_id(
                         app,
                         CHECK_FOR_UPDATES_MENU_ID,
-                        update_menu_item_text(&UpdateStatus::default()),
+                        update_menu_item_text(
+                            tray_language(app.handle()),
+                            &UpdateStatus::default(),
+                        ),
                         true,
                         None::<&str>,
                     )
@@ -1715,6 +1913,7 @@ fn main() {
             show_session_notification,
             drain_desktop_actions,
             set_tray_status,
+            set_ui_language,
             relaunch_app,
             quit_app,
             set_quit_shortcut_native,
@@ -1903,26 +2102,81 @@ mod tests {
             error: None,
         };
 
-        assert_eq!(tray_status_text(&status("idle"), true), "Status: Healthy");
         assert_eq!(
-            tray_status_text(&status("idle"), false),
+            tray_status_text(TrayLanguage::En, &status("idle"), true),
+            "Status: Healthy"
+        );
+        assert_eq!(
+            tray_status_text(TrayLanguage::En, &status("idle"), false),
             "Status: Hub Disconnected"
         );
         assert_eq!(
-            tray_status_text(&status("checking"), false),
+            tray_status_text(TrayLanguage::En, &status("checking"), false),
             "Status: Checking for Updates"
         );
         assert_eq!(
-            tray_status_text(&status("downloading"), false),
+            tray_status_text(TrayLanguage::En, &status("downloading"), false),
             "Status: Downloading Update"
         );
         assert_eq!(
-            tray_status_text(&status("ready"), false),
+            tray_status_text(TrayLanguage::En, &status("ready"), false),
             "Status: Update Available"
         );
         assert_eq!(
-            tray_status_text(&status("error"), false),
+            tray_status_text(TrayLanguage::En, &status("error"), false),
             "Status: Update Check Failed"
+        );
+    }
+
+    #[test]
+    fn tray_strings_switch_to_russian() {
+        let status = UpdateStatus {
+            state: "idle".to_string(),
+            version: None,
+            error: None,
+        };
+        assert_eq!(
+            tray_status_text(TrayLanguage::Ru, &status, true),
+            "Статус: работает штатно"
+        );
+        assert_eq!(
+            tray_status_text(TrayLanguage::Ru, &status, false),
+            "Статус: хаб отключён"
+        );
+        assert_eq!(new_session_text(TrayLanguage::Ru), "Новая сессия");
+        assert_eq!(settings_menu_text(TrayLanguage::Ru), "Настройки");
+        assert_eq!(quit_menu_text(TrayLanguage::Ru), "Выход");
+        assert_eq!(
+            update_menu_item_text(TrayLanguage::Ru, &status),
+            "Проверить обновления..."
+        );
+        assert_eq!(
+            running_sessions_text(TrayLanguage::Ru, 0),
+            "0 сессий в работе"
+        );
+        assert_eq!(
+            running_sessions_text(TrayLanguage::Ru, 1),
+            "1 сессия в работе"
+        );
+        assert_eq!(
+            running_sessions_text(TrayLanguage::Ru, 3),
+            "3 сессии в работе"
+        );
+        assert_eq!(
+            running_sessions_text(TrayLanguage::Ru, 5),
+            "5 сессий в работе"
+        );
+        assert_eq!(
+            running_sessions_text(TrayLanguage::Ru, 11),
+            "11 сессий в работе"
+        );
+        assert_eq!(
+            running_sessions_text(TrayLanguage::Ru, 21),
+            "21 сессия в работе"
+        );
+        assert_eq!(
+            tray_tooltip_text(TrayLanguage::Ru, "Cline", 2),
+            "Cline — 2 сессии в работе"
         );
     }
 
@@ -1935,24 +2189,36 @@ mod tests {
         };
 
         let idle = status("idle", None);
-        assert_eq!(update_menu_item_text(&idle), "Check for Updates...");
+        assert_eq!(
+            update_menu_item_text(TrayLanguage::En, &idle),
+            "Check for Updates..."
+        );
         assert!(update_menu_item_enabled(&idle));
         let failed = status("error", None);
-        assert_eq!(update_menu_item_text(&failed), "Check for Updates...");
+        assert_eq!(
+            update_menu_item_text(TrayLanguage::En, &failed),
+            "Check for Updates..."
+        );
         assert!(update_menu_item_enabled(&failed));
 
         let checking = status("checking", None);
-        assert_eq!(update_menu_item_text(&checking), "Checking for Updates...");
+        assert_eq!(
+            update_menu_item_text(TrayLanguage::En, &checking),
+            "Checking for Updates..."
+        );
         assert!(!update_menu_item_enabled(&checking));
         let downloading = status("downloading", Some("1.2.3"));
         assert_eq!(
-            update_menu_item_text(&downloading),
+            update_menu_item_text(TrayLanguage::En, &downloading),
             "Downloading Update v1.2.3..."
         );
         assert!(!update_menu_item_enabled(&downloading));
 
         let ready = status("ready", Some("1.2.3"));
-        assert_eq!(update_menu_item_text(&ready), "Restart to Update to v1.2.3");
+        assert_eq!(
+            update_menu_item_text(TrayLanguage::En, &ready),
+            "Restart to Update to v1.2.3"
+        );
         assert!(update_menu_item_enabled(&ready));
     }
 
@@ -1966,13 +2232,25 @@ mod tests {
 
     #[test]
     fn tray_session_count_updates_menu_tooltip_and_badge_copy() {
-        assert_eq!(running_sessions_text(0), "0 sessions running");
-        assert_eq!(running_sessions_text(1), "1 session running");
-        assert_eq!(running_sessions_text(3), "3 sessions running");
-        assert_eq!(tray_tooltip_text("Cline", 0), "Cline");
-        assert_eq!(tray_tooltip_text("Cline", 3), "Cline — 3 sessions running");
         assert_eq!(
-            tray_tooltip_text("Cline Beta", 2),
+            running_sessions_text(TrayLanguage::En, 0),
+            "0 sessions running"
+        );
+        assert_eq!(
+            running_sessions_text(TrayLanguage::En, 1),
+            "1 session running"
+        );
+        assert_eq!(
+            running_sessions_text(TrayLanguage::En, 3),
+            "3 sessions running"
+        );
+        assert_eq!(tray_tooltip_text(TrayLanguage::En, "Cline", 0), "Cline");
+        assert_eq!(
+            tray_tooltip_text(TrayLanguage::En, "Cline", 3),
+            "Cline — 3 sessions running"
+        );
+        assert_eq!(
+            tray_tooltip_text(TrayLanguage::En, "Cline Beta", 2),
             "Cline Beta — 2 sessions running"
         );
         assert_eq!(tray_badge_text(0), None);

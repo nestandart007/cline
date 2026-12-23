@@ -717,8 +717,8 @@
 			"highlightsDescription": "Краткий обзор крупнейших последних нововведений.",
 			"showWhatsNew": "Показать, что нового",
 			"reportIssueTitle": "Сообщить о проблеме",
-			"reportIssueDescription": "Нашли ошибку или есть предложение? Создайте issue на GitHub.",
-			"openGithubIssues": "Открыть issues на GitHub",
+			"reportIssueDescription": "Нашли ошибку или есть предложение? Создайте задачу на GitHub.",
+			"openGithubIssues": "Открыть задачи на GitHub",
 			"releaseNotesTitle": "Примечания к выпускам",
 			"fullChangelog": "Полный список изменений"
 		},
@@ -894,6 +894,11 @@
 			"deleteDescription": "Удалить этот SSH-хост из удалённых окружений?",
 			"cancel": "Отмена",
 			"delete": "Удалить",
+			"errors": {
+				"nameRequired": "Укажите имя.",
+				"hostRequired": "Укажите SSH-хост.",
+				"portInvalid": "Порт должен быть целым числом от 1 до 65535."
+			},
 			"status": {
 				"active": "Активно",
 				"inactive": "Неактивно",

@@ -878,6 +878,11 @@
 			"deleteDescription": "Delete this SSH host from remote environments?",
 			"cancel": "Cancel",
 			"delete": "Delete",
+			"errors": {
+				"nameRequired": "Name is required.",
+				"hostRequired": "SSH host is required.",
+				"portInvalid": "Port must be a whole number between 1 and 65535."
+			},
 			"status": {
 				"active": "Active",
 				"inactive": "Inactive",

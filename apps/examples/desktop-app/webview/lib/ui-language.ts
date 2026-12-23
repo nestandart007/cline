@@ -69,3 +69,19 @@ export function subscribeToUiLanguage(
 	return () =>
 		window.removeEventListener(UI_LANGUAGE_CHANGE_EVENT, handleChange);
 }
+
+/**
+ * Mirrors the UI language into the native Tauri shell. The tray menu and
+ * tooltip are built in Rust and cannot read the webview's localStorage, so
+ * the shell keeps its own copy of the language. Safe in sidecar/web mode:
+ * a missing Tauri bridge is swallowed and the tray stays in its default
+ * language.
+ */
+export function syncUiLanguageWithDesktop(language: UiLanguage): void {
+	if (typeof window === "undefined") return;
+	void import("@tauri-apps/api/core")
+		.then(({ invoke }) => invoke("set_ui_language", { language }))
+		.catch(() => {
+			// No Tauri bridge (sidecar/web mode); nothing to sync.
+		});
+}
