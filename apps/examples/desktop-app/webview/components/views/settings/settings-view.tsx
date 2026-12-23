@@ -999,7 +999,7 @@ function GeneralSettingsContent() {
 					<div className="flex shrink-0 items-start gap-2.5">
 						{APP_ICONS.map((icon) => (
 							<button
-								aria-label={icon.label}
+								aria-label={t(`settings.general.appIcon.names.${icon.id}`)}
 								aria-pressed={appIcon === icon.id}
 								className="group flex flex-col items-center gap-2"
 								key={icon.id}
@@ -1026,7 +1026,7 @@ function GeneralSettingsContent() {
 											: "text-muted-foreground",
 									)}
 								>
-									{icon.label}
+									{t(`settings.general.appIcon.names.${icon.id}`)}
 								</span>
 							</button>
 						))}

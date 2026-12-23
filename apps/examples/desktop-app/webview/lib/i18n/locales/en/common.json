@@ -86,7 +86,13 @@
 					"taskbar": "Taskbar",
 					"desktop": "desktop"
 				},
-				"failed": "Failed to change app icon: {{error}}"
+				"failed": "Failed to change app icon: {{error}}",
+				"names": {
+					"classic": "Classic",
+					"midnight": "Midnight",
+					"hologram": "Hologram",
+					"chip": "Chip"
+				}
 			},
 			"cliUpdates": {
 				"title": "Keep CLI up to date",
@@ -234,6 +240,16 @@
 			}
 		},
 		"hub": {
+			"eventTitles": {
+				"clientRegistered": "Client connected",
+				"clientDisconnected": "Client disconnected",
+				"sessionStarted": "Session started",
+				"sessionDetached": "Session detached",
+				"runStarted": "Run started",
+				"runCompleted": "Run completed",
+				"runFailed": "Run failed",
+				"runStopped": "Run stopped"
+			},
 			"description": "Restart the local hub to stop active sessions and reconnect clients.",
 			"restart": "Restart Hub",
 			"restarting": "Restarting…",

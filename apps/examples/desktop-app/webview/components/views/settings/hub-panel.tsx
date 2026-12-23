@@ -17,6 +17,17 @@ import { Button } from "@/components/ui/button";
 import { desktopClient } from "@/lib/desktop-client";
 import type { HubStatus } from "@/lib/hub-status";
 
+const HUB_EVENT_TITLE_KEYS: Record<string, string> = {
+	"hub.client.registered": "clientRegistered",
+	"hub.client.disconnected": "clientDisconnected",
+	"session.created": "sessionStarted",
+	"session.detached": "sessionDetached",
+	"run.started": "runStarted",
+	"run.completed": "runCompleted",
+	"run.failed": "runFailed",
+	"run.aborted": "runStopped",
+};
+
 export function HubPanel() {
 	const { t } = useTranslation();
 	const [status, setStatus] = useState<HubStatus | null>(null);
@@ -150,7 +161,13 @@ export function HubPanel() {
 							{status.events.map((event) => (
 								<li className="px-4 py-3" key={event.id}>
 									<div className="flex justify-between gap-3 text-sm">
-										<span>{event.title}</span>
+										<span>
+										{event.kind && HUB_EVENT_TITLE_KEYS[event.kind]
+											? t(
+													`settings.hub.eventTitles.${HUB_EVENT_TITLE_KEYS[event.kind]}`,
+												)
+											: event.title}
+									</span>
 										<time
 											className="shrink-0 text-xs text-muted-foreground"
 											dateTime={new Date(event.timestamp).toISOString()}
