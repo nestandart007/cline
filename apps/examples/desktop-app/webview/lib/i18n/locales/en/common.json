@@ -1,4 +1,38 @@
 {
+	"whatsNew": {
+		"eyebrow": "What's new in Cline",
+		"seeAllChanges": "See all changes",
+		"openConnectors": "Open Connectors",
+		"getStarted": "Get Started",
+		"example": "Example",
+		"connectorsBody": "Gmail, Slack, Calendar, Linear, Notion, and hundreds more, in one click. Cline pulls context from them and acts on your behalf.",
+		"releases": {
+			"2026-10-connectors": {
+				"title": "Connect Cline to your apps"
+			},
+			"2026-09-remote-and-parallel": {
+				"title": "Work anywhere, in parallel",
+				"highlights": {
+					"0": {
+						"title": "SSH remotes",
+						"description": "The app stays on your laptop while Cline works on any machine you can SSH into."
+					},
+					"1": {
+						"title": "Worktrees",
+						"description": "Each task gets its own branch under ~/.cline/worktrees, so parallel work never collides."
+					},
+					"2": {
+						"title": "Pull request status",
+						"description": "Your branch's PR, merge state, and CI checks, right in the composer."
+					},
+					"3": {
+						"title": "Parallel sub-agents",
+						"description": "Delegate several tasks in one session and they run at the same time."
+					}
+				}
+			}
+		}
+	},
 	"cliCommandHint": "Corresponding CLI command",
 	"settings": {
 		"connectors": {

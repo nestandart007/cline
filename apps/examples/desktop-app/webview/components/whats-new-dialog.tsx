@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { ConnectorLogo } from "@/components/views/settings/composio-connectors-view";
@@ -41,6 +42,7 @@ export function WhatsNewDialog({
 	onOpenConnectors: () => void;
 }) {
 	const spotlight = "spotlight" in release;
+	const { t } = useTranslation();
 	return (
 		<Dialog onOpenChange={onOpenChange} open={open}>
 			<DialogContent
@@ -57,10 +59,12 @@ export function WhatsNewDialog({
 					style={{ background: HERO_BACKGROUND }}
 				>
 					<p className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[oklch(0.88_0.09_315)]">
-						What's new in Cline
+						{t("whatsNew.eyebrow")}
 					</p>
 					<DialogTitle className="mt-1.5 text-2xl font-semibold tracking-tight text-white">
-						{release.title}
+						{t(`whatsNew.releases.${release.id}.title`, {
+							defaultValue: release.title,
+						})}
 					</DialogTitle>
 				</div>
 				<div className="px-6 pt-5 pb-5">
@@ -68,14 +72,20 @@ export function WhatsNewDialog({
 						<ConnectorsSpotlight onOpenConnectors={onOpenConnectors} />
 					) : (
 						<ul className="grid grid-cols-2 gap-x-6 gap-y-5">
-							{release.highlights.map((highlight) => (
+							{release.highlights.map((highlight, index) => (
 								<li key={highlight.title}>
 									<highlight.icon className="size-4.5 text-primary" />
 									<p className="mt-2 text-sm font-semibold text-foreground">
-										{highlight.title}
+										{t(
+											`whatsNew.releases.${release.id}.highlights.${index}.title`,
+											{ defaultValue: highlight.title },
+										)}
 									</p>
 									<p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-										{highlight.description}
+										{t(
+											`whatsNew.releases.${release.id}.highlights.${index}.description`,
+											{ defaultValue: highlight.description },
+										)}
 									</p>
 								</li>
 							))}
@@ -90,7 +100,7 @@ export function WhatsNewDialog({
 								type="button"
 								variant="ghost"
 							>
-								See all changes
+								{t("whatsNew.seeAllChanges")}
 								<ArrowRight className="size-3.5" />
 							</Button>
 						) : (
@@ -98,12 +108,12 @@ export function WhatsNewDialog({
 						)}
 						{spotlight ? (
 							<Button onClick={onOpenConnectors} type="button">
-								Open Connectors
+								{t("whatsNew.openConnectors")}
 								<ArrowRight className="size-4" />
 							</Button>
 						) : (
 							<Button onClick={() => onOpenChange(false)} type="button">
-								Get Started
+								{t("whatsNew.getStarted")}
 							</Button>
 						)}
 					</div>
@@ -118,6 +128,7 @@ function ConnectorsSpotlight({
 }: {
 	onOpenConnectors: () => void;
 }) {
+	const { t } = useTranslation();
 	const recipe = COMPOSIO_RECIPES.find(
 		(candidate) => candidate.id === "organize-your-day",
 	);
@@ -142,8 +153,7 @@ function ConnectorsSpotlight({
 				))}
 			</div>
 			<p className="text-sm leading-relaxed text-muted-foreground">
-				Gmail, Slack, Calendar, Linear, Notion, and hundreds more, in one click.
-				Cline pulls context from them and acts on your behalf.
+				{t("whatsNew.connectorsBody")}
 			</p>
 			{recipe ? (
 				<button
@@ -153,7 +163,7 @@ function ConnectorsSpotlight({
 				>
 					<span className="flex items-center justify-between">
 						<span className="text-[11px] font-medium uppercase tracking-[0.06em] text-muted-foreground">
-							Example
+						{t("whatsNew.example")}
 						</span>
 						<ArrowRight className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
 					</span>
