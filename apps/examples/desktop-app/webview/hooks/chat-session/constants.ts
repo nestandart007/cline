@@ -1,9 +1,15 @@
 import { GENERATED_CLINE_RECOMMENDED_MODELS } from "@cline/llms/browser";
-import { CLINE_DEFAULT_MODEL_ID, isClineProvider } from "@cline/shared/browser";
+import {
+	CLINE_DEFAULT_MODEL_ID,
+	isClineProvider,
+	LOCAL_RUNTIMES,
+	type LocalRuntime,
+} from "@cline/shared/browser";
 import type { ChatSessionConfig } from "@/lib/chat-schema";
 import { desktopClient } from "@/lib/desktop-client";
 import {
 	type ExecutionTarget,
+	type ModelSelectionStorage,
 	readExecutionTargetFromWindow,
 	readModelSelectionStorageFromWindow,
 } from "@/lib/model-selection";
@@ -24,6 +30,26 @@ export { OAUTH_PROVIDER_IDS as OAUTH_MANAGED_PROVIDERS } from "@/lib/provider-co
 
 const BUNDLED_DEFAULT_MODEL_ID =
 	GENERATED_CLINE_RECOMMENDED_MODELS.free?.[0]?.id ?? CLINE_DEFAULT_MODEL_ID;
+
+/** Local-runtime provider ids in LOCAL_RUNTIMES order (ollama, then lmstudio). */
+const LOCAL_RUNTIME_IDS = Object.keys(LOCAL_RUNTIMES) as LocalRuntime[];
+
+/**
+ * The first local-runtime provider with a remembered model, in LOCAL_RUNTIMES
+ * order. New chats prefer it over the last (possibly cloud) pick, so a fresh
+ * session starts on the local model the user has been running.
+ */
+function rememberedLocalModelSelection(
+	selection: ModelSelectionStorage,
+): { provider: LocalRuntime; model: string } | undefined {
+	for (const runtime of LOCAL_RUNTIME_IDS) {
+		const model = selection.lastModelByProvider[runtime];
+		if (model) {
+			return { provider: runtime, model };
+		}
+	}
+	return undefined;
+}
 
 let liveDefaultModelId: string | undefined;
 let liveDefaultModelRequest: Promise<string | undefined> | undefined;
@@ -93,8 +119,16 @@ export function getInitialChatConfig(
 		: undefined;
 	const rememberedModelForDefaultProvider =
 		selection.lastModelByProvider[DEFAULT_CHAT_CONFIG.provider];
-	const provider = rememberedProvider || DEFAULT_CHAT_CONFIG.provider;
+	// Local-first: a remembered local-runtime model wins over the last pick,
+	// so new sessions default to the local model rather than whatever cloud
+	// provider was used most recently.
+	const localSelection = rememberedLocalModelSelection(selection);
+	const provider =
+		localSelection?.provider ||
+		rememberedProvider ||
+		DEFAULT_CHAT_CONFIG.provider;
 	const model =
+		localSelection?.model ||
 		rememberedModelForProvider ||
 		(provider === DEFAULT_CHAT_CONFIG.provider
 			? rememberedModelForDefaultProvider

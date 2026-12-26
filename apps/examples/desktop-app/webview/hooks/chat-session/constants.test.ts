@@ -37,7 +37,9 @@ describe("live Cline default model", () => {
 		invoke.mockRejectedValue(new Error("offline"));
 		const c = await load();
 		expect(await c.loadLiveClineDefaultModelId()).toBeUndefined();
-		expect(c.isUntouchedDefaultModel(c.getInitialChatConfig("local"))).toBe(true);
+		expect(c.isUntouchedDefaultModel(c.getInitialChatConfig("local"))).toBe(
+			true,
+		);
 	});
 
 	it("does not treat a remembered model as untouched", async () => {
@@ -49,7 +51,9 @@ describe("live Cline default model", () => {
 			lastProvider: "cline",
 			lastModelByProvider: { cline: "x/y" },
 		});
-		expect(c.isUntouchedDefaultModel(c.getInitialChatConfig("local"))).toBe(false);
+		expect(c.isUntouchedDefaultModel(c.getInitialChatConfig("local"))).toBe(
+			false,
+		);
 	});
 
 	it("does not treat a saved cloud model as untouched", async () => {
@@ -68,5 +72,76 @@ describe("live Cline default model", () => {
 		);
 		const cloud = c.getInitialChatConfig("local", { executionTarget: "cloud" });
 		expect(c.isUntouchedDefaultModel(cloud)).toBe(false);
+	});
+});
+
+describe("local-first default for new chats", () => {
+	beforeEach(() => {
+		window.localStorage.clear();
+	});
+
+	async function writeSelection(
+		lastProvider: string,
+		lastModelByProvider: Record<string, string>,
+	) {
+		const { writeModelSelectionStorageToWindow } = await import(
+			"@/lib/model-selection"
+		);
+		writeModelSelectionStorageToWindow({ lastProvider, lastModelByProvider });
+	}
+
+	it("prefers the remembered local model over the last cloud pick", async () => {
+		const c = await load();
+		await writeSelection("anthropic", {
+			anthropic: "claude-x",
+			ollama: "qwen3:14b",
+		});
+		const config = c.getInitialChatConfig("local");
+		expect(config.provider).toBe("ollama");
+		expect(config.model).toBe("qwen3:14b");
+	});
+
+	it("prefers ollama over lmstudio when both are remembered", async () => {
+		const c = await load();
+		await writeSelection("cline", {
+			cline: "x/y",
+			lmstudio: "qwen/qwen3.8-27b",
+			ollama: "qwen3:14b",
+		});
+		const config = c.getInitialChatConfig("local");
+		expect(config.provider).toBe("ollama");
+		expect(config.model).toBe("qwen3:14b");
+	});
+
+	it("keeps the remembered pick when no local model is remembered", async () => {
+		const c = await load();
+		await writeSelection("anthropic", { anthropic: "claude-x" });
+		const config = c.getInitialChatConfig("local");
+		expect(config.provider).toBe("anthropic");
+		expect(config.model).toBe("claude-x");
+	});
+
+	it("treats an empty remembered local model as absent", async () => {
+		const c = await load();
+		await writeSelection("anthropic", {
+			anthropic: "claude-x",
+			ollama: "  ",
+		});
+		const config = c.getInitialChatConfig("local");
+		expect(config.provider).toBe("anthropic");
+		expect(config.model).toBe("claude-x");
+	});
+
+	it("leaves cloud sessions on the cloud model", async () => {
+		const c = await load();
+		await writeSelection("anthropic", {
+			anthropic: "claude-x",
+			ollama: "qwen3:14b",
+		});
+		const config = c.getInitialChatConfig("local", {
+			executionTarget: "cloud",
+		});
+		expect(config.executionTarget).toBe("cloud");
+		expect(config.provider).toBe("cline");
 	});
 });
