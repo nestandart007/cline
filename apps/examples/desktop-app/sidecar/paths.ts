@@ -94,6 +94,47 @@ export function rootSessionIdFrom(sessionId: string): string {
 	return sessionId.split("__")[0] || sessionId;
 }
 
+/**
+ * Child sessions (subagent runs `<root>__<agent>` and team-task runs
+ * `<root>__teamtask__<agent>__<id>`) carry the root session id as a prefix.
+ * Their transcript file lives INSIDE the root session's artifacts directory
+ * (see SessionArtifacts.subagentArtifactPaths in @cline/core), not in a
+ * directory of their own.
+ */
+export function isSubagentSessionId(sessionId: string): boolean {
+	const trimmed = sessionId.trim();
+	return trimmed.length > 0 && rootSessionIdFrom(trimmed) !== trimmed;
+}
+
+/**
+ * Directories that may be removed recursively when deleting a session.
+ *
+ * Only a session's own directory is ever safe for child sessions: their
+ * `messagesPath` points into the ROOT session's directory, which also holds
+ * the main history and every sibling subagent transcript. Recursively
+ * removing that directory (e.g. via `dirname(messagesPath)`) wipes the whole
+ * session group — the cascade reported in the 2026-12-26 subagent-delete
+ * incident. Root sessions keep the previous behavior and may expand cleanup
+ * to the directories of their artifact paths.
+ */
+export function sessionArtifactCleanupDirs(
+	sessionId: string,
+	artifactPaths: Array<string | null | undefined>,
+): string[] {
+	const dirs = new Set<string>([
+		join(sharedSessionDataDir(), sessionId.trim()),
+	]);
+	if (isSubagentSessionId(sessionId)) {
+		return [...dirs];
+	}
+	for (const path of artifactPaths) {
+		if (typeof path === "string" && path.trim().length > 0) {
+			dirs.add(dirname(path));
+		}
+	}
+	return [...dirs];
+}
+
 // ---------------------------------------------------------------------------
 // Artifact discovery
 // ---------------------------------------------------------------------------

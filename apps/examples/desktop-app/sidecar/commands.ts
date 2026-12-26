@@ -171,6 +171,7 @@ import {
 	findArtifactUnderDir,
 	readSessionManifest,
 	rootSessionIdFrom,
+	sessionArtifactCleanupDirs,
 	sessionLogPath,
 	sharedSessionDataDir,
 } from "./paths";
@@ -2887,19 +2888,16 @@ export async function handleCommand(
 			}
 			return deleted;
 		}
-		const directoryCandidates = new Set<string>([
-			join(sharedSessionDataDir(), sessionId),
-		]);
-		for (const path of [
+		// A subagent transcript lives inside the ROOT session's directory, so
+		// only root sessions may expand recursive cleanup past their own
+		// directory — otherwise deleting one child session wipes the main
+		// history and every sibling transcript (2026-12-26 incident).
+		const directoryCandidates = sessionArtifactCleanupDirs(sessionId, [
 			row?.messagesPath,
 			typeof manifest?.messages_path === "string"
 				? manifest.messages_path
 				: null,
-		]) {
-			if (typeof path === "string" && path.trim().length > 0) {
-				directoryCandidates.add(dirname(path));
-			}
-		}
+		]);
 		for (const path of [sessionLogPath(sessionId)]) {
 			if (removePathIfExists(path, { recursive: true })) {
 				deleted = true;
