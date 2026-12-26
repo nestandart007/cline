@@ -1259,6 +1259,22 @@
 				"welcomeHint": "Ask to make changes, @mention files, reference #PRs, or run /commands.",
 				"default": "Enter your question or type / for commands or @ for context"
 			},
+			"queue": {
+				"queuedCount_one": "{{count}} prompt queued",
+				"queuedCount_other": "{{count}} prompts queued",
+				"attachmentCount_one": "{{count}} attachment",
+				"attachmentCount_other": "{{count}} attachments",
+				"nextTurn": "Next turn",
+				"steerTitle": "Steer",
+				"steerAriaLabel": "Steer queued prompt",
+				"editAriaLabel": "Edit queued prompt",
+				"saveAriaLabel": "Save queued prompt",
+				"cancelEditAriaLabel": "Cancel editing queued prompt",
+				"removeAriaLabel": "Remove queued prompt",
+				"updateFailed": "Could not update the queued prompt.",
+				"steerFailed": "Could not steer the queued prompt.",
+				"removeFailed": "Could not remove the queued prompt."
+			},
 			"repositoryRequired": "Repository required",
 			"stopAgent": "Stop agent",
 			"stopAgentTitle": "Stop the agent (Esc)",

@@ -21,6 +21,7 @@ import {
 	AgentComposerStopButton,
 	AgentComposerTextarea,
 	AgentPromptQueue,
+	type AgentPromptQueueLabels,
 	SearchCombobox,
 } from "@cline/ui";
 import {
@@ -1302,6 +1303,25 @@ function ChatInputBarImpl({
 		[promptsInQueue],
 	);
 
+	const promptQueueLabels = useMemo<AgentPromptQueueLabels>(
+		() => ({
+			queuedCount: (count) => t("chat.chatInput.queue.queuedCount", { count }),
+			attachmentCount: (count) =>
+				t("chat.chatInput.queue.attachmentCount", { count }),
+			nextTurn: t("chat.chatInput.queue.nextTurn"),
+			steerTitle: t("chat.chatInput.queue.steerTitle"),
+			steerAriaLabel: t("chat.chatInput.queue.steerAriaLabel"),
+			editAriaLabel: t("chat.chatInput.queue.editAriaLabel"),
+			saveAriaLabel: t("chat.chatInput.queue.saveAriaLabel"),
+			cancelEditAriaLabel: t("chat.chatInput.queue.cancelEditAriaLabel"),
+			removeAriaLabel: t("chat.chatInput.queue.removeAriaLabel"),
+			updateFailed: t("chat.chatInput.queue.updateFailed"),
+			steerFailed: t("chat.chatInput.queue.steerFailed"),
+			removeFailed: t("chat.chatInput.queue.removeFailed"),
+		}),
+		[t],
+	);
+
 	return (
 		<AgentComposer
 			className="group/composer"
@@ -1313,6 +1333,7 @@ function ChatInputBarImpl({
 			<AgentComposerBody variant={variant} hasQueue={promptsInQueue.length > 0}>
 				<AgentPromptQueue
 					items={displayPromptsInQueue}
+					labels={promptQueueLabels}
 					onEdit={onEditPromptInQueue}
 					onRemove={onRemovePromptInQueue}
 					onSteer={onSteerPromptInQueue}

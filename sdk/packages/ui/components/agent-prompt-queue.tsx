@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useState } from "react";
 
 export interface AgentPromptQueueItem {
 	attachmentCount?: number;
@@ -9,8 +9,44 @@ export interface AgentPromptQueueItem {
 	steer: boolean;
 }
 
+export interface AgentPromptQueueLabels {
+	/** Toggle row above the queue, e.g. "2 prompts queued". */
+	queuedCount: (count: number) => string;
+	/** Attachment badge inside a row, e.g. "2 attachments". */
+	attachmentCount: (count: number) => string;
+	/** Badge on a row already marked for steering. */
+	nextTurn: string;
+	/** Tooltip on the steer action button. */
+	steerTitle: string;
+	steerAriaLabel: string;
+	editAriaLabel: string;
+	saveAriaLabel: string;
+	cancelEditAriaLabel: string;
+	removeAriaLabel: string;
+	/** Fallbacks used when a host callback rejects without a message. */
+	updateFailed: string;
+	steerFailed: string;
+	removeFailed: string;
+}
+
+const DEFAULT_AGENT_PROMPT_QUEUE_LABELS: AgentPromptQueueLabels = {
+	queuedCount: (count) => `${count} prompt${count === 1 ? "" : "s"} queued`,
+	attachmentCount: (count) => `${count} attachment${count === 1 ? "" : "s"}`,
+	nextTurn: "Next turn",
+	steerTitle: "Steer",
+	steerAriaLabel: "Steer queued prompt",
+	editAriaLabel: "Edit queued prompt",
+	saveAriaLabel: "Save queued prompt",
+	cancelEditAriaLabel: "Cancel editing queued prompt",
+	removeAriaLabel: "Remove queued prompt",
+	updateFailed: "Could not update the queued prompt.",
+	steerFailed: "Could not steer the queued prompt.",
+	removeFailed: "Could not remove the queued prompt.",
+};
+
 export interface AgentPromptQueueProps {
 	items: readonly AgentPromptQueueItem[];
+	labels?: Partial<AgentPromptQueueLabels>;
 	onEdit: (id: string, prompt: string) => Promise<void> | void;
 	onRemove: (id: string) => Promise<void> | void;
 	onSteer: (id: string) => Promise<void> | void;
@@ -100,6 +136,7 @@ async function runHostCallback(
 
 export function AgentPromptQueue({
 	items,
+	labels,
 	onEdit,
 	onRemove,
 	onSteer,
@@ -115,6 +152,14 @@ export function AgentPromptQueue({
 	const queueId = useId();
 	const hasMultipleItems = items.length > 1;
 
+	const text = useMemo<AgentPromptQueueLabels>(
+		() => ({
+			...DEFAULT_AGENT_PROMPT_QUEUE_LABELS,
+			...labels,
+		}),
+		[labels],
+	);
+
 	const cancelEdit = useCallback(() => {
 		setEditingId(null);
 		setEditingValue("");
@@ -129,7 +174,7 @@ export function AgentPromptQueue({
 			try {
 				const message = await runHostCallback(
 					() => onEdit(item.id, prompt),
-					"Could not update the queued prompt.",
+					text.updateFailed,
 				);
 				if (message) {
 					setActionError({ id: item.id, message });
@@ -140,7 +185,7 @@ export function AgentPromptQueue({
 				setPendingId(null);
 			}
 		},
-		[cancelEdit, editingValue, onEdit, pendingId],
+		[cancelEdit, editingValue, onEdit, pendingId, text],
 	);
 
 	const runAction = useCallback(
@@ -151,16 +196,14 @@ export function AgentPromptQueue({
 			try {
 				const message = await runHostCallback(
 					() => (action === "steer" ? onSteer(item.id) : onRemove(item.id)),
-					action === "steer"
-						? "Could not steer the queued prompt."
-						: "Could not remove the queued prompt.",
+					action === "steer" ? text.steerFailed : text.removeFailed,
 				);
 				if (message) setActionError({ id: item.id, message });
 			} finally {
 				setPendingId(null);
 			}
 		},
-		[onRemove, onSteer, pendingId],
+		[onRemove, onSteer, pendingId, text],
 	);
 
 	useEffect(() => {
@@ -197,9 +240,7 @@ export function AgentPromptQueue({
 				type="button"
 			>
 				<Icon name={expanded ? "chevron-down" : "chevron-right"} small />
-				<span>
-					{items.length} prompt{items.length === 1 ? "" : "s"} queued
-				</span>
+				<span>{text.queuedCount(items.length)}</span>
 			</button>
 			<div
 				className="cline-ui-agent-prompt-queue__items flex max-h-[40dvh] flex-col gap-0.5 overflow-y-auto py-0"
@@ -233,7 +274,7 @@ export function AgentPromptQueue({
 							<div className="cline-ui-agent-prompt-queue__content min-w-0 flex-1">
 								{isEditing ? (
 									<textarea
-										aria-label="Edit queued prompt"
+										aria-label={text.editAriaLabel}
 										className="cline-ui-agent-prompt-queue__editor block min-h-8 w-full resize-none rounded-cline-ui-md border border-cline-ui-border bg-cline-ui-background px-2 py-1.5 text-cline-ui-foreground text-cline-ui-xs leading-4 outline-none focus:border-[color-mix(in_oklab,var(--primary)_50%,transparent)] focus:shadow-[0_0_0_1px_color-mix(in_oklab,var(--primary)_20%,transparent)]"
 										disabled={isPending}
 										onChange={(event) => setEditingValue(event.target.value)}
@@ -261,13 +302,12 @@ export function AgentPromptQueue({
 										</span>
 										{hasAttachments ? (
 											<span className="cline-ui-agent-prompt-queue__attachments shrink-0 text-cline-ui-muted-foreground text-cline-ui-xxs">
-												{item.attachmentCount} attachment
-												{item.attachmentCount === 1 ? "" : "s"}
+												{text.attachmentCount(item.attachmentCount ?? 0)}
 											</span>
 										) : null}
 										{item.steer ? (
 											<span className="cline-ui-agent-prompt-queue__badge shrink-0 rounded-full bg-cline-ui-primary/10 px-1.5 py-0.5 font-cline-ui-medium text-cline-ui-accent-foreground text-cline-ui-xxs">
-												Next turn
+												{text.nextTurn}
 											</span>
 										) : null}
 									</div>
@@ -285,7 +325,7 @@ export function AgentPromptQueue({
 								{isEditing ? (
 									<>
 										<button
-											aria-label="Save queued prompt"
+											aria-label={text.saveAriaLabel}
 											className={ACTION_CLASS_NAME}
 											disabled={isBusy || editingValue.trim().length === 0}
 											onClick={() => void submitEdit(item)}
@@ -294,7 +334,7 @@ export function AgentPromptQueue({
 											<Icon name="check" />
 										</button>
 										<button
-											aria-label="Cancel editing queued prompt"
+											aria-label={text.cancelEditAriaLabel}
 											className={ACTION_CLASS_NAME}
 											disabled={isBusy}
 											onClick={cancelEdit}
@@ -307,18 +347,18 @@ export function AgentPromptQueue({
 									<>
 										{!item.steer ? (
 											<button
-												aria-label="Steer queued prompt"
+												aria-label={text.steerAriaLabel}
 												className={ACTION_CLASS_NAME}
 												disabled={isBusy}
 												onClick={() => void runAction(item, "steer")}
-												title="Steer"
+												title={text.steerTitle}
 												type="button"
 											>
 												<Icon name="corner-down-left" />
 											</button>
 										) : null}
 										<button
-											aria-label="Edit queued prompt"
+											aria-label={text.editAriaLabel}
 											className={ACTION_CLASS_NAME}
 											disabled={isBusy}
 											onClick={() => {
@@ -330,7 +370,7 @@ export function AgentPromptQueue({
 											<Icon name="pencil" />
 										</button>
 										<button
-											aria-label="Remove queued prompt"
+											aria-label={text.removeAriaLabel}
 											className={ACTION_CLASS_NAME}
 											disabled={isBusy}
 											onClick={() => void runAction(item, "remove")}
