@@ -5,6 +5,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { ArtifactImage } from "./artifact-image";
+import "@/lib/i18n";
 
 const mocks = vi.hoisted(() => ({
 	invoke: vi.fn(),

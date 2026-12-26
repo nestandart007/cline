@@ -240,4 +240,96 @@ describe("AgentPromptQueue", () => {
 		);
 		expect(container.childElementCount).toBe(0);
 	});
+
+	it("applies consumer labels to counts, badges, and action controls", async () => {
+		const onRemove = vi.fn().mockRejectedValue(new Error(""));
+		await act(async () =>
+			root.render(
+				<AgentPromptQueue
+					items={[
+						{ id: "one", prompt: "First prompt", steer: false },
+						{
+							attachmentCount: 2,
+							id: "two",
+							prompt: "Second prompt",
+							steer: true,
+						},
+					]}
+					labels={{
+						queuedCount: (count) => `${count} сообщение в очереди`,
+						attachmentCount: (count) => `${count} вложение в очереди`,
+						nextTurn: "Следующий ход",
+						steerTitle: "Скорректировать",
+						steerAriaLabel: "Скорректировать сообщение в очереди",
+						editAriaLabel: "Редактировать сообщение в очереди",
+						saveAriaLabel: "Сохранить сообщение в очереди",
+						cancelEditAriaLabel: "Отменить редактирование",
+						removeAriaLabel: "Удалить сообщение из очереди",
+						updateFailed: "Не удалось обновить сообщение.",
+						steerFailed: "Не удалось скорректировать сообщение.",
+						removeFailed: "Не удалось удалить сообщение.",
+					}}
+					onEdit={vi.fn()}
+					onRemove={onRemove}
+					onSteer={vi.fn()}
+				/>,
+			),
+		);
+
+		const toggle = container.querySelector<HTMLButtonElement>(
+			"button[aria-expanded]",
+		);
+		expect(toggle?.textContent).toContain("2 сообщение в очереди");
+		expect(container.textContent).toContain("2 вложение в очереди");
+		expect(container.textContent).toContain("Следующий ход");
+		expect(
+			container
+				.querySelector<HTMLButtonElement>('[title="Скорректировать"]')
+				?.getAttribute("aria-label"),
+		).toBe("Скорректировать сообщение в очереди");
+
+		await act(async () => {
+			container
+				.querySelector<HTMLButtonElement>(
+					'[aria-label="Удалить сообщение из очереди"]',
+				)
+				?.click();
+			await Promise.resolve();
+		});
+		expect(container.querySelector('[role="alert"]')?.textContent).toBe(
+			"Не удалось удалить сообщение.",
+		);
+	});
+
+	it("keeps English defaults for omitted labels", async () => {
+		await act(async () =>
+			root.render(
+				<AgentPromptQueue
+					items={[
+						{
+							attachmentCount: 1,
+							id: "one",
+							prompt: "First prompt",
+							steer: true,
+						},
+					]}
+					labels={{ nextTurn: "Следующий ход" }}
+					onEdit={vi.fn()}
+					onRemove={vi.fn()}
+					onSteer={vi.fn()}
+				/>,
+			),
+		);
+		const toggle = container.querySelector<HTMLButtonElement>(
+			"button[aria-expanded]",
+		);
+		expect(toggle?.textContent).toContain("1 prompt queued");
+		expect(container.textContent).toContain("1 attachment");
+		expect(container.textContent).toContain("Следующий ход");
+		expect(
+			container.querySelector<HTMLButtonElement>(
+				'[aria-label="Remove queued prompt"]',
+			),
+		).not.toBeNull();
+	});
 });

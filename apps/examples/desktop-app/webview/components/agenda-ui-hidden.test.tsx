@@ -14,6 +14,7 @@ import { SidebarProvider } from "@/components/ui/sidebar";
 import { WelcomeScreen } from "@/components/views/chat/welcome-chat";
 import { WorkspaceProvider } from "@/contexts/workspace-context";
 import type { UseSessionHistoryResult } from "@/hooks/use-session-history";
+import "@/lib/i18n";
 
 const desktopMocks = vi.hoisted(() => ({
 	invoke: vi.fn(),

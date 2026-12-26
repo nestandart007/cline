@@ -810,3 +810,64 @@ describe("shortenPath", () => {
 		expect(short.endsWith("file-name.ts")).toBe(true);
 	});
 });
+
+describe("localized tool labels", () => {
+	const ruLabels = {
+		fallback: {
+			command: {
+				inProgress: "Выполняется команда",
+				completed: "Выполнена команда",
+			},
+		},
+		command: {
+			single: {
+				inProgress: "Выполняется команда",
+				completed: "Выполнена команда",
+			},
+			multiple: {
+				format: (count: number, inProgress: boolean) =>
+					inProgress
+						? `Выполняет ${count} команд(ы)`
+						: `Выполнено команд: ${count}`,
+			},
+		},
+	};
+
+	it("uses consumer labels for fallback rows and inline prefixes", () => {
+		const fallback = buildToolSummary(
+			{ toolName: "run_commands", result: {} },
+			{ labels: ruLabels },
+		);
+		expect(fallback.label).toBe("Выполнена команда");
+
+		const single = buildToolSummary(
+			{
+				toolName: "run_commands",
+				input: { commands: ["bun test"] },
+				result: {},
+			},
+			{ labels: ruLabels },
+		);
+		expect(single.label).toBe("Выполнена команда bun test");
+	});
+
+	it("lets consumers own aggregate phrase composition", () => {
+		const summary = buildToolSummary(
+			{
+				toolName: "run_commands",
+				input: { commands: ["a", "b", "c"] },
+				result: {},
+			},
+			{ labels: ruLabels },
+		);
+		expect(summary.label).toBe("Выполнено команд: 3");
+	});
+
+	it("keeps English defaults when no labels are supplied", () => {
+		const summary = buildToolSummary({
+			toolName: "run_commands",
+			input: { commands: ["bun test"] },
+		});
+		expect(summary.label).toBe("Ran command bun test");
+	});
+});

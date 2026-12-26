@@ -1,4 +1,5 @@
 import type { ChatMessage } from "@/lib/chat-schema";
+import i18n from "@/lib/i18n";
 
 /**
  * Header-level accounting of the child agents a session has started.
@@ -391,21 +392,35 @@ export function mergeAgentActivity(
 export function describeAgentActivity(activity: SessionAgentActivity): string {
 	const parts: string[] = [];
 	if (activity.running > 0) {
-		parts.push(`${activity.running} running`);
+		parts.push(
+			i18n.t("chat.agentHeader.activity.running", { n: activity.running }),
+		);
 	}
 	if (activity.completed > 0) {
-		parts.push(`${activity.completed} completed`);
+		parts.push(
+			i18n.t("chat.agentHeader.activity.completed", { n: activity.completed }),
+		);
 	}
 	if (activity.failed > 0) {
-		parts.push(`${activity.failed} failed`);
+		parts.push(
+			i18n.t("chat.agentHeader.activity.failed", { n: activity.failed }),
+		);
 	}
 	if (activity.cancelled > 0) {
-		parts.push(`${activity.cancelled} cancelled`);
+		parts.push(
+			i18n.t("chat.agentHeader.activity.cancelled", { n: activity.cancelled }),
+		);
 	}
 	if (activity.unresolved > 0) {
-		parts.push(`${activity.unresolved} with no recorded outcome`);
+		parts.push(
+			i18n.t("chat.agentHeader.activity.unresolved", {
+				n: activity.unresolved,
+			}),
+		);
 	}
-	const noun = activity.total === 1 ? "agent" : "agents";
+	const noun = i18n.t("chat.agentHeader.activity.agentNoun", {
+		count: activity.total,
+	});
 	if (parts.length === 0) {
 		return `${activity.total} ${noun}`;
 	}

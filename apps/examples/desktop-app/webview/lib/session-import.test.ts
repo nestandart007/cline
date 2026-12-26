@@ -22,7 +22,7 @@ describe("readImportedFromTool", () => {
 });
 
 describe("readImportedHistorySummaryActivity", () => {
-	it("labels the started notice and clears on completion", () => {
+	it("reports the started notice's tool and clears on completion", () => {
 		expect(
 			readImportedHistorySummaryActivity({
 				kind: "manual_compaction",
@@ -31,7 +31,7 @@ describe("readImportedHistorySummaryActivity", () => {
 			}),
 		).toEqual({
 			phase: "started",
-			label: "Summarizing the imported Claude Code history...",
+			tool: "claude-code",
 		});
 		expect(
 			readImportedHistorySummaryActivity({

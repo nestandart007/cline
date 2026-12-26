@@ -2,6 +2,7 @@
 
 import { Kbd, KbdGroup } from "@cline/ui";
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { desktopClient, isTauriAvailable } from "@/lib/desktop-client";
 import {
 	acceleratorKeys,
@@ -51,6 +52,7 @@ export function QuitHoldHandler({
 	bindings: ResolvedKeybindings;
 }) {
 	const { key: accelerator, holdMs = 0 } = bindings.quit;
+	const { t } = useTranslation();
 	const [progress, setProgress] = useState<number | null>(null);
 	const holdRef = useRef<{ start: number; lastRepeat: number | null } | null>(
 		null,
@@ -163,13 +165,13 @@ export function QuitHoldHandler({
 		>
 			<div className="w-64 rounded-lg border bg-popover px-4 py-3 text-popover-foreground shadow-lg">
 				<p className="flex items-center gap-2 text-sm font-medium">
-					Hold
+					{t("quitHold.holdPrefix")}
 					<KbdGroup>
 						{acceleratorKeys(accelerator).map((part) => (
 							<Kbd key={part}>{part}</Kbd>
 						))}
 					</KbdGroup>
-					to quit
+					{t("quitHold.holdSuffix")}
 				</p>
 				<div className="mt-2 h-1 overflow-hidden rounded-full bg-muted">
 					<div

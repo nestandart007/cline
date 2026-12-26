@@ -1,6 +1,7 @@
 "use client";
 
 import { Cable } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 
 /**
@@ -15,6 +16,7 @@ export function WelcomeSetupNotice({
 	onOpenSetup: () => void;
 	onOpenModelSettings: () => void;
 }) {
+	const { t } = useTranslation();
 	return (
 		// <output> carries an implicit "status" role, announcing the notice to
 		// assistive tech when it appears.
@@ -25,10 +27,10 @@ export function WelcomeSetupNotice({
 				</span>
 				<div className="min-w-0">
 					<p className="text-sm font-semibold text-foreground">
-						Connect a model to start building
+						{t("chat.setupNotice.title")}
 					</p>
 					<p className="mt-0.5 text-[13px] text-muted-foreground">
-						Sign in with Cline or add an API key — it takes under a minute.
+						{t("chat.setupNotice.description")}
 					</p>
 				</div>
 			</div>
@@ -39,7 +41,7 @@ export function WelcomeSetupNotice({
 					size="sm"
 					type="button"
 				>
-					Connect a model
+					{t("chat.setupNotice.connect")}
 				</Button>
 				<Button
 					className="rounded-full"
@@ -48,7 +50,7 @@ export function WelcomeSetupNotice({
 					type="button"
 					variant="ghost"
 				>
-					Model settings
+					{t("chat.setupNotice.modelSettings")}
 				</Button>
 			</div>
 		</output>

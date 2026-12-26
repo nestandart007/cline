@@ -82,15 +82,16 @@ function asSessionImportTool(value: unknown): SessionImportTool | undefined {
 }
 
 export type ImportedHistorySummaryActivity =
-	| { phase: "started"; label: string }
+	| { phase: "started"; tool: SessionImportTool }
 	| { phase: "finished" };
 
 /**
  * Reads the compaction status notice core emits while it summarizes an
  * imported session's history on the first resumed turn (core tags those
- * notices with `importedFrom`). The label stands in for the generic
- * "Thinking..." indicator while the summary runs; `finished` clears it.
- * Other notices return undefined.
+ * notices with `importedFrom`). The caller turns the `started` tool into
+ * the localized activity label that stands in for the generic "Thinking..."
+ * indicator while the summary runs; `finished` clears it. Other notices
+ * return undefined.
  */
 export function readImportedHistorySummaryActivity(
 	metadata: unknown,
@@ -101,10 +102,7 @@ export function readImportedHistorySummaryActivity(
 	if (!tool) return undefined;
 	switch (record.phase) {
 		case "started":
-			return {
-				phase: "started",
-				label: `Summarizing the imported ${SESSION_IMPORT_TOOL_LABELS[tool]} history...`,
-			};
+			return { phase: "started", tool };
 		case "completed":
 		case "skipped":
 			return { phase: "finished" };

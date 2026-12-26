@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
 	fetchProviderCatalog,
 	subscribeToProviderCatalogInvalidation,
@@ -11,6 +12,7 @@ export function WebSearchProviderGuidance({
 }: {
 	onOpenModelProviders?: () => void;
 }) {
+	const { t } = useTranslation();
 	const [readyProviders, setReadyProviders] = useState<string[] | null>(null);
 	useEffect(() => {
 		let generation = 0;
@@ -44,26 +46,26 @@ export function WebSearchProviderGuidance({
 	if (readyProviders.length > 0)
 		return (
 			<p className="text-xs text-muted-foreground">
-				Ready to use with {readyProviders.join(", ")} on models that support web
-				search.
+				{t("settings.webSearchGuidance.readyWith", {
+					providers: readyProviders.join(", "),
+				})}
 			</p>
 		);
 	return (
 		<p className="text-xs text-amber-700 dark:text-amber-300">
-			None of your connected providers support built-in web search, so this
-			setting has no effect yet.{" "}
+			{t("settings.webSearchGuidance.noProviders")}{" "}
 			{onOpenModelProviders ? (
 				<button
 					type="button"
 					className="underline underline-offset-2 hover:text-foreground"
 					onClick={onOpenModelProviders}
 				>
-					Connect a provider
+					{t("settings.webSearchGuidance.connectProvider")}
 				</button>
 			) : (
-				"Connect a provider in Settings"
+				t("settings.webSearchGuidance.connectProviderInSettings")
 			)}{" "}
-			that supports it.
+			{t("settings.webSearchGuidance.thatSupportsIt")}
 		</p>
 	);
 }

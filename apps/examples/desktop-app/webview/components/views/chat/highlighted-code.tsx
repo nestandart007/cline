@@ -3,6 +3,7 @@
 import { markdownCodeHighlighter } from "@cline/ui/components/markdown";
 import { parseDiffFromFile } from "@pierre/diffs";
 import { type CSSProperties, useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 
 // File and diff views for the workspace panel. They use the same shiki
@@ -277,6 +278,7 @@ export function CodeDiff({
 	 */
 	fragment?: boolean;
 }) {
+	const { t } = useTranslation();
 	const rows = useMemo(() => {
 		const all = buildRows(oldText, newText, path);
 		return fragment ? all.filter((row) => row.kind !== "gap") : all;
@@ -304,7 +306,7 @@ export function CodeDiff({
 	if (rows.length === 0) {
 		return (
 			<div className="p-4 text-xs text-muted-foreground">
-				No textual changes.
+				{t("chat.codeDiff.noTextualChanges")}
 			</div>
 		);
 	}
@@ -324,7 +326,8 @@ export function CodeDiff({
 						// biome-ignore lint/suspicious/noArrayIndexKey: rows are positional
 						key={index}
 					>
-						⋯ {row.hidden} unchanged line{row.hidden === 1 ? "" : "s"}
+						{t("chat.codeDiff.unchangedPrefix")}{" "}
+						{t("chat.codeDiff.unchangedLines", { count: row.hidden })}
 					</div>
 				) : (
 					<div

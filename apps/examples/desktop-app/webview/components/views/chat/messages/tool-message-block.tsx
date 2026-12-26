@@ -12,7 +12,8 @@ import { ToolFileDiff } from "@cline/ui/components/agent-chat/tool-diff";
 import type { ToolLabelPart } from "@cline/ui/components/agent-chat/tool-summary";
 import Ansi from "ansi-to-react";
 import { AlertCircle, Loader2 } from "lucide-react";
-import { memo, useCallback, useEffect, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
 	type ChatMessage,
@@ -28,6 +29,7 @@ import { PublishedArtifacts } from "./published-artifacts";
 import { getToolNameIcon } from "./tool-icons";
 import {
 	buildToolPresentation,
+	buildToolSummaryLabels,
 	extractRunCommandOutput,
 	extractSubmitSummaryText,
 	formatToolValue,
@@ -77,8 +79,14 @@ const ToolCallRow = memo(function ToolCallRow({
 	onExpandImage?: (image: ChatMessageImage) => void;
 	onProceedWhileRunning?: ProceedWhileRunningHandler;
 }) {
-	const { payload, toolName, inProgress, summary } =
-		buildToolPresentation(message);
+	const { t } = useTranslation();
+	// The label set only changes with the UI language; `t` is stable between
+	// switches, so this stays cheap across the frequent stream re-renders.
+	const labels = useMemo(() => buildToolSummaryLabels(t), [t]);
+	const { payload, toolName, inProgress, summary } = buildToolPresentation(
+		message,
+		labels,
+	);
 	// A missing result can outlive its run. Only gate the running display;
 	// keep the message intact so a later result can still replace it.
 	const isRunning = inProgress && isRunActive;
@@ -96,10 +104,10 @@ const ToolCallRow = memo(function ToolCallRow({
 		? [
 				{
 					text: inProgress
-						? "Completing scheduled task"
+						? t("chat.toolMessageBlock.completingScheduledTask")
 						: payload?.isError
-							? "Scheduled task failed"
-							: "Scheduled task completed",
+							? t("chat.toolMessageBlock.scheduledTaskFailed")
+							: t("chat.toolMessageBlock.scheduledTaskCompleted"),
 				},
 			]
 		: summary.labelParts;
@@ -188,12 +196,12 @@ const ToolCallRow = memo(function ToolCallRow({
 			setProceedError(
 				error instanceof Error
 					? error.message
-					: "Could not detach the running command.",
+					: t("chat.toolMessageBlock.couldNotDetachCommand"),
 			);
 		} finally {
 			setIsProceeding(false);
 		}
-	}, [isProceeding, onProceedWhileRunning, toolCallId, toolSessionId]);
+	}, [isProceeding, onProceedWhileRunning, t, toolCallId, toolSessionId]);
 
 	const hasError = Boolean(payload?.isError);
 	const Icon = getToolNameIcon(toolName);
@@ -322,7 +330,7 @@ const ToolCallRow = memo(function ToolCallRow({
 				{inputPreview ? (
 					<div className="space-y-1">
 						<div className="text-[11px] uppercase tracking-wide text-muted-foreground/80">
-							Input
+							{t("chat.toolMessageBlock.inputLabel")}
 						</div>
 						<ToolActivityCode className="text-sm">
 							{inputPreview}
@@ -346,7 +354,7 @@ const ToolCallRow = memo(function ToolCallRow({
 							{isProceeding ? (
 								<Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
 							) : null}
-							Proceed while running
+							{t("chat.toolMessageBlock.proceedWhileRunning")}
 						</Button>
 						{proceedError ? (
 							<div className="text-xs text-destructive">{proceedError}</div>

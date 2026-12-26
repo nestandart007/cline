@@ -1,7 +1,9 @@
 "use client";
 
+import type { TFunction } from "i18next";
 import { Import } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ImportSessionsDialog } from "@/components/import-sessions-dialog";
 import { Button } from "@/components/ui/button";
 import { desktopClient } from "@/lib/desktop-client";
@@ -16,20 +18,24 @@ import { PageFrame, PageHeader } from "../page-layout";
 function toolStatus(
 	tool: SessionImportTool,
 	scan: ListImportableSessionsResponse,
+	t: TFunction,
 ): string {
 	if (!scan.installedTools.includes(tool)) {
-		return "Not detected on this machine";
+		return t("settings.import.notDetected");
 	}
 	const sessions = scan.sessions.filter((session) => session.tool === tool);
-	if (sessions.length === 0) return "No sessions found";
+	if (sessions.length === 0) return t("settings.import.noSessions");
 	const imported = sessions.filter(
 		(session) => session.alreadyImportedSessionId,
 	).length;
-	const found = `${sessions.length} session${sessions.length === 1 ? "" : "s"} found`;
-	return imported > 0 ? `${found} · ${imported} already imported` : found;
+	const found = t("settings.import.sessionsFound", { count: sessions.length });
+	return imported > 0
+		? `${found} · ${t("settings.import.alreadyImported", { count: imported })}`
+		: found;
 }
 
 export function ImportContent() {
+	const { t } = useTranslation();
 	const [scan, setScan] = useState<ListImportableSessionsResponse | null>(null);
 	const [scanError, setScanError] = useState<string | null>(null);
 	const [dialogOpen, setDialogOpen] = useState(false);
@@ -68,11 +74,11 @@ export function ImportContent() {
 				actions={
 					<Button onClick={() => setDialogOpen(true)} type="button">
 						<Import className="size-4" />
-						Import sessions
+						{t("settings.import.importSessions")}
 					</Button>
 				}
-				description="Bring your conversation history from other coding tools into Cline. Imported sessions show up in your history and can be continued here."
-				title="Import"
+				description={t("settings.import.description")}
+				title={t("settings.sections.import")}
 			/>
 			<section className="max-w-2xl">
 				{SESSION_IMPORT_TOOL_ORDER.map((tool, index) => (
@@ -90,17 +96,17 @@ export function ImportContent() {
 							</p>
 							<p className="text-sm text-muted-foreground">
 								{scan
-									? toolStatus(tool, scan)
+									? toolStatus(tool, scan, t)
 									: scanError
-										? "Scan failed"
-										: "Scanning…"}
+										? t("settings.import.scanFailedLabel")
+										: t("settings.import.scanning")}
 							</p>
 						</div>
 					</div>
 				))}
 				{scanError ? (
 					<p className="mt-4 text-sm text-destructive" role="alert">
-						Couldn't scan for sessions: {scanError}
+						{t("settings.import.scanFailed", { error: scanError })}
 					</p>
 				) : null}
 			</section>

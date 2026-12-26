@@ -69,6 +69,7 @@ export {
 export {
 	AgentPromptQueue,
 	type AgentPromptQueueItem,
+	type AgentPromptQueueLabels,
 	type AgentPromptQueueProps,
 } from "./agent-prompt-queue.js";
 export {

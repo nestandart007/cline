@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import "@/lib/i18n";
 import {
 	CLINE_PROVIDER_ANNOUNCEMENT_URL,
 	CLINE_PROVIDER_REFUNDS_URL,

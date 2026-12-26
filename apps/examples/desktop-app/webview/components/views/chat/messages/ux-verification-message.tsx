@@ -3,6 +3,7 @@
 import type { UxVerificationCheck } from "@cline/shared/browser";
 import { AgentUxVerification } from "@cline/ui";
 import { type ReactNode, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
 	Dialog,
 	DialogContent,
@@ -15,6 +16,7 @@ import { ArtifactImage } from "./artifact-image";
 import { normalizeDisplayValue, parseToolPayload } from "./tool-summaries";
 
 export function UxVerificationMessage({ message }: { message: ChatMessage }) {
+	const { t } = useTranslation();
 	const payload = parseToolPayload(message.content);
 	const [expanded, setExpanded] = useState<UxVerificationCheck | null>(null);
 	const opener = useRef<HTMLElement | null>(null);
@@ -69,7 +71,7 @@ export function UxVerificationMessage({ message }: { message: ChatMessage }) {
 			state={payload?.isError ? "error" : "completed"}
 			error={
 				payload?.isError
-					? "The UX verification report could not be completed."
+					? t("chat.uxVerificationMessage.reportFailed")
 					: undefined
 			}
 			renderScreenshot={(check, className, presentation) =>

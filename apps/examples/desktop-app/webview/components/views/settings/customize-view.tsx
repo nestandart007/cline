@@ -2,6 +2,7 @@
 
 import { Store } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useFeatureFlags } from "@/hooks/use-feature-flags";
@@ -32,14 +33,14 @@ type CustomizeTab =
 	| "hooks"
 	| "tools";
 
-const CUSTOMIZE_TABS: { id: CustomizeTab; label: string }[] = [
-	{ id: "integrations", label: "Connectors" },
-	{ id: "tools", label: "Tools" },
-	{ id: "plugins", label: "Plugins" },
-	{ id: "skills", label: "Skills" },
-	{ id: "rules", label: "Rules" },
-	{ id: "mcp", label: "MCP" },
-	{ id: "hooks", label: "Hooks" },
+const CUSTOMIZE_TABS: { id: CustomizeTab; labelKey: string }[] = [
+	{ id: "integrations", labelKey: "settings.customize.tabs.connectors" },
+	{ id: "tools", labelKey: "settings.customize.tabs.tools" },
+	{ id: "plugins", labelKey: "settings.customize.tabs.plugins" },
+	{ id: "skills", labelKey: "settings.customize.tabs.skills" },
+	{ id: "rules", labelKey: "settings.customize.tabs.rules" },
+	{ id: "mcp", labelKey: "settings.customize.tabs.mcp" },
+	{ id: "hooks", labelKey: "settings.customize.tabs.hooks" },
 ];
 
 type TabCounts = Partial<Record<CustomizeTab, number>>;
@@ -65,6 +66,7 @@ export function CustomizeView({
 	onOpenMarketplace?: (filter?: "connector") => void;
 	onOpenModelProviders?: () => void;
 }) {
+	const { t } = useTranslation();
 	// Connectors is the first tab; when the account cannot use them the tab
 	// explains why and offers sign-in. The removed Cline provider stage drops it.
 	const connectorsRemoved = !useFeatureFlags().capabilities.canUseConnectors;
@@ -140,12 +142,12 @@ export function CustomizeView({
 							variant="outline"
 						>
 							<Store className="size-4" />
-							Marketplace
+							{t("settings.sections.marketplace")}
 						</Button>
 					) : undefined
 				}
-				description="Extend what Cline can do and how it works. Explore the marketplace for more options."
-				title="Customize"
+				description={t("settings.customize.description")}
+				title={t("sidebar.customize")}
 			/>
 
 			<div className="mb-6 flex items-center gap-0 border-b border-border">
@@ -166,8 +168,10 @@ export function CustomizeView({
 							type="button"
 							variant="ghost"
 						>
-							{customizeTab.label}
-							{customizeTab.id === "integrations" ? <Badge>Beta</Badge> : null}
+							{t(customizeTab.labelKey)}
+							{customizeTab.id === "integrations" ? (
+								<Badge>{t("settings.customize.beta")}</Badge>
+							) : null}
 							{typeof count === "number" ? (
 								<span
 									className={cn(

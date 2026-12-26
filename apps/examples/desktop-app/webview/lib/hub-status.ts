@@ -1,6 +1,7 @@
 export interface HubActivity {
 	id: number;
 	timestamp: number;
+	kind?: string;
 	title: string;
 	detail: string;
 }

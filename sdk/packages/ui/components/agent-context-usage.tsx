@@ -19,10 +19,27 @@ export interface AgentContextUsagePresentation {
 	details: ReactNode;
 }
 
+export interface AgentContextUsageLabels {
+	/** Row label for the context-window usage line. */
+	contextWindow?: ReactNode;
+	inputTokens?: ReactNode;
+	outputTokens?: ReactNode;
+	cachedTokens?: ReactNode;
+	cost?: ReactNode;
+}
+
 export interface AgentContextUsageProps {
 	usage: AgentContextUsageData;
 	/** Optional host-formatted session cost, separate from current context usage. */
 	costLabel?: ReactNode;
+	/** Optional localized row labels; English defaults keep hosts agnostic. */
+	labels?: Partial<AgentContextUsageLabels>;
+	/** Formats the accessible trigger name; defaults to the English sentence. */
+	formatTriggerLabel?: (usage: {
+		used: number;
+		total: number;
+		percent: number;
+	}) => string;
 	children: (presentation: AgentContextUsagePresentation) => ReactNode;
 }
 
@@ -33,6 +50,8 @@ export interface AgentContextUsageProps {
 export function AgentContextUsage({
 	usage,
 	costLabel,
+	labels,
+	formatTriggerLabel,
 	children,
 }: AgentContextUsageProps) {
 	const contextWindow = usage.contextWindow;
@@ -63,7 +82,13 @@ export function AgentContextUsage({
 	const circumference = 2 * Math.PI * radius;
 
 	return children({
-		triggerLabel: `Context window: ${totalTokens.toLocaleString()} of ${contextWindow.toLocaleString()} tokens used (${percent}%)`,
+		triggerLabel: formatTriggerLabel
+			? formatTriggerLabel({
+					used: totalTokens,
+					total: contextWindow,
+					percent,
+				})
+			: `Context window: ${totalTokens.toLocaleString()} of ${contextWindow.toLocaleString()} tokens used (${percent}%)`,
 		ring: (
 			<svg
 				aria-hidden="true"
@@ -96,7 +121,9 @@ export function AgentContextUsage({
 		details: (
 			<div className="px-3 py-3">
 				<div className="flex items-center justify-between gap-4 text-cline-ui-sm">
-					<span className="text-cline-ui-muted-foreground">Context window</span>
+					<span className="text-cline-ui-muted-foreground">
+						{labels?.contextWindow ?? "Context window"}
+					</span>
 					<span className="font-cline-ui-mono text-cline-ui-sm text-cline-ui-foreground">
 						{contextUsageLabel}
 					</span>
@@ -131,14 +158,16 @@ export function AgentContextUsage({
 				</div>
 				<div className="mt-3 space-y-2 text-cline-ui-sm">
 					<div className="flex items-center justify-between gap-4">
-						<span className="text-cline-ui-muted-foreground">Input tokens</span>
+						<span className="text-cline-ui-muted-foreground">
+							{labels?.inputTokens ?? "Input tokens"}
+						</span>
 						<span className="font-cline-ui-mono text-cline-ui-foreground">
 							{usage.tokensIn.toLocaleString()}
 						</span>
 					</div>
 					<div className="flex items-center justify-between gap-4">
 						<span className="text-cline-ui-muted-foreground">
-							Output tokens
+							{labels?.outputTokens ?? "Output tokens"}
 						</span>
 						<span className="font-cline-ui-mono text-cline-ui-foreground">
 							{usage.tokensOut.toLocaleString()}
@@ -146,7 +175,7 @@ export function AgentContextUsage({
 					</div>
 					<div className="flex items-center justify-between gap-4">
 						<span className="text-cline-ui-muted-foreground">
-							Cached tokens
+							{labels?.cachedTokens ?? "Cached tokens"}
 						</span>
 						<span className="font-cline-ui-mono text-cline-ui-foreground">
 							{usage.cacheReadTokens.toLocaleString()}
@@ -154,7 +183,9 @@ export function AgentContextUsage({
 					</div>
 					{costLabel || costLabel === 0 ? (
 						<div className="flex items-center justify-between gap-4">
-							<span className="text-cline-ui-muted-foreground">Cost</span>
+							<span className="text-cline-ui-muted-foreground">
+								{labels?.cost ?? "Cost"}
+							</span>
 							<span className="font-cline-ui-mono text-cline-ui-foreground">
 								{costLabel}
 							</span>

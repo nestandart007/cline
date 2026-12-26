@@ -15,6 +15,7 @@ import { PromptDraftCache, usePromptDraft } from "@/hooks/use-prompt-draft";
 import type { ChatSessionStatus } from "@/lib/chat-schema";
 import { clineProviderCapabilities as realCapabilities } from "@/lib/cline-provider-stage";
 import { desktopClient } from "@/lib/desktop-client";
+import "@/lib/i18n";
 import {
 	MODEL_SELECTION_STORAGE_KEY,
 	parseModelSelectionStorage,

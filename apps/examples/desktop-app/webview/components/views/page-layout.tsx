@@ -1,4 +1,5 @@
 import type { ComponentType, ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 
@@ -98,8 +99,10 @@ type CommandBadgeProps = {
 };
 
 export function CommandBadge({ children, className }: CommandBadgeProps) {
+	const { t } = useTranslation();
 	return (
 		<span
+			title={t("cliCommandHint")}
 			className={cn(
 				"rounded-md border border-border bg-background px-2 py-0.5 font-mono text-xs text-muted-foreground",
 				className,

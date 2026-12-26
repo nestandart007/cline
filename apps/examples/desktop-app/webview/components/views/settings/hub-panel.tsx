@@ -2,6 +2,7 @@
 
 import { RefreshCw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
 	AlertDialog,
 	AlertDialogCancel,
@@ -16,7 +17,19 @@ import { Button } from "@/components/ui/button";
 import { desktopClient } from "@/lib/desktop-client";
 import type { HubStatus } from "@/lib/hub-status";
 
+const HUB_EVENT_TITLE_KEYS: Record<string, string> = {
+	"hub.client.registered": "clientRegistered",
+	"hub.client.disconnected": "clientDisconnected",
+	"session.created": "sessionStarted",
+	"session.detached": "sessionDetached",
+	"run.started": "runStarted",
+	"run.completed": "runCompleted",
+	"run.failed": "runFailed",
+	"run.aborted": "runStopped",
+};
+
 export function HubPanel() {
+	const { t } = useTranslation();
 	const [status, setStatus] = useState<HubStatus | null>(null);
 	const [error, setError] = useState<string | null>(null);
 	const [confirmOpen, setConfirmOpen] = useState(false);
@@ -83,7 +96,7 @@ export function HubPanel() {
 						</p>
 					) : null}
 					<p className="mt-1 text-sm text-muted-foreground">
-						Restart the local hub to stop active sessions and reconnect clients.
+						{t("settings.hub.description")}
 					</p>
 				</div>
 				<Button
@@ -95,7 +108,9 @@ export function HubPanel() {
 					<RefreshCw
 						className={restarting ? "size-3 animate-spin" : "size-3"}
 					/>
-					{restarting ? "Restarting…" : "Restart Hub"}
+					{restarting
+						? t("settings.hub.restarting")
+						: t("settings.hub.restart")}
 				</Button>
 			</div>
 			{error ? (
@@ -104,13 +119,15 @@ export function HubPanel() {
 				</p>
 			) : null}
 			{!status && !error ? (
-				<p className="mt-4 text-sm text-muted-foreground">Loading hub…</p>
+				<p className="mt-4 text-sm text-muted-foreground">
+					{t("settings.hub.loading")}
+				</p>
 			) : null}
 			{status ? (
 				<div className="mt-4 grid gap-4 lg:grid-cols-2">
 					<div className="min-w-0 rounded-lg border">
 						<h3 className="flex items-center gap-2 border-b px-4 py-3 text-sm font-semibold">
-							Connected clients
+							{t("settings.hub.connectedClients")}
 							<Badge variant="secondary">{status.clients.length}</Badge>
 						</h3>
 						<ul className="max-h-72 overflow-auto divide-y">
@@ -123,26 +140,34 @@ export function HubPanel() {
 										{client.clientType} · {client.clientId}
 									</p>
 									<p className="mt-1 text-xs text-muted-foreground">
-										Connected {new Date(client.connectedAt).toLocaleString()}
+										{t("settings.hub.connectedAt", {
+											date: new Date(client.connectedAt).toLocaleString(),
+										})}
 									</p>
 								</li>
 							))}
 						</ul>
 						{status.clients.length === 0 ? (
 							<p className="p-4 text-sm text-muted-foreground">
-								No connected clients.
+								{t("settings.hub.noClients")}
 							</p>
 						) : null}
 					</div>
 					<div className="min-w-0 rounded-lg border">
 						<h3 className="border-b px-4 py-3 text-sm font-semibold">
-							Recent events
+							{t("settings.hub.recentEvents")}
 						</h3>
 						<ol className="max-h-72 overflow-auto divide-y">
 							{status.events.map((event) => (
 								<li className="px-4 py-3" key={event.id}>
 									<div className="flex justify-between gap-3 text-sm">
-										<span>{event.title}</span>
+										<span>
+										{event.kind && HUB_EVENT_TITLE_KEYS[event.kind]
+											? t(
+													`settings.hub.eventTitles.${HUB_EVENT_TITLE_KEYS[event.kind]}`,
+												)
+											: event.title}
+									</span>
 										<time
 											className="shrink-0 text-xs text-muted-foreground"
 											dateTime={new Date(event.timestamp).toISOString()}
@@ -158,8 +183,7 @@ export function HubPanel() {
 						</ol>
 						{status.events.length === 0 ? (
 							<p className="p-4 text-sm text-muted-foreground">
-								No recent events. Activity is recorded while the desktop app is
-								running.
+								{t("settings.hub.noEvents")}
 							</p>
 						) : null}
 					</div>
@@ -173,21 +197,25 @@ export function HubPanel() {
 			>
 				<AlertDialogContent>
 					<AlertDialogHeader>
-						<AlertDialogTitle>Restart Cline Hub?</AlertDialogTitle>
+						<AlertDialogTitle>
+							{t("settings.hub.confirmTitle")}
+						</AlertDialogTitle>
 						<AlertDialogDescription>
-							This stops the local hub and its active sessions, then starts a
-							fresh hub. Connected desktop, CLI, and VS Code clients will
-							disconnect and reconnect.
+							{t("settings.hub.confirmDescription")}
 						</AlertDialogDescription>
 					</AlertDialogHeader>
 					<AlertDialogFooter>
-						<AlertDialogCancel disabled={restarting}>Cancel</AlertDialogCancel>
+						<AlertDialogCancel disabled={restarting}>
+							{t("settings.hub.cancel")}
+						</AlertDialogCancel>
 						<Button
 							variant="destructive"
 							disabled={restarting}
 							onClick={() => void restart()}
 						>
-							{restarting ? "Restarting…" : "Restart Hub"}
+							{restarting
+								? t("settings.hub.restarting")
+								: t("settings.hub.restart")}
 						</Button>
 					</AlertDialogFooter>
 				</AlertDialogContent>

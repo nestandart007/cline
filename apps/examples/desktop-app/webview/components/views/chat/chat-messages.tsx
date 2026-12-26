@@ -11,6 +11,7 @@ import {
 } from "@cline/ui/components/message-scroller";
 import { Loader2 } from "lucide-react";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -142,6 +143,7 @@ function ChatMessagesImpl({
 	lastTurnChanges,
 	onReviewLastTurn,
 }: ChatMessagesProps) {
+	const { t } = useTranslation();
 	const { canPurchase } = useFeatureFlags().capabilities;
 	const hasMessages = messages.length > 0;
 	// Scanned from the tail without copying: this component re-renders on
@@ -365,7 +367,9 @@ function ChatMessagesImpl({
 				await Promise.resolve(fn(requestId));
 			} catch (err) {
 				const message =
-					err instanceof Error ? err.message : "Could not submit decision.";
+					err instanceof Error
+						? err.message
+						: t("chat.chatMessages.couldNotSubmitDecision");
 				setToolApprovalErrors((prev) => ({ ...prev, [requestId]: message }));
 			} finally {
 				setToolApprovalActions((prev) => {
@@ -378,7 +382,7 @@ function ChatMessagesImpl({
 				});
 			}
 		},
-		[],
+		[t],
 	);
 
 	const handleAskQuestionAnswer = useCallback(
@@ -394,7 +398,9 @@ function ChatMessagesImpl({
 				await Promise.resolve(onAnswerAskQuestion(requestId, answer));
 			} catch (err) {
 				const message =
-					err instanceof Error ? err.message : "Could not submit answer.";
+					err instanceof Error
+						? err.message
+						: t("chat.chatMessages.couldNotSubmitAnswer");
 				setAskQuestionErrors((prev) => ({ ...prev, [requestId]: message }));
 			} finally {
 				setAskQuestionActions((prev) => {
@@ -405,7 +411,7 @@ function ChatMessagesImpl({
 				});
 			}
 		},
-		[onAnswerAskQuestion],
+		[onAnswerAskQuestion, t],
 	);
 
 	const handleCopyMessage = useCallback(
@@ -421,12 +427,12 @@ function ChatMessagesImpl({
 			} catch {
 				toast({
 					variant: "destructive",
-					title: "Copy failed",
-					description: "The message could not be copied to the clipboard.",
+					title: t("chat.chatMessages.copyFailed"),
+					description: t("chat.chatMessages.copyFailedDescription"),
 				});
 			}
 		},
-		[],
+		[t],
 	);
 
 	const handleRestoreCheckpoint = useCallback(
@@ -447,7 +453,9 @@ function ChatMessagesImpl({
 				await Promise.resolve(onRestoreCheckpoint(runCount));
 			} catch (err) {
 				const message =
-					err instanceof Error ? err.message : "Could not restore checkpoint.";
+					err instanceof Error
+						? err.message
+						: t("chat.chatMessages.couldNotRestoreCheckpoint");
 				setCheckpointErrors((prev) => ({ ...prev, [messageId]: message }));
 			} finally {
 				setCheckpointActions((prev) => {
@@ -460,7 +468,7 @@ function ChatMessagesImpl({
 				});
 			}
 		},
-		[onRestoreCheckpoint],
+		[onRestoreCheckpoint, t],
 	);
 
 	const handleEditMessage = useCallback(
@@ -483,7 +491,7 @@ function ChatMessagesImpl({
 				const message =
 					err instanceof Error
 						? err.message
-						: "Could not restart from this message.";
+						: t("chat.chatMessages.couldNotRestartFromMessage");
 				setEditErrors((prev) => ({ ...prev, [messageId]: message }));
 			} finally {
 				setEditingMessageId((current) =>
@@ -491,7 +499,7 @@ function ChatMessagesImpl({
 				);
 			}
 		},
-		[onEditMessage],
+		[onEditMessage, t],
 	);
 	const requestEditMessage = useCallback(
 		(messageId: string, content: string, runCount: number) => {
@@ -557,7 +565,9 @@ function ChatMessagesImpl({
 				await Promise.resolve(onForkSession());
 			} catch (err) {
 				const message =
-					err instanceof Error ? err.message : "Could not fork session.";
+					err instanceof Error
+						? err.message
+						: t("chat.chatMessages.couldNotForkSession");
 				setForkErrors((prev) => ({ ...prev, [messageId]: message }));
 			} finally {
 				setForkingMessageId((current) =>
@@ -565,7 +575,7 @@ function ChatMessagesImpl({
 				);
 			}
 		},
-		[onForkSession],
+		[onForkSession, t],
 	);
 
 	return (
@@ -577,7 +587,7 @@ function ChatMessagesImpl({
 		>
 			<MessageScroller className="isolate h-full min-h-0 min-w-0">
 				<MessageScrollerViewport
-					aria-label="Agent conversation"
+					aria-label={t("chat.chatMessages.agentConversation")}
 					className="h-full min-h-0 min-w-0"
 				>
 					<MessageScrollerContent
@@ -784,7 +794,9 @@ function ChatMessagesImpl({
 									>
 										<Loader2 className="size-4 animate-spin" />
 										<span className={STREAMING_TITLE_CLASS}>
-											{startingLabel ?? activityLabel ?? "Thinking..."}
+											{startingLabel ??
+												activityLabel ??
+												t("chat.chatMessages.thinking")}
 										</span>
 									</MessageScrollerItem>
 								) : null}
@@ -832,14 +844,14 @@ function ChatMessagesImpl({
 										<div className="pointer-events-none absolute right-6 top-6 z-20 rounded-full border border-border/70 bg-background/90 px-3 py-1.5 text-xs text-muted-foreground shadow-sm backdrop-blur-[1px]">
 											<div className="flex items-center gap-1.5">
 												<Loader2 className="h-3.5 w-3.5 animate-spin" />
-												Switching session...
+												{t("chat.chatMessages.switchingSession")}
 											</div>
 										</div>
 									) : (
 										<div className="rounded-xl border border-border/70 bg-card p-4">
 											<div className="mb-3 flex items-center gap-2 text-sm text-muted-foreground">
 												<Loader2 className="h-4 w-4 animate-spin" />
-												Loading session...
+												{t("chat.chatMessages.loadingSession")}
 											</div>
 											<div className="space-y-3">
 												<div className="h-4 w-2/5 animate-pulse rounded bg-muted/70" />
@@ -854,10 +866,10 @@ function ChatMessagesImpl({
 									<div className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
 										<Loader2 className="h-3.5 w-3.5 animate-spin" />
 										{chatTransportState === "reconnecting"
-											? "Reconnecting chat..."
+											? t("chat.chatMessages.reconnectingChat")
 											: chatTransportState === "unavailable"
-												? "Chat backend unavailable"
-												: "Connecting chat..."}
+												? t("chat.chatMessages.chatBackendUnavailable")
+												: t("chat.chatMessages.connectingChat")}
 									</div>
 								) : null}
 								{shouldShowErrorBanner ? (
@@ -899,14 +911,17 @@ function ChatMessagesImpl({
 				>
 					<AlertDialogContent>
 						<AlertDialogHeader>
-							<AlertDialogTitle>Revert to this checkpoint?</AlertDialogTitle>
+							<AlertDialogTitle>
+								{t("chat.chatMessages.revertTitle")}
+							</AlertDialogTitle>
 							<AlertDialogDescription>
-								Workspace files and conversation history after this point will
-								be discarded. This cannot be undone.
+								{t("chat.chatMessages.revertDescription")}
 							</AlertDialogDescription>
 						</AlertDialogHeader>
 						<AlertDialogFooter>
-							<AlertDialogCancel>Cancel</AlertDialogCancel>
+							<AlertDialogCancel>
+								{t("chat.chatMessages.cancel")}
+							</AlertDialogCancel>
 							<AlertDialogAction
 								className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
 								onClick={() => {
@@ -920,7 +935,7 @@ function ChatMessagesImpl({
 									}
 								}}
 							>
-								Revert
+								{t("chat.chatMessages.revert")}
 							</AlertDialogAction>
 						</AlertDialogFooter>
 					</AlertDialogContent>
@@ -935,16 +950,17 @@ function ChatMessagesImpl({
 				>
 					<AlertDialogContent>
 						<AlertDialogHeader>
-							<AlertDialogTitle>Edit and restart from here?</AlertDialogTitle>
+							<AlertDialogTitle>
+								{t("chat.chatMessages.editRestartTitle")}
+							</AlertDialogTitle>
 							<AlertDialogDescription>
-								This creates a new session and restores the workspace to its
-								checkpoint before placing this message in the composer.
-								Workspace and conversation changes after this point will be
-								discarded.
+								{t("chat.chatMessages.editRestartDescription")}
 							</AlertDialogDescription>
 						</AlertDialogHeader>
 						<AlertDialogFooter>
-							<AlertDialogCancel>Cancel</AlertDialogCancel>
+							<AlertDialogCancel>
+								{t("chat.chatMessages.cancel")}
+							</AlertDialogCancel>
 							<AlertDialogAction
 								className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
 								onClick={() => {
@@ -959,7 +975,7 @@ function ChatMessagesImpl({
 									}
 								}}
 							>
-								Continue
+								{t("chat.chatMessages.continue")}
 							</AlertDialogAction>
 						</AlertDialogFooter>
 					</AlertDialogContent>

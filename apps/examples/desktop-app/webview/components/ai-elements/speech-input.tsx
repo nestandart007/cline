@@ -3,6 +3,7 @@
 import { MicIcon, SquareIcon } from "lucide-react";
 import type { ComponentProps } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import {
@@ -10,6 +11,7 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
+import i18n from "@/lib/i18n";
 import type { StreamingSpeechSession } from "@/lib/streaming-transcription";
 import { isTranscriptionNetworkError } from "@/lib/transcription-network-error";
 import { cn } from "@/lib/utils";
@@ -157,6 +159,8 @@ export function SpeechInput({
 	title,
 	...props
 }: SpeechInputProps) {
+	const { t } = useTranslation();
+
 	const [mode, setMode] = useState<SpeechInputMode>(() =>
 		detectSpeechInputMode(recordingMode),
 	);
@@ -262,7 +266,7 @@ export function SpeechInput({
 			onStreamingEndRef.current?.();
 			const speechError = event as SpeechRecognitionErrorEvent;
 			onErrorRef.current?.(
-				errorFromEvent(speechError, "Speech recognition failed"),
+				errorFromEvent(speechError, i18n.t("speechInput.recognitionFailed")),
 			);
 		};
 
@@ -378,7 +382,9 @@ export function SpeechInput({
 				for (const track of stream.getTracks()) track.stop();
 				streamRef.current = null;
 				mediaRecorderRef.current = null;
-				onErrorRef.current?.(errorFromEvent(event, "Audio recording failed"));
+				onErrorRef.current?.(
+					errorFromEvent(event, i18n.t("speechInput.recordingFailed")),
+				);
 			});
 			recorder.addEventListener("stop", async () => {
 				for (const track of stream.getTracks()) track.stop();
@@ -494,7 +500,11 @@ export function SpeechInput({
 				<TooltipTrigger asChild>
 					<Button
 						{...props}
-						aria-label={isListening ? "Stop recording" : "Record speech"}
+						aria-label={
+							isListening
+								? t("speechInput.stopRecording")
+								: t("speechInput.recordSpeech")
+						}
 						aria-pressed={isListening}
 						className={cn(
 							"group relative z-10 size-7 rounded-md p-1.5 transition-colors",
@@ -515,14 +525,14 @@ export function SpeechInput({
 						title={
 							mode === "speech-recognition" && recordingMode !== "auto"
 								? isListening
-									? "Stop browser speech recognition"
-									: "Record with browser speech recognition"
+									? t("speechInput.stopBrowserRecognition")
+									: t("speechInput.recordWithBrowserRecognition")
 								: isListening
-									? "Stop recording"
+									? t("speechInput.stopRecording")
 									: (title ??
 										(unavailable
-											? "Speech input is not supported in this browser"
-											: "Record speech"))
+											? t("speechInput.unsupported")
+											: t("speechInput.recordSpeech")))
 						}
 						type="button"
 					>
@@ -540,7 +550,7 @@ export function SpeechInput({
 				</TooltipTrigger>
 				{canShowStopHint ? (
 					<TooltipContent side="top" sideOffset={8}>
-						Click Stop to transcribe your recording.
+						{t("speechInput.stopHint")}
 					</TooltipContent>
 				) : null}
 			</Tooltip>

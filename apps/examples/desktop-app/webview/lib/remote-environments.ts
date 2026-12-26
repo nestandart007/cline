@@ -10,6 +10,8 @@ import type {
 	RemoteEnvironmentStatus,
 } from "@cline/core";
 
+import i18n from "@/lib/i18n";
+
 export type RemoteEnvironmentListResult = {
 	profiles: RemoteEnvironmentProfile[];
 	activeEnvironmentId: string;
@@ -123,15 +125,17 @@ export function normalizeRemoteEnvironmentProfile(
 export function validateRemoteEnvironmentProfile(
 	profile: RemoteEnvironmentProfile,
 ): string | undefined {
-	if (!profile.name.trim()) return "Name is required.";
-	if (!profile.host.trim()) return "SSH host is required.";
+	if (!profile.name.trim())
+		return i18n.t("settings.remoteEnvironments.errors.nameRequired");
+	if (!profile.host.trim())
+		return i18n.t("settings.remoteEnvironments.errors.hostRequired");
 	if (
 		profile.port !== undefined &&
 		(!Number.isInteger(profile.port) ||
 			profile.port < 1 ||
 			profile.port > 65_535)
 	) {
-		return "Port must be a whole number between 1 and 65535.";
+		return i18n.t("settings.remoteEnvironments.errors.portInvalid");
 	}
 	return undefined;
 }

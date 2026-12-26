@@ -12,6 +12,7 @@ import type { SessionThread } from "@/hooks/use-session-history";
 import type { SessionHistoryItem } from "@/lib/session-history";
 import { TASK_WORKTREE_DELETE_WARNING } from "@/lib/work-in-selection";
 import { registerTaskWorktreeRoot } from "@/lib/workspace-paths";
+import "@/lib/i18n";
 
 let container: HTMLDivElement;
 let root: Root;

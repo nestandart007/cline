@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ChatMessage } from "@/lib/chat-schema";
 import { CLINE_PROVIDER_REMOVED_MESSAGE } from "@/lib/cline-provider-stage";
 import { MAX_LIVE_COMMAND_OUTPUT_CHARS } from "@/lib/command-output";
+import "@/lib/i18n";
 import { ChatMessages } from "./chat-messages";
 
 // @pierre/diffs' custom element adopts constructable stylesheets, which jsdom

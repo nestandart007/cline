@@ -14,6 +14,7 @@ import {
 } from "@cline/shared/browser";
 import { CircleStop, Cpu, Loader2, Play, Settings2 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
 	Popover,
@@ -42,6 +43,7 @@ export function LocalModelIndicator({
 	isBusy: boolean;
 	onOpenLocalModels?: () => void;
 }) {
+	const { t } = useTranslation();
 	const [status, setStatus] = useState<LocalModelsStatus>();
 	const [pending, setPending] = useState<string>();
 	const [error, setError] = useState<string>();
@@ -110,10 +112,10 @@ export function LocalModelIndicator({
 		);
 
 	const label = !status.reachable
-		? `${name} offline`
+		? t("chat.localModel.offline", { name })
 		: running
 			? formatMemory(running.sizeBytes)
-			: "Not loaded";
+			: t("chat.localModel.notLoaded");
 
 	return (
 		<Popover
@@ -125,11 +127,14 @@ export function LocalModelIndicator({
 		>
 			<PopoverTrigger asChild>
 				<button
-					aria-label={`Local model: ${label}`}
+					aria-label={t("chat.localModel.ariaLabel", { label })}
 					className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md px-2 text-sm text-muted-foreground hover:bg-surface-hover data-[state=open]:bg-surface-hover group-data-[compact]/composer:size-7 group-data-[compact]/composer:justify-center group-data-[compact]/composer:p-0"
 					title={
 						running
-							? `${selected} is loaded and using ${formatMemory(running.sizeBytes)} of memory`
+							? t("chat.localModel.titleLoaded", {
+									model: selected,
+									memory: formatMemory(running.sizeBytes),
+								})
 							: label
 					}
 					type="button"
@@ -157,7 +162,9 @@ export function LocalModelIndicator({
 				sideOffset={8}
 			>
 				<div className="flex flex-col gap-0.5">
-					<span className="text-xs text-muted-foreground">Local model</span>
+					<span className="text-xs text-muted-foreground">
+						{t("chat.localModel.panelTitle")}
+					</span>
 					<span className="truncate font-mono text-sm text-foreground">
 						{selected}
 					</span>
@@ -167,8 +174,8 @@ export function LocalModelIndicator({
 					<>
 						<p className="text-sm text-muted-foreground">
 							{status.install?.installed
-								? `${name} is installed but not running.`
-								: `Cline can't reach ${name}.`}
+								? t("chat.localModel.installedNotRunning", { name })
+								: t("chat.localModel.unreachable", { name })}
 						</p>
 						{status.install?.installed && status.install.localServer ? (
 							<Button
@@ -190,7 +197,7 @@ export function LocalModelIndicator({
 								) : (
 									<Play />
 								)}
-								Start {name}
+								{t("chat.localModel.start", { name })}
 							</Button>
 						) : null}
 					</>
@@ -198,15 +205,19 @@ export function LocalModelIndicator({
 					<div className="flex flex-col gap-1.5">
 						<div className="flex items-baseline justify-between text-sm">
 							<span className="text-foreground">
-								{placement ? `Loaded ${placement}` : "Loaded"}
+								{placement
+									? t("chat.localModel.loadedWith", { placement })
+									: t("chat.localModel.loaded")}
 							</span>
 							<span className="text-xs text-muted-foreground">
-								{formatMemory(running.sizeBytes)} of{" "}
-								{formatMemory(machineMemoryBytes)}
+								{t("chat.localModel.memoryOf", {
+									used: formatMemory(running.sizeBytes),
+									total: formatMemory(machineMemoryBytes),
+								})}
 							</span>
 						</div>
 						<Progress
-							aria-label="Memory used by this model"
+							aria-label={t("chat.localModel.memoryAria")}
 							className="h-1.5"
 							value={(running.sizeBytes / machineMemoryBytes) * 100}
 						/>
@@ -224,9 +235,7 @@ export function LocalModelIndicator({
 							disabled={!!pending || isBusy}
 							onClick={() => void unload(running.name)}
 							size="sm"
-							title={
-								isBusy ? "Wait for the current response to finish" : undefined
-							}
+							title={isBusy ? t("chat.localModel.unloadWait") : undefined}
 							type="button"
 							variant="outline"
 						>
@@ -235,14 +244,13 @@ export function LocalModelIndicator({
 							) : (
 								<CircleStop />
 							)}
-							Unload and free memory
+							{t("chat.localModel.unloadAndFree")}
 						</Button>
 					</div>
 				) : (
 					<>
 						<p className="text-sm text-muted-foreground">
-							Not in memory. {name} loads it when you send a message, which can
-							take a while for large models.
+							{t("chat.localModel.notInMemory", { name })}
 						</p>
 						<Button
 							disabled={!!pending}
@@ -270,14 +278,18 @@ export function LocalModelIndicator({
 							) : (
 								<Play />
 							)}
-							{pending === "load" ? "Loading…" : "Load now"}
+							{pending === "load"
+								? t("chat.localModel.loading")
+								: t("chat.localModel.loadNow")}
 						</Button>
 					</>
 				)}
 
 				{others.length > 0 ? (
 					<div className="flex flex-col gap-1.5 border-t pt-3">
-						<span className="text-xs text-muted-foreground">Also loaded</span>
+						<span className="text-xs text-muted-foreground">
+							{t("chat.localModel.alsoLoaded")}
+						</span>
 						{others.map((entry) => (
 							<div className="flex items-center gap-2 text-xs" key={entry.name}>
 								<span className="min-w-0 flex-1 truncate font-mono text-foreground">
@@ -287,7 +299,9 @@ export function LocalModelIndicator({
 									{formatMemory(entry.sizeBytes)}
 								</span>
 								<Button
-									aria-label={`Unload ${entry.name}`}
+									aria-label={t("chat.localModel.unloadAria", {
+										name: entry.name,
+									})}
 									disabled={!!pending}
 									onClick={() => void unload(entry.name)}
 									size="xs"
@@ -299,7 +313,7 @@ export function LocalModelIndicator({
 									) : (
 										<CircleStop />
 									)}
-									Unload
+									{t("chat.localModel.unload")}
 								</Button>
 							</div>
 						))}
@@ -325,7 +339,7 @@ export function LocalModelIndicator({
 						variant="ghost"
 					>
 						<Settings2 />
-						Local model settings
+						{t("chat.localModel.settings")}
 					</Button>
 				) : null}
 			</PopoverContent>

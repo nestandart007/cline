@@ -32,6 +32,7 @@ import {
 	UserCircleIcon,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useAccount } from "@/contexts/account-context";
 import { useClineSignIn } from "@/hooks/use-cline-sign-in";
 import { useFeatureFlags } from "@/hooks/use-feature-flags";
@@ -39,6 +40,7 @@ import { useOAuthUserCode } from "@/hooks/use-oauth-user-code";
 import { isClineAccountNotAuthenticatedResult } from "@/lib/cline-account-state";
 import { desktopClient, openExternalUrl } from "@/lib/desktop-client";
 import { buildModelPickerData } from "@/lib/featured-models";
+import i18n from "@/lib/i18n";
 import {
 	invalidateProviderCatalogCache,
 	loadProviderModels,
@@ -61,9 +63,7 @@ const CLINE_PASS_URL =
 function normalizeAccountViewError(error: unknown): Error {
 	const message = error instanceof Error ? error.message : String(error);
 	if (message.includes("unsupported desktop command: cline_account")) {
-		return new Error(
-			"The desktop sidecar is running an older build that does not support account commands. Restart the sidecar or reload the app, then try again.",
-		);
+		return new Error(i18n.t("settings.account.sidecarTooOld"));
 	}
 	return error instanceof Error ? error : new Error(message);
 }
@@ -195,6 +195,7 @@ async function switchActiveAccount(
 // ---------------------------------------------------------------------------
 
 export function AccountView() {
+	const { t } = useTranslation();
 	const { canSignUp, canPurchase } = useFeatureFlags().capabilities;
 	const [activeTab, setActiveTab] = useState<"overview" | "usage" | "billing">(
 		"overview",
@@ -508,7 +509,7 @@ export function AccountView() {
 				className="flex items-center gap-2 rounded-lg border border-border px-3.5 py-2 text-sm font-medium text-muted-foreground hover:bg-surface-hover hover:text-foreground transition-colors"
 			>
 				<RefreshCw className="h-4 w-4" />
-				Retry
+				{t("settings.account.retry")}
 			</button>
 		</div>
 	);
@@ -521,11 +522,10 @@ export function AccountView() {
 				</div>
 				<div>
 					<h3 className="text-lg font-semibold text-foreground">
-						Sign in to Cline
+						{t("settings.account.signedOut.title")}
 					</h3>
 					<p className="mt-2 text-sm text-muted-foreground">
-						Connect your Cline account to review credits, usage, billing, and
-						organization details.
+						{t("settings.account.signedOut.description")}
 					</p>
 				</div>
 				<div className="flex flex-wrap items-center justify-center gap-2">
@@ -543,7 +543,9 @@ export function AccountView() {
 						) : (
 							<LogIn className="h-4 w-4" />
 						)}
-						{signingIn ? "Signing in" : "Sign in"}
+						{signingIn
+							? t("settings.account.signedOut.signingIn")
+							: t("settings.account.signedOut.signIn")}
 					</button>
 					{signingIn || canSignUp ? (
 						<button
@@ -556,7 +558,9 @@ export function AccountView() {
 							}
 							className="flex items-center gap-2 rounded-lg border border-border px-3.5 py-2 text-sm font-medium text-muted-foreground hover:bg-surface-hover hover:text-foreground disabled:opacity-60"
 						>
-							{signingIn ? "Cancel" : "Create account"}
+							{signingIn
+								? t("settings.account.signedOut.cancel")
+								: t("settings.account.signedOut.createAccount")}
 							{!signingIn && <ExternalLink className="h-4 w-4" />}
 						</button>
 					) : null}
@@ -568,7 +572,7 @@ export function AccountView() {
 				)}
 				{signingIn && deviceUserCode ? (
 					<p className="text-sm text-muted-foreground">
-						Confirm this code in your browser:{" "}
+						{t("settings.account.signedOut.confirmCode")}{" "}
 						<span className="font-mono font-medium text-foreground">
 							{deviceUserCode}
 						</span>
@@ -617,10 +621,12 @@ export function AccountView() {
 				<Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
 			) : input.active ? (
 				<span className="rounded-full bg-primary/20 px-2 py-0.5 text-xs font-medium text-primary">
-					Active
+					{t("settings.account.active")}
 				</span>
 			) : (
-				<span className="text-xs text-muted-foreground">Switch</span>
+				<span className="text-xs text-muted-foreground">
+					{t("settings.account.switch")}
+				</span>
 			)}
 		</button>
 	);
@@ -629,12 +635,10 @@ export function AccountView() {
 		<PageFrame contentClassName="max-w-3xl">
 			<PageHeader
 				description={
-					user || !canSignUp
-						? undefined
-						: "The latest models from Anthropic, OpenAI, Google, and more with one account. Pay as you go, or subscribe with ClinePass."
+					user || !canSignUp ? undefined : t("settings.account.description")
 				}
 				meta={<InUseBadge section="Account" />}
-				title="Cline Account"
+				title={t("settings.providerLabels.account")}
 				actions={
 					user ? (
 						<button
@@ -648,7 +652,9 @@ export function AccountView() {
 							) : (
 								<LogOut className="size-4" />
 							)}
-							{signingOut ? "Signing Out" : "Sign Out"}
+							{signingOut
+								? t("settings.account.signingOut")
+								: t("settings.account.signOut")}
 						</button>
 					) : undefined
 				}
@@ -673,7 +679,7 @@ export function AccountView() {
 									"cursor-not-allowed opacity-45 hover:text-muted-foreground",
 							)}
 						>
-							{tab}
+							{t(`settings.account.tabs.${tab}`)}
 							{activeTab === tab && (
 								<span className="absolute inset-x-0 -bottom-px h-0.5 bg-foreground" />
 							)}
@@ -706,14 +712,16 @@ export function AccountView() {
 											{user.email}
 										</p>
 										<p className="mt-2 text-xs text-muted-foreground">
-											Member since {formatDate(user.createdAt)}
+											{t("settings.account.memberSince", {
+												date: formatDate(user.createdAt),
+											})}
 										</p>
 									</div>
 									<div className="flex items-center gap-1">
 										{privacySettingsUrl && (
 											<button
 												type="button"
-												title="Privacy settings"
+												title={t("settings.account.privacySettings")}
 												onClick={() => void openExternalUrl(privacySettingsUrl)}
 												className="rounded-md p-1.5 text-muted-foreground hover:bg-surface-hover hover:text-foreground"
 											>
@@ -722,7 +730,7 @@ export function AccountView() {
 										)}
 										<button
 											type="button"
-											title="Open dashboard"
+											title={t("settings.account.openDashboard")}
 											onClick={() => void openExternalUrl(DASHBOARD_URL)}
 											className="rounded-md p-1.5 text-muted-foreground hover:bg-surface-hover hover:text-foreground"
 										>
@@ -741,7 +749,7 @@ export function AccountView() {
 												ClinePass
 											</h3>
 											<span className="rounded-full bg-primary/20 px-2 py-0.5 text-xs font-medium text-primary">
-												Active
+												{t("settings.account.active")}
 											</span>
 										</div>
 										<button
@@ -749,14 +757,14 @@ export function AccountView() {
 											onClick={() => void openExternalUrl(CLINE_PASS_URL)}
 											className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-surface-hover hover:text-foreground transition-colors"
 										>
-											Manage
+											{t("settings.account.clinePass.manage")}
 											<ExternalLink className="h-3.5 w-3.5" />
 										</button>
 									</div>
 									{clinePassModels.length > 0 ? (
 										<>
 											<p className="mb-2 text-xs font-medium text-muted-foreground">
-												Included models
+												{t("settings.account.clinePass.includedModels")}
 											</p>
 											<div className="flex flex-wrap gap-1.5">
 												{clinePassModels.map((model) => (
@@ -772,8 +780,8 @@ export function AccountView() {
 									) : null}
 									<p className="mt-3 text-xs text-muted-foreground">
 										{activeOrganization
-											? "Organization accounts can't use ClinePass. Switch to your personal account below to use it."
-											: "Choose the ClinePass provider to use these. Other models use your credits."}
+											? t("settings.account.clinePass.orgNotice")
+											: t("settings.account.clinePass.personalNotice")}
 									</p>
 								</div>
 							) : null}
@@ -786,8 +794,10 @@ export function AccountView() {
 											<CreditCard className="h-5 w-5 text-primary" />
 											<h3 className="text-sm font-semibold text-foreground">
 												{activeOrganization
-													? `${activeOrganization.name} Balance`
-													: "Credits Balance"}
+													? t("settings.account.balance.organizationTitle", {
+															name: activeOrganization.name,
+														})
+													: t("settings.account.balance.creditsTitle")}
 											</h3>
 										</div>
 										{canPurchase ? (
@@ -803,7 +813,7 @@ export function AccountView() {
 												className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-surface-hover hover:text-foreground transition-colors"
 											>
 												<Plus className="h-3.5 w-3.5" />
-												Credit
+												{t("settings.account.balance.buy")}
 											</button>
 										) : (
 											<span className="text-xs text-muted-foreground">
@@ -818,8 +828,9 @@ export function AccountView() {
 									</div>
 									{activeOrganization && balance && (
 										<p className="mt-2 text-xs text-muted-foreground">
-											Personal account: {formatCreditBalance(balance.balance)}{" "}
-											credits
+											{t("settings.account.balance.personalCredits", {
+												amount: formatCreditBalance(balance.balance),
+											})}
 										</p>
 									)}
 								</div>
@@ -831,7 +842,7 @@ export function AccountView() {
 									<div className="flex items-center gap-3">
 										<Building className="h-5 w-5 text-muted-foreground" />
 										<h3 className="text-sm font-semibold text-foreground">
-											Organizations
+											{t("settings.account.organizations.title")}
 										</h3>
 									</div>
 									{canPurchase && (
@@ -843,15 +854,16 @@ export function AccountView() {
 											className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-surface-hover hover:text-foreground "
 										>
 											<Plus className="h-3.5 w-3.5" />
-											Create
+											{t("settings.account.organizations.create")}
 										</button>
 									)}
 								</div>
 								<div className="flex flex-col gap-2">
 									{renderAccountRow({
 										key: "personal",
-										name: "Personal",
-										subtitle: user.email ?? "Personal account",
+										name: t("settings.account.personal"),
+										subtitle:
+											user.email ?? t("settings.account.personalAccount"),
 										icon: <User className="h-4 w-4" />,
 										active: !activeOrganization,
 										switching: switchTargetId === "",
@@ -880,22 +892,30 @@ export function AccountView() {
 				<div>
 					<p className="mb-6 text-sm text-muted-foreground">
 						{activeOrganization
-							? `Recent API usage and token consumption for ${activeOrganization.name}.`
-							: "Recent API usage and token consumption across all providers."}
+							? t("settings.account.usage.organizationDescription", {
+									name: activeOrganization.name,
+								})
+							: t("settings.account.usage.description")}
 					</p>
 					{usageLoading && renderLoading()}
 					{usageError && renderError(usageError, loadUsage)}
 					{!usageLoading && !usageError && usageLoaded && (
 						<div className="overflow-hidden rounded-lg border border-border">
 							<div className="grid grid-cols-[minmax(0,1fr)_5.5rem_4.5rem_5.5rem] gap-4 border-b border-border bg-secondary/50 px-4 py-2.5 text-xs font-medium text-muted-foreground">
-								<span>Model</span>
-								<span className="text-right">Tokens</span>
-								<span className="text-right">Credits</span>
-								<span className="text-right">Time</span>
+								<span>{t("settings.account.usage.modelHeader")}</span>
+								<span className="text-right">
+									{t("settings.account.usage.tokensHeader")}
+								</span>
+								<span className="text-right">
+									{t("settings.account.usage.creditsHeader")}
+								</span>
+								<span className="text-right">
+									{t("settings.account.usage.timeHeader")}
+								</span>
 							</div>
 							{usageTransactions.length === 0 ? (
 								<p className="px-4 py-8 text-center text-sm text-muted-foreground">
-									No usage transactions yet.
+									{t("settings.account.usage.empty")}
 								</p>
 							) : (
 								<div className="divide-y divide-border">
@@ -932,7 +952,7 @@ export function AccountView() {
 									onClick={() => void openExternalUrl(USAGE_DASHBOARD_URL)}
 									className="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground"
 								>
-									See More
+									{t("settings.account.usage.seeMore")}
 									<ExternalLink className="h-3.5 w-3.5" />
 								</button>
 							</div>
@@ -945,7 +965,7 @@ export function AccountView() {
 			{activeTab === "billing" && (
 				<div>
 					<p className="mb-6 text-sm text-muted-foreground">
-						Payment history and credit purchases.
+						{t("settings.account.billing.description")}
 					</p>
 					{billingLoading && renderLoading()}
 					{billingError && renderError(billingError, loadBilling)}
@@ -954,14 +974,18 @@ export function AccountView() {
 						billingLoaded &&
 						(paymentTransactions.length === 0 ? (
 							<p className="py-8 text-center text-sm text-muted-foreground">
-								No payment transactions yet.
+								{t("settings.account.billing.empty")}
 							</p>
 						) : (
 							<div className="rounded-lg border border-border overflow-hidden">
 								<div className="grid grid-cols-[1fr_auto_auto] gap-4 border-b border-border bg-secondary/50 px-4 py-2.5 text-xs font-medium text-muted-foreground">
-									<span>Date</span>
-									<span className="text-right">Amount</span>
-									<span className="text-right">Credits</span>
+									<span>{t("settings.account.billing.dateHeader")}</span>
+									<span className="text-right">
+										{t("settings.account.billing.amountHeader")}
+									</span>
+									<span className="text-right">
+										{t("settings.account.billing.creditsHeader")}
+									</span>
 								</div>
 								<div className="divide-y divide-border">
 									{paymentTransactions.map((tx) => (

@@ -43,6 +43,7 @@ export function recordHubActivity(
 	const entry: HubActivity = {
 		id: ++nextId,
 		timestamp: Date.now(),
+		kind: event.event,
 		title:
 			event.event === "ui.notify" && typeof payload.title === "string"
 				? payload.title

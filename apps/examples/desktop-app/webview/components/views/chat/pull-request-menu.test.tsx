@@ -2,6 +2,7 @@
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import "@/lib/i18n";
 import type { PullRequestStatus } from "@/lib/pull-request";
 import { PullRequestMenu } from "./pull-request-menu";
 
@@ -89,7 +90,8 @@ it("opens the PR from the menu", async () => {
 	);
 	await openMenu();
 	expect(document.body.textContent).toContain("Feature");
-	expect(document.body.textContent).toContain("+1,234");
+	const additions = data.pullRequest?.additions ?? 0;
+	expect(document.body.textContent).toContain(`+${additions.toLocaleString()}`);
 	expect(document.body.textContent).toContain("1 of 1 checks failed");
 	await select("Open on GitHub");
 	expect(openExternalUrl).toHaveBeenCalledWith(data.pullRequest?.url);

@@ -13,6 +13,7 @@ import {
 	Loader2,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ClineLogo } from "@/components/cline-logo";
 import { ImportSessionsDialog } from "@/components/import-sessions-dialog";
 import { Badge } from "@/components/ui/badge";
@@ -57,11 +58,11 @@ const CREATE_ACCOUNT_URL = "https://app.cline.bot";
 const CLINE_PASS_SUBSCRIBE_URL =
 	"https://app.cline.bot/onboarding/individual-plan";
 
-const CLINE_SIGN_IN_BENEFITS = [
-	"Regular free model promotions",
-	"Subscribe to ClinePass for generous usage across the best open weights models like DeepSeek, Kimi, and GLM",
-	"No API key needed",
-];
+const CLINE_SIGN_IN_BENEFIT_KEYS = [
+	"onboarding.connect.benefitPromotions",
+	"onboarding.connect.benefitClinePass",
+	"onboarding.connect.benefitNoApiKey",
+] as const;
 
 type ClineRecommendedModelsResponse = {
 	free?: { id: string; name?: string; description?: string }[];
@@ -300,6 +301,8 @@ function getErrorMessage(error: unknown): string {
 }
 
 function WelcomeStep({ onContinue }: { onContinue: () => void }) {
+	const { t } = useTranslation();
+
 	return (
 		<OnboardingContent surface="transparent">
 			<div className="flex flex-col items-center py-4 text-center">
@@ -307,11 +310,11 @@ function WelcomeStep({ onContinue }: { onContinue: () => void }) {
 					<AgentWelcomeHero variant="bot-only" />
 				</div>
 				<h1 className="mt-5 text-4xl font-semibold text-foreground">Cline</h1>
-				<p className="mt-2 text-lg text-foreground">Build software your way</p>
+				<p className="mt-2 text-lg text-foreground">
+					{t("onboarding.welcome.tagline")}
+				</p>
 				<p className="mt-6 text-md text-muted-foreground">
-					Cline is an AI coding agent. It reads your code, edits files, runs
-					commands, and works through tasks with you — in any project on your
-					machine.
+					{t("onboarding.welcome.description")}
 				</p>
 				<Button
 					className="mt-8 w-full max-w-64"
@@ -321,10 +324,10 @@ function WelcomeStep({ onContinue }: { onContinue: () => void }) {
 					type="button"
 					variant="fill"
 				>
-					Get started
+					{t("onboarding.welcome.getStarted")}
 				</Button>
 				<p className="mt-8 text-xs text-muted-foreground">
-					Takes less than a minute. Everything can be changed later in Settings.
+					{t("onboarding.welcome.footer")}
 				</p>
 			</div>
 		</OnboardingContent>
@@ -342,6 +345,7 @@ function ConnectStep({
 	onOpenLocalModels: () => void;
 	onSkip: () => void;
 }) {
+	const { t } = useTranslation();
 	const { user, refreshAccount } = useAccount();
 	const { capabilities } = useFeatureFlags();
 	const signUpPaused = !capabilities.canSignUp;
@@ -515,7 +519,7 @@ function ConnectStep({
 			className="-mt-2 rounded-sm border-primary/30 bg-primary/10 px-1.5 !pt-[0.3rem] !pb-[0.2rem] text-primary-emphasis"
 			variant="outline"
 		>
-			Recommended
+			{t("onboarding.connect.recommended")}
 		</Badge>
 	);
 	// Without sign-ups, Cline sign-in is for existing accounts and goes last,
@@ -524,42 +528,50 @@ function ConnectStep({
 		<SetupOptionCard
 			id="cline"
 			onSelect={() => setSelectedMethod("cline")}
-			selectLabel={signUpPaused ? "Sign in to Cline" : "Sign in with Cline"}
+			selectLabel={
+				signUpPaused
+					? t("onboarding.connect.signInToCline")
+					: t("onboarding.connect.signInWithCline")
+			}
 			selected={selectedMethod === "cline"}
 		>
 			<SetupOptionHeader
 				accessory={signUpPaused ? null : recommendedBadge}
 				description={
 					signUpPaused ? (
-						"Use your existing Cline account"
+						t("onboarding.connect.useExistingAccount")
 					) : (
 						<ul className="flex flex-col gap-1">
-							{CLINE_SIGN_IN_BENEFITS.map((benefit) => (
-								<li className="flex gap-2" key={benefit}>
+							{CLINE_SIGN_IN_BENEFIT_KEYS.map((key) => (
+								<li className="flex gap-2" key={key}>
 									<Check
 										aria-hidden="true"
 										className="mt-0.5 size-3.5 shrink-0 text-primary"
 									/>
-									<span>{benefit}</span>
+									<span>{t(key)}</span>
 								</li>
 							))}
 						</ul>
 					)
 				}
 				icon={<ClineLogo className="size-5" />}
-				title={signUpPaused ? "Sign in to Cline" : "Sign in with Cline"}
+				title={
+					signUpPaused
+						? t("onboarding.connect.signInToCline")
+						: t("onboarding.connect.signInWithCline")
+				}
 			/>
 			{user ? (
 				<div className="mt-6 flex flex-wrap items-center justify-end gap-6">
 					<p className="text-sm text-muted-foreground">
-						Signed in as{" "}
+						{t("onboarding.connect.signedInAs")}
 						<span className="font-medium">
 							{user.displayName || user.email}
 						</span>
 					</p>
 					{clineRemoved ? (
 						<p className="text-sm text-muted-foreground">
-							Choose another provider to continue.
+							{t("onboarding.connect.chooseAnotherProvider")}
 						</p>
 					) : (
 						<Button
@@ -572,7 +584,7 @@ function ConnectStep({
 							type="button"
 							variant="fill"
 						>
-							Continue
+							{t("onboarding.connect.continue")}
 						</Button>
 					)}
 				</div>
@@ -587,7 +599,9 @@ function ConnectStep({
 						variant="fill"
 					>
 						{signingIn && <Loader2 className="size-4 animate-spin" />}
-						{signingIn ? "Waiting for browser..." : "Sign in"}
+						{signingIn
+							? t("onboarding.connect.waitingForBrowser")
+							: t("onboarding.connect.signIn")}
 					</Button>
 					{signingIn ? (
 						<Button
@@ -598,7 +612,7 @@ function ConnectStep({
 							type="button"
 							variant="ghost"
 						>
-							Cancel
+							{t("onboarding.connect.cancel")}
 						</Button>
 					) : signUpPaused ? null : (
 						<Button
@@ -608,14 +622,14 @@ function ConnectStep({
 							type="button"
 							variant="ghost"
 						>
-							Sign up
+							{t("onboarding.connect.signUp")}
 						</Button>
 					)}
 				</div>
 			)}
 			{!user && signingIn && deviceUserCode ? (
 				<p className="mt-4 ml-12 text-sm text-muted-foreground max-[720px]:ml-0">
-					Confirm this code in your browser:{" "}
+					{t("onboarding.connect.confirmCode")}
 					<span className="font-mono font-medium text-foreground">
 						{deviceUserCode}
 					</span>
@@ -626,7 +640,7 @@ function ConnectStep({
 					className="mt-6 ml-12 text-xs text-destructive max-[720px]:ml-0"
 					role="alert"
 				>
-					Sign in failed: {signInError}
+					{t("onboarding.connect.signInFailed", { error: signInError })}
 				</p>
 			) : null}
 			{!user ? (
@@ -644,7 +658,7 @@ function ConnectStep({
 						type="button"
 						variant="ghost"
 					>
-						Use a Cline API key
+						{t("onboarding.connect.useClineApiKey")}
 						<ChevronDown aria-hidden="true" className="size-3.5" />
 					</Button>
 					<ExpandablePanel
@@ -655,7 +669,7 @@ function ConnectStep({
 						<div className="flex flex-col gap-2 pt-3 ml-2 max-[720px]:ml-0">
 							<div className="flex flex-wrap items-center gap-2">
 								<Input
-									aria-label="Cline API key"
+									aria-label={t("onboarding.connect.clineApiKey")}
 									autoComplete="off"
 									className="min-w-52 flex-1 bg-background"
 									disabled={clineKeySaving}
@@ -672,7 +686,7 @@ function ConnectStep({
 											void connectWithClineApiKey();
 										}
 									}}
-									placeholder="Cline API key"
+									placeholder={t("onboarding.connect.clineApiKey")}
 									type="password"
 									value={clineApiKey}
 								/>
@@ -687,7 +701,9 @@ function ConnectStep({
 									{clineKeySaving ? (
 										<Loader2 className="size-4 animate-spin" />
 									) : null}
-									{clineKeySaving ? "Connecting..." : "Connect"}
+									{clineKeySaving
+										? t("onboarding.connect.connecting")
+										: t("onboarding.connect.connect")}
 								</Button>
 							</div>
 							<Button
@@ -699,12 +715,14 @@ function ConnectStep({
 								type="button"
 								variant="ghost"
 							>
-								Find your key
+								{t("onboarding.connect.findYourKey")}
 								<ExternalLink className="size-3" />
 							</Button>
 							{clineKeyError ? (
 								<p className="text-xs text-destructive" role="alert">
-									Failed to save API key: {clineKeyError}
+									{t("onboarding.connect.saveKeyFailed", {
+										error: clineKeyError,
+									})}
 								</p>
 							) : null}
 						</div>
@@ -718,7 +736,7 @@ function ConnectStep({
 		<OnboardingContent surface="panel">
 			<div className="flex flex-col">
 				<IconButton
-					aria-label="Back"
+					aria-label={t("onboarding.connect.back")}
 					className="-ml-2"
 					onClick={onBack}
 					size="md"
@@ -729,11 +747,10 @@ function ConnectStep({
 					<ArrowLeft className="size-4" />
 				</IconButton>
 				<h1 className="mt-6 text-2xl font-semibold tracking-tight text-foreground">
-					Set up Cline
+					{t("onboarding.connect.title")}
 				</h1>
 				<p className="mt-4 text-sm text-muted-foreground">
-					Choose how Cline connects to models. You can add more providers
-					anytime in Settings.
+					{t("onboarding.connect.description")}
 				</p>
 			</div>
 
@@ -745,14 +762,14 @@ function ConnectStep({
 						setSelectedMethod("local");
 						setClineKeyFormExpanded(false);
 					}}
-					selectLabel="Run local model"
+					selectLabel={t("onboarding.connect.localModel")}
 					selected={selectedMethod === "local"}
 				>
 					<SetupOptionHeader
 						accessory={signUpPaused ? recommendedBadge : null}
-						description="An open model runs on your own hardware with Ollama or LM Studio. Free, no account, and your code stays on this machine."
+						description={t("onboarding.connect.localModelDescription")}
 						icon={<Laptop className="size-4" />}
-						title="Run local model"
+						title={t("onboarding.connect.localModel")}
 					/>
 					<ExpandablePanel expanded={selectedMethod === "local"}>
 						<div className="flex justify-end pt-6">
@@ -763,7 +780,7 @@ function ConnectStep({
 								type="button"
 								variant="fill"
 							>
-								Choose a local model
+								{t("onboarding.connect.chooseLocalModel")}
 							</Button>
 						</div>
 					</ExpandablePanel>
@@ -774,13 +791,13 @@ function ConnectStep({
 						setSelectedMethod("api-key");
 						setClineKeyFormExpanded(false);
 					}}
-					selectLabel="Use your own API key"
+					selectLabel={t("onboarding.connect.apiKey")}
 					selected={selectedMethod === "api-key"}
 				>
 					<SetupOptionHeader
-						description="Anthropic, OpenAI, OpenRouter, and more."
+						description={t("onboarding.connect.apiKeyDescription")}
 						icon={<KeyRound className="size-4" />}
-						title="Use your own API key"
+						title={t("onboarding.connect.apiKey")}
 					/>
 					<ExpandablePanel
 						data-onboarding-api-key-form
@@ -789,7 +806,9 @@ function ConnectStep({
 						<div className="flex flex-col gap-3 pt-6">
 							{providersError ? (
 								<p className="text-xs text-destructive" role="alert">
-									Failed to load providers: {providersError}
+									{t("onboarding.connect.loadProvidersFailed", {
+										error: providersError,
+									})}
 								</p>
 							) : (
 								<Select
@@ -801,14 +820,14 @@ function ConnectStep({
 									value={selectedProviderId || undefined}
 								>
 									<SelectTrigger
-										aria-label="Provider"
+										aria-label={t("onboarding.connect.provider")}
 										className="w-full bg-background"
 									>
 										<SelectValue
 											placeholder={
 												providersLoading
-													? "Loading providers..."
-													: "Choose a provider"
+													? t("onboarding.connect.loadingProviders")
+													: t("onboarding.connect.chooseProvider")
 											}
 										/>
 									</SelectTrigger>
@@ -822,7 +841,7 @@ function ConnectStep({
 								</Select>
 							)}
 							<Input
-								aria-label="API key"
+								aria-label={t("onboarding.connect.apiKeyPlaceholder")}
 								autoComplete="off"
 								className="bg-background"
 								disabled={saving}
@@ -832,8 +851,10 @@ function ConnectStep({
 								}}
 								placeholder={
 									selectedProvider
-										? `${selectedProvider.name} API key`
-										: "API key"
+										? t("onboarding.connect.providerApiKeyPlaceholder", {
+												provider: selectedProvider.name,
+											})
+										: t("onboarding.connect.apiKeyPlaceholder")
 								}
 								type="password"
 								value={apiKey}
@@ -850,7 +871,9 @@ function ConnectStep({
 										variant="ghost"
 									>
 										{selectedProvider.docLabel ||
-											`Get a ${selectedProvider.name} API key`}
+											t("onboarding.connect.getApiKey", {
+												provider: selectedProvider.name,
+											})}
 										<ExternalLink className="size-3.5" />
 									</Button>
 								) : null}
@@ -863,12 +886,16 @@ function ConnectStep({
 									variant="fill"
 								>
 									{saving ? <Loader2 className="size-4 animate-spin" /> : null}
-									{saving ? "Connecting..." : "Connect"}
+									{saving
+										? t("onboarding.connect.connecting")
+										: t("onboarding.connect.connect")}
 								</Button>
 							</div>
 							{saveError ? (
 								<p className="text-xs text-destructive" role="alert">
-									Failed to save provider: {saveError}
+									{t("onboarding.connect.saveProviderFailed", {
+										error: saveError,
+									})}
 								</p>
 							) : null}
 						</div>
@@ -885,7 +912,7 @@ function ConnectStep({
 					type="button"
 					variant="ghost"
 				>
-					Skip
+					{t("onboarding.connect.skip")}
 				</Button>
 			</div>
 		</OnboardingContent>
@@ -907,6 +934,7 @@ function ImportHistoryStep({
 	onContinue: () => void;
 	onFinish: () => void;
 }) {
+	const { t } = useTranslation();
 	const [found, setFound] = useState<{
 		count: number;
 		tools: SessionImportTool[];
@@ -965,7 +993,7 @@ function ImportHistoryStep({
 						className="size-6 animate-spin text-muted-foreground"
 					/>
 					<p className="mt-4 text-md text-muted-foreground">
-						Checking for session history from other tools…
+						{t("onboarding.import.checking")}
 					</p>
 					<Button
 						className="mt-8"
@@ -974,7 +1002,7 @@ function ImportHistoryStep({
 						type="button"
 						variant="ghost"
 					>
-						Skip
+						{t("onboarding.skip")}
 					</Button>
 				</div>
 			</OnboardingContent>
@@ -983,19 +1011,24 @@ function ImportHistoryStep({
 
 	const toolList = found.tools
 		.map((tool) => SESSION_IMPORT_TOOL_LABELS[tool])
-		.join(found.tools.length === 2 ? " and " : ", ");
+		.join(
+			found.tools.length === 2 ? t("onboarding.import.andSeparator") : ", ",
+		);
 
 	return (
 		<OnboardingContent surface="transparent">
 			<div className="flex flex-col items-center py-4 text-center">
 				<Import aria-hidden="true" className="size-10 text-primary" />
 				<h1 className="mt-4 text-3xl font-semibold tracking-tight text-foreground">
-					Bring your history with you
+					{t("onboarding.import.title")}
 				</h1>
 				<p className="mt-3 text-md text-muted-foreground">
 					{imported
-						? "Your sessions are in Cline's history now. You can import more anytime from the Sessions page."
-						: `Cline found ${found.count} session${found.count === 1 ? "" : "s"} from ${toolList} on this machine. Import them to keep your past conversations — and continue them here.`}
+						? t("onboarding.import.importedDescription")
+						: t("onboarding.import.foundSessions", {
+								count: found.count,
+								tools: toolList,
+							})}
 				</p>
 				{imported ? (
 					<Button
@@ -1006,7 +1039,7 @@ function ImportHistoryStep({
 						type="button"
 						variant="fill"
 					>
-						Start building
+						{t("onboarding.startBuilding")}
 					</Button>
 				) : (
 					<>
@@ -1018,7 +1051,7 @@ function ImportHistoryStep({
 							type="button"
 							variant="fill"
 						>
-							Choose sessions to import
+							{t("onboarding.import.chooseSessions")}
 						</Button>
 						<Button
 							className="mt-3"
@@ -1027,7 +1060,7 @@ function ImportHistoryStep({
 							type="button"
 							variant="ghost"
 						>
-							Skip for now
+							{t("onboarding.import.skipForNow")}
 						</Button>
 					</>
 				)}
@@ -1048,6 +1081,7 @@ function ImportHistoryStep({
  * the composer.
  */
 function ClineModelsSummary() {
+	const { t } = useTranslation();
 	const { capabilities } = useFeatureFlags();
 	const [freeModels, setFreeModels] = useState<
 		NonNullable<ClineRecommendedModelsResponse["free"]>
@@ -1078,9 +1112,11 @@ function ClineModelsSummary() {
 		>
 			{freeModels.length > 0 ? (
 				<>
-					<h2 className="text-sm font-semibold text-foreground">Free models</h2>
+					<h2 className="text-sm font-semibold text-foreground">
+						{t("onboarding.modelsSummary.freeModels")}
+					</h2>
 					<p className="mt-1 text-xs text-muted-foreground">
-						Try with limited usage at no cost.
+						{t("onboarding.modelsSummary.freeModelsDescription")}
 					</p>
 					<ul className="mt-3 flex flex-wrap gap-1.5">
 						{freeModels.map((model) => (
@@ -1098,8 +1134,7 @@ function ClineModelsSummary() {
 				<div className="min-w-0 flex-1">
 					<h2 className="text-sm font-semibold text-foreground">ClinePass</h2>
 					<p className="mt-1 text-xs text-muted-foreground">
-						Generous usage across the best open weights models like DeepSeek,
-						Kimi, and GLM.
+						{t("onboarding.modelsSummary.clinePassDescription")}
 					</p>
 				</div>
 				<Button
@@ -1109,7 +1144,7 @@ function ClineModelsSummary() {
 					type="button"
 					variant="surface"
 				>
-					Get ClinePass
+					{t("onboarding.modelsSummary.getClinePass")}
 					<ExternalLink className="size-3.5" />
 				</Button>
 			</div>
@@ -1124,17 +1159,21 @@ function DoneStep({
 	connection: OnboardingConnection | null;
 	onFinish: () => void;
 }) {
+	const { t } = useTranslation();
+
 	return (
 		<OnboardingContent surface="transparent">
 			<div className="flex flex-col items-center py-4 text-center">
 				<CheckCircle2 aria-hidden="true" className="size-10 text-primary" />
 				<h1 className="mt-4 text-3xl font-semibold tracking-tight text-foreground">
-					You&apos;re all set
+					{t("onboarding.done.title")}
 				</h1>
 				<p className="mt-3 text-md text-muted-foreground">
 					{connection?.kind === "provider"
-						? `${connection.providerName} is connected.`
-						: "Your Cline account is connected."}
+						? t("onboarding.done.providerConnected", {
+								provider: connection.providerName,
+							})
+						: t("onboarding.done.accountConnected")}
 				</p>
 				{connection?.kind === "cline" ? <ClineModelsSummary /> : null}
 				<Button
@@ -1145,7 +1184,7 @@ function DoneStep({
 					type="button"
 					variant="fill"
 				>
-					Start building
+					{t("onboarding.startBuilding")}
 				</Button>
 			</div>
 		</OnboardingContent>

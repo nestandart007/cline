@@ -6,6 +6,7 @@ import type { ChatMessage } from "@/lib/chat-schema";
 import { ChatMessages } from "../chat-messages";
 import { PublishedArtifacts } from "./published-artifacts";
 import { parsePublishedArtifacts } from "./tool-summaries";
+import "@/lib/i18n";
 
 const mocks = vi.hoisted(() => ({
 	invoke: vi.fn(),

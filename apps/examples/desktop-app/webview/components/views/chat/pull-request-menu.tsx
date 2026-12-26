@@ -19,6 +19,7 @@ import {
 	X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { type TFunction, useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
 	DropdownMenu,
@@ -68,20 +69,26 @@ function pullRequestIcon(pr: PullRequest) {
 	return GitPullRequest;
 }
 
-function checksLabel(checks: PullRequestCheck[]) {
+function checksLabel(checks: PullRequestCheck[], t: TFunction) {
 	const count = (state: PullRequestCheck["state"]) =>
 		checks.filter((check) => check.state === state).length;
 	switch (summarizeChecks(checks)) {
 		case "failure":
-			return `${count("failure")} of ${checks.length} checks failed`;
+			return t("chat.pullRequestMenu.checksFailed", {
+				failed: count("failure"),
+				total: checks.length,
+			});
 		case "pending":
-			return `${count("pending")} of ${checks.length} checks running`;
+			return t("chat.pullRequestMenu.checksRunning", {
+				running: count("pending"),
+				total: checks.length,
+			});
 		case "success":
-			return "All checks passed";
+			return t("chat.pullRequestMenu.allChecksPassed");
 		case "skipped":
-			return "Checks skipped";
+			return t("chat.pullRequestMenu.checksSkipped");
 		default:
-			return "No checks";
+			return t("chat.pullRequestMenu.noChecks");
 	}
 }
 
@@ -106,6 +113,7 @@ export function PullRequestMenu({
 }
 
 function WorkspacePullRequestMenu({ cwd }: { cwd: string }) {
+	const { t } = useTranslation();
 	const [data, setData] = useState<PullRequestStatus | null>(null);
 	const [error, setError] = useState<string | null>(null);
 	const refresh = useRef<() => void>(() => {});
@@ -148,7 +156,7 @@ function WorkspacePullRequestMenu({ cwd }: { cwd: string }) {
 						setError(
 							cause instanceof Error
 								? cause.message
-								: "Could not load pull request status.",
+								: t("chat.pullRequestMenu.couldNotLoadStatus"),
 						);
 					}
 				}
@@ -169,7 +177,7 @@ function WorkspacePullRequestMenu({ cwd }: { cwd: string }) {
 			window.removeEventListener("focus", onFocus);
 			document.removeEventListener("visibilitychange", onFocus);
 		};
-	}, [cwd]);
+	}, [cwd, t]);
 
 	async function open(url: string) {
 		try {
@@ -177,8 +185,8 @@ function WorkspacePullRequestMenu({ cwd }: { cwd: string }) {
 		} catch {
 			toast({
 				variant: "destructive",
-				title: "Could not open the link",
-				description: "Your browser did not open. Try again.",
+				title: t("chat.pullRequestMenu.couldNotOpenLink"),
+				description: t("chat.pullRequestMenu.browserDidNotOpen"),
 			});
 		}
 	}
@@ -186,12 +194,12 @@ function WorkspacePullRequestMenu({ cwd }: { cwd: string }) {
 	async function copyBranch(branch: string) {
 		try {
 			await navigator.clipboard.writeText(branch);
-			toast({ title: "Branch name copied" });
+			toast({ title: t("chat.pullRequestMenu.branchNameCopied") });
 		} catch {
 			toast({
 				variant: "destructive",
-				title: "Copy failed",
-				description: "The branch name could not be copied to the clipboard.",
+				title: t("chat.pullRequestMenu.copyFailed"),
+				description: t("chat.pullRequestMenu.copyFailedDescription"),
 			});
 		}
 	}
@@ -203,10 +211,13 @@ function WorkspacePullRequestMenu({ cwd }: { cwd: string }) {
 	const ci = summarizeChecks(pr?.checks ?? []);
 	const PrIcon = pr ? pullRequestIcon(pr) : GitPullRequestCreateArrow;
 	const triggerLabel = pr
-		? `Pull request #${pr.number}: ${status?.label}`
+		? t("chat.pullRequestMenu.triggerAriaWithPr", {
+				number: pr.number,
+				status: status?.label ?? "",
+			})
 		: error
-			? "Pull request status unavailable"
-			: "Create a pull request";
+			? t("chat.pullRequestMenu.statusUnavailable")
+			: t("chat.pullRequestMenu.createAriaLabel");
 
 	return (
 		<DropdownMenu>
@@ -281,7 +292,7 @@ function WorkspacePullRequestMenu({ cwd }: { cwd: string }) {
 							}}
 						>
 							<GitHubIcon />
-							Open on GitHub
+							{t("chat.pullRequestMenu.openOnGitHub")}
 							<ArrowUpRight className="ml-auto" />
 						</DropdownMenuItem>
 						{pr.checks.length > 0 ? (
@@ -299,7 +310,7 @@ function WorkspacePullRequestMenu({ cwd }: { cwd: string }) {
 											className={cn("size-2 rounded-full", checkDotColors[ci])}
 										/>
 									</span>
-									{checksLabel(pr.checks)}
+									{checksLabel(pr.checks, t)}
 								</DropdownMenuSubTrigger>
 								{/* Portaled so the main menu's scroll container doesn't clip it. */}
 								<DropdownMenuPortal>
@@ -335,7 +346,7 @@ function WorkspacePullRequestMenu({ cwd }: { cwd: string }) {
 						) : (
 							<DropdownMenuItem disabled>
 								<CircleMinus />
-								No checks
+								{t("chat.pullRequestMenu.noChecks")}
 							</DropdownMenuItem>
 						)}
 					</>
@@ -349,23 +360,23 @@ function WorkspacePullRequestMenu({ cwd }: { cwd: string }) {
 							}}
 						>
 							<X />
-							Dismiss
+							{t("chat.pullRequestMenu.dismiss")}
 						</DropdownMenuItem>
 					</>
 				) : data?.createUrl ? (
 					<>
 						<p className="px-2 py-1.5 text-xs text-muted-foreground">
-							No pull request for this branch yet.
+							{t("chat.pullRequestMenu.noPullRequestYet")}
 						</p>
 						<DropdownMenuItem
 							onSelect={() => {
 								trackPullRequestEvent("create_clicked", data);
 								if (data.createUrl) void open(data.createUrl);
 							}}
-							title="Open GitHub’s comparison form for this branch. Push your commits before submitting."
+							title={t("chat.pullRequestMenu.createItemTitle")}
 						>
 							<GitPullRequestCreateArrow />
-							Create pull request
+							{t("chat.pullRequestMenu.createItem")}
 							<ArrowUpRight className="ml-auto" />
 						</DropdownMenuItem>
 					</>
@@ -374,7 +385,7 @@ function WorkspacePullRequestMenu({ cwd }: { cwd: string }) {
 				{data?.branch ? (
 					<DropdownMenuItem onSelect={() => void copyBranch(data.branch)}>
 						<Copy />
-						Copy branch name
+						{t("chat.pullRequestMenu.copyBranchName")}
 					</DropdownMenuItem>
 				) : null}
 				<DropdownMenuItem
@@ -387,7 +398,7 @@ function WorkspacePullRequestMenu({ cwd }: { cwd: string }) {
 					}}
 				>
 					<RefreshCw className={cn(loading && "animate-spin")} />
-					Refresh status
+					{t("chat.pullRequestMenu.refreshStatus")}
 				</DropdownMenuItem>
 			</DropdownMenuContent>
 		</DropdownMenu>
