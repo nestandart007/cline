@@ -1380,7 +1380,8 @@
 			"dismissAriaLabel": "Dismiss cloud handoff status",
 			"phaseChecking": "Preparing cloud handoff…",
 			"phaseProvisioning": "Preparing the cloud workspace...",
-			"phaseComplete": "Cloud handoff complete."
+			"phaseComplete": "Cloud handoff complete.",
+			"nonImageAttachment": "Cloud handoff only supports image attachments. Remove {{fileName}} and try again."
 		},
 		"cloudOnboarding": {
 			"errorTitle": "Could not reach Cline Cloud",
@@ -1597,6 +1598,7 @@
 			"switchingSession": "Switching session...",
 			"loadingSession": "Loading session...",
 			"reconnectingChat": "Reconnecting chat...",
+			"reconnectingToHub": "Reconnecting to Cline Hub...",
 			"chatBackendUnavailable": "Chat backend unavailable",
 			"connectingChat": "Connecting chat...",
 			"revertTitle": "Revert to this checkpoint?",
@@ -1677,7 +1679,17 @@
 			"loading": "Loading image…"
 		},
 		"reasoningBlock": {
-			"redacted": "[redacted]"
+			"redacted": "[redacted]",
+			"thinking": "Thinking",
+			"thoughtFor": "Thought for {{seconds}}s"
+		},
+		"contextUsage": {
+			"contextWindow": "Context window",
+			"inputTokens": "Input tokens",
+			"outputTokens": "Output tokens",
+			"cachedTokens": "Cached tokens",
+			"cost": "Cost",
+			"triggerLabel": "Context window: {{used}} of {{totalFormatted}} tokens used ({{percent}}%)"
 		},
 		"agentHeader": {
 			"newSessionTitleFallback": "New Session",
@@ -2001,6 +2013,9 @@
 			"unsupportedImageTitle": "Unsupported image format",
 			"unsupportedImageDescription": "Convert the image to PNG, JPEG, GIF, or WebP before attaching it.",
 			"cloudLimitTitle": "Cloud attachment limit",
+			"cloudLimitTooManyImages": "Attach up to 5 images.",
+			"cloudLimitImageTooLarge": "Each image must be 3.75 MB or smaller.",
+			"cloudLimitTotalTooLarge": "Attachments must be 6 MB or smaller in total.",
 			"dropZoneCloudDescription": "Images will be added to your next message"
 		},
 		"environment": {
@@ -2091,7 +2106,10 @@
 		"updatedDescriptionWithVersion": "Another Cline installation updated the shared Cline Hub (core {{version}}), and it no longer matches this app. Update and restart Cline to stay in sync with the running Hub.",
 		"later": "Later",
 		"checkingUpdates": "Checking for updates…",
-		"updateAndRestart": "Update and restart"
+		"updateAndRestart": "Update and restart",
+		"updateCheckFailed": "The update check failed. Try again in a moment.",
+		"updateCheckFailedWithError": "The update check failed: {{error}}",
+		"noUpdateAvailable": "No app update is available to download yet. You can keep working - Cline stays connected to the updated Hub - and try again later."
 	},
 	"terminal": {
 		"resize": "Resize terminal",
@@ -2111,6 +2129,13 @@
 		"retry": "Retry",
 		"exportDiagnostics": "Export diagnostics",
 		"starting": "Starting Cline…"
+	},
+	"quitHold": {
+		"holdPrefix": "Hold",
+		"holdSuffix": "to quit"
+	},
+	"sessionImport": {
+		"summarizingHistory": "Summarizing the imported {{tool}} history..."
 	},
 	"sessionCommandBar": {
 		"dialogDescription": "Search messages across all Cline sessions",

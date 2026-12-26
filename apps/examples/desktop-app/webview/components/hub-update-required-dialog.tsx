@@ -163,7 +163,18 @@ export function HubUpdateRequiredDialog() {
 			}
 			return;
 		}
-		setUpdateHint(decision.hint);
+		// The helper stays presentation-free: it names what happened, the
+		// dialog turns it into a localized hint (same i18n.t pattern as the
+		// upgrade-failure fallback in handleUpgradeHub below).
+		setUpdateHint(
+			decision.reason === "checkFailed"
+				? decision.error
+					? i18n.t("hubUpdate.updateCheckFailedWithError", {
+							error: decision.error,
+						})
+					: i18n.t("hubUpdate.updateCheckFailed")
+				: i18n.t("hubUpdate.noUpdateAvailable"),
+		);
 		setPhase("idle");
 	}, []);
 

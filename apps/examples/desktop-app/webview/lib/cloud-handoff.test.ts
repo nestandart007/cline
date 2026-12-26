@@ -19,10 +19,14 @@ describe("cloud handoff helpers", () => {
 		const image = new File(["image"], "screen.png", { type: "image/png" });
 		const text = new File(["text"], "notes.txt", { type: "text/plain" });
 		expect(validateHandoffAttachments([image])).toBeNull();
-		expect(validateHandoffAttachments([text])).toContain("notes.txt");
-		expect(validateHandoffAttachments(Array(6).fill(image))).toContain(
-			"up to 5",
-		);
+		expect(validateHandoffAttachments([text])).toEqual({
+			kind: "nonImage",
+			fileName: "notes.txt",
+		});
+		expect(validateHandoffAttachments(Array(6).fill(image))).toEqual({
+			kind: "imageLimit",
+			reason: "tooManyImages",
+		});
 	});
 
 	it("only restores a late handoff into the expected active chat thread", () => {

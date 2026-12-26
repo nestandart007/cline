@@ -2,7 +2,8 @@ import type { AppUpdateStatus } from "@/hooks/use-app-update";
 
 export type HubUpdateRestartDecision =
 	| { action: "restart" }
-	| { action: "stay"; hint: string };
+	| { action: "stay"; reason: "checkFailed"; error?: string }
+	| { action: "stay"; reason: "noUpdate" };
 
 /**
  * Whether a hub build mismatch may interrupt with a modal at all.
@@ -64,7 +65,9 @@ export function retainDismissalForIncomingMismatch(
  * Decide what "Update and restart" should do after an on-demand updater
  * check. Restart only when an update is actually staged - relaunching the
  * same version would bring the mismatch dialog straight back without
- * restoring build parity with the Hub.
+ * restoring build parity with the Hub. The stay decision stays
+ * presentation-free: it names what happened, and the dialog turns the
+ * reason into a localized hint.
  */
 export function resolveHubUpdateRestartDecision(
 	status: Pick<AppUpdateStatus, "state" | "error"> | null,
@@ -73,15 +76,7 @@ export function resolveHubUpdateRestartDecision(
 		return { action: "restart" };
 	}
 	if (status?.state === "error") {
-		return {
-			action: "stay",
-			hint: status.error
-				? `The update check failed: ${status.error}`
-				: "The update check failed. Try again in a moment.",
-		};
+		return { action: "stay", reason: "checkFailed", error: status.error };
 	}
-	return {
-		action: "stay",
-		hint: "No app update is available to download yet. You can keep working - Cline stays connected to the updated Hub - and try again later.",
-	};
+	return { action: "stay", reason: "noUpdate" };
 }

@@ -64,6 +64,7 @@ import {
 import { humanizeCloudSessionError } from "@/lib/cloud-session-error";
 import { appendCappedCommandOutput } from "@/lib/command-output";
 import { desktopClient } from "@/lib/desktop-client";
+import i18n from "@/lib/i18n";
 import { imageAttachmentMediaType } from "@/lib/image-attachments";
 import { formatRunError, HUB_INTERRUPTED_MESSAGE_KIND } from "@/lib/run-error";
 import {
@@ -79,7 +80,10 @@ import {
 	type SessionHistoryStatus,
 } from "@/lib/session-history";
 import { eventEnvironmentId } from "@/lib/session-identity";
-import { readImportedHistorySummaryActivity } from "@/lib/session-import";
+import {
+	readImportedHistorySummaryActivity,
+	SESSION_IMPORT_TOOL_LABELS,
+} from "@/lib/session-import";
 import {
 	isTaskWorktreePath,
 	LOCAL_WORKSPACE_ENVIRONMENT_ID,
@@ -2088,14 +2092,16 @@ export function useChatSession(environmentId: string) {
 						parsed.metadata as { hubReconnect?: unknown } | undefined
 					)?.hubReconnect;
 					if (hubReconnect === "started") {
-						setActivityLabel("Reconnecting to Cline Hub...");
+						setActivityLabel(i18n.t("chat.chatMessages.reconnectingToHub"));
 					} else if (hubReconnect === "finished") {
 						setActivityLabel(null);
 					}
 					if (summaryActivity) {
 						setActivityLabel(
 							summaryActivity.phase === "started"
-								? summaryActivity.label
+								? i18n.t("sessionImport.summarizingHistory", {
+										tool: SESSION_IMPORT_TOOL_LABELS[summaryActivity.tool],
+									})
 								: null,
 						);
 					}

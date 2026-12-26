@@ -86,7 +86,7 @@ import { syncAppIcon } from "@/lib/app-icon";
 import type { ChatSessionConfig } from "@/lib/chat-schema";
 import { openPersonalGitHubInstallUrl } from "@/lib/cline-integrations";
 import {
-	HANDOFF_PROGRESS_LABELS,
+	HANDOFF_PROGRESS_PHASES,
 	isExpectedHandoffSourceActive,
 	parseHandoffCommand,
 	validateHandoffAttachments,
@@ -127,6 +127,7 @@ import {
 import { syncDesktopWindowTitle } from "@/lib/desktop-window-title";
 import i18n from "@/lib/i18n";
 import {
+	type CloudImageAttachmentErrorReason,
 	cloudImageAttachmentError,
 	imageAttachmentMediaType,
 	isSupportedImageAttachment,
@@ -287,6 +288,15 @@ const ChangesPanel = dynamic(
 function makeThreadId(): string {
 	return `thread_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 }
+
+const CLOUD_IMAGE_LIMIT_DESCRIPTION_KEYS: Record<
+	CloudImageAttachmentErrorReason,
+	string
+> = {
+	tooManyImages: "page.attachments.cloudLimitTooManyImages",
+	imageTooLarge: "page.attachments.cloudLimitImageTooLarge",
+	totalTooLarge: "page.attachments.cloudLimitTotalTooLarge",
+};
 
 const GIT_BRANCH_REFRESH_INTERVAL_MS = 5_000;
 // Over SSH every refresh is a fresh ssh login on the remote host; branch
@@ -1184,7 +1194,7 @@ function App() {
 				if (
 					!sourceSessionId?.trim() ||
 					!phase ||
-					!(phase in HANDOFF_PROGRESS_LABELS)
+					!HANDOFF_PROGRESS_PHASES.includes(phase)
 				) {
 					return;
 				}
@@ -2387,7 +2397,7 @@ function ChatThreadPane({
 				if (error) {
 					toast({
 						title: t("page.attachments.cloudLimitTitle"),
-						description: error,
+						description: t(CLOUD_IMAGE_LIMIT_DESCRIPTION_KEYS[error]),
 					});
 					return current;
 				}
@@ -2495,7 +2505,12 @@ function ChatThreadPane({
 				setPromptInput(commandDraft);
 				toast({
 					title: t("page.handoff.notReadyTitle"),
-					description: attachmentError,
+					description:
+						attachmentError.kind === "nonImage"
+							? t("chat.cloudHandoff.nonImageAttachment", {
+									fileName: attachmentError.fileName,
+								})
+							: t(CLOUD_IMAGE_LIMIT_DESCRIPTION_KEYS[attachmentError.reason]),
 					variant: "destructive",
 				});
 				return;

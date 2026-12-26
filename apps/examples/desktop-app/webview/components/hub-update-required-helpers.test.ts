@@ -85,8 +85,10 @@ describe("resolveHubUpdateRestartDecision", () => {
 
 	it("stays open when no update is available, so the app is not relaunched into the same version", () => {
 		for (const state of ["idle", "checking", "downloading"] as const) {
-			const decision = resolveHubUpdateRestartDecision({ state });
-			expect(decision.action).toBe("stay");
+			expect(resolveHubUpdateRestartDecision({ state })).toEqual({
+				action: "stay",
+				reason: "noUpdate",
+			});
 		}
 	});
 
@@ -97,11 +99,15 @@ describe("resolveHubUpdateRestartDecision", () => {
 		});
 		expect(decision).toEqual({
 			action: "stay",
-			hint: "The update check failed: endpoint unreachable",
+			reason: "checkFailed",
+			error: "endpoint unreachable",
 		});
 	});
 
 	it("stays open when the check could not run at all (web mode or bridge failure)", () => {
-		expect(resolveHubUpdateRestartDecision(null).action).toBe("stay");
+		expect(resolveHubUpdateRestartDecision(null)).toEqual({
+			action: "stay",
+			reason: "noUpdate",
+		});
 	});
 });

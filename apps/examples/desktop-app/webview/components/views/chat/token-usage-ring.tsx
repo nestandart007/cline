@@ -1,6 +1,7 @@
 "use client";
 
 import { AgentContextUsage, type AgentContextUsageData } from "@cline/ui";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
 	Popover,
@@ -15,8 +16,27 @@ export function TokenUsageRing({
 }: {
 	usage: AgentContextUsageData & { totalCost?: number };
 }) {
+	const { t } = useTranslation();
 	return (
-		<AgentContextUsage usage={usage} costLabel={formatCostUsd(usage.totalCost)}>
+		<AgentContextUsage
+			usage={usage}
+			costLabel={formatCostUsd(usage.totalCost)}
+			labels={{
+				contextWindow: t("chat.contextUsage.contextWindow"),
+				inputTokens: t("chat.contextUsage.inputTokens"),
+				outputTokens: t("chat.contextUsage.outputTokens"),
+				cachedTokens: t("chat.contextUsage.cachedTokens"),
+				cost: t("chat.contextUsage.cost"),
+			}}
+			formatTriggerLabel={({ used, total, percent }) =>
+				t("chat.contextUsage.triggerLabel", {
+					used: used.toLocaleString(),
+					totalFormatted: total.toLocaleString(),
+					count: total,
+					percent,
+				})
+			}
+		>
 			{({ triggerLabel, ring, details }) => (
 				<Popover>
 					<PopoverTrigger asChild>

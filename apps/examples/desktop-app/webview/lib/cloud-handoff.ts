@@ -1,4 +1,5 @@
 import {
+	type CloudImageAttachmentErrorReason,
 	cloudImageAttachmentError,
 	isSupportedImageAttachment,
 } from "@/lib/image-attachments";
@@ -11,11 +12,11 @@ export type { HandoffResult } from "../../sidecar/cloud-handoff";
 
 export type HandoffProgressPhase = "checking" | "provisioning" | "complete";
 
-export const HANDOFF_PROGRESS_LABELS: Record<HandoffProgressPhase, string> = {
-	checking: "Preparing cloud handoff…",
-	provisioning: "Preparing the cloud workspace...",
-	complete: "Cloud handoff complete.",
-};
+export const HANDOFF_PROGRESS_PHASES: readonly HandoffProgressPhase[] = [
+	"checking",
+	"provisioning",
+	"complete",
+];
 
 export function parseHandoffCommand(
 	input: string,
@@ -27,14 +28,20 @@ export function parseHandoffCommand(
 	return { nextCommand: (match[1] ?? "").trim() };
 }
 
+export type HandoffAttachmentError =
+	| { kind: "nonImage"; fileName: string }
+	| { kind: "imageLimit"; reason: CloudImageAttachmentErrorReason };
+
+/** Language-neutral validation result; callers map it to localized copy. */
 export function validateHandoffAttachments(
 	files: readonly File[],
-): string | null {
+): HandoffAttachmentError | null {
 	const nonImage = files.find((file) => !isSupportedImageAttachment(file));
 	if (nonImage) {
-		return `Cloud handoff only supports image attachments. Remove ${nonImage.name} and try again.`;
+		return { kind: "nonImage", fileName: nonImage.name };
 	}
-	return cloudImageAttachmentError([...files]) ?? null;
+	const reason = cloudImageAttachmentError([...files]);
+	return reason ? { kind: "imageLimit", reason } : null;
 }
 
 export function isExpectedHandoffSourceActive(

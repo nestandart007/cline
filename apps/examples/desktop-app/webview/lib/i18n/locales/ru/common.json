@@ -1410,7 +1410,8 @@
 			"dismissAriaLabel": "Скрыть статус облачной передачи",
 			"phaseChecking": "Подготовка облачной передачи…",
 			"phaseProvisioning": "Подготовка облачного рабочего пространства...",
-			"phaseComplete": "Облачная передача завершена."
+			"phaseComplete": "Облачная передача завершена.",
+			"nonImageAttachment": "Облачная передача поддерживает только вложения-изображения. Удалите {{fileName}} и попробуйте снова."
 		},
 		"cloudOnboarding": {
 			"errorTitle": "Не удалось подключиться к Cline Cloud",
@@ -1631,6 +1632,7 @@
 			"switchingSession": "Переключение сессии...",
 			"loadingSession": "Загрузка сессии...",
 			"reconnectingChat": "Переподключение чата...",
+			"reconnectingToHub": "Переподключение к Cline Hub...",
 			"chatBackendUnavailable": "Бэкенд чата недоступен",
 			"connectingChat": "Подключение чата...",
 			"revertTitle": "Вернуться к этой контрольной точке?",
@@ -1717,7 +1719,20 @@
 			"loading": "Загрузка изображения…"
 		},
 		"reasoningBlock": {
-			"redacted": "[скрыто]"
+			"redacted": "[скрыто]",
+			"thinking": "Думаю",
+			"thoughtFor": "Думал {{seconds}} с"
+		},
+		"contextUsage": {
+			"contextWindow": "Контекстное окно",
+			"inputTokens": "Входные токены",
+			"outputTokens": "Выходные токены",
+			"cachedTokens": "Кэшированные токены",
+			"cost": "Стоимость",
+			"triggerLabel_one": "Контекстное окно: занято {{used}} из {{totalFormatted}} токена ({{percent}}%)",
+			"triggerLabel_few": "Контекстное окно: занято {{used}} из {{totalFormatted}} токенов ({{percent}}%)",
+			"triggerLabel_many": "Контекстное окно: занято {{used}} из {{totalFormatted}} токенов ({{percent}}%)",
+			"triggerLabel_other": "Контекстное окно: занято {{used}} из {{totalFormatted}} токенов ({{percent}}%)"
 		},
 		"agentHeader": {
 			"newSessionTitleFallback": "Новая сессия",
@@ -2047,6 +2062,9 @@
 			"unsupportedImageTitle": "Неподдерживаемый формат изображения",
 			"unsupportedImageDescription": "Преобразуйте изображение в PNG, JPEG, GIF или WebP перед креплением.",
 			"cloudLimitTitle": "Лимит вложений в облаке",
+			"cloudLimitTooManyImages": "Можно прикрепить не более 5 изображений.",
+			"cloudLimitImageTooLarge": "Каждое изображение должно быть не больше 3,75 МБ.",
+			"cloudLimitTotalTooLarge": "Суммарный размер вложений должен быть не больше 6 МБ.",
 			"dropZoneCloudDescription": "Изображения будут добавлены к вашему следующему сообщению"
 		},
 		"environment": {
@@ -2139,7 +2157,10 @@
 		"updatedDescriptionWithVersion": "Другая установка Cline обновила общий Cline Hub (ядро {{version}}), и он больше не соответствует этому приложению. Обновите и перезапустите Cline, чтобы снова работать с актуальным Hub.",
 		"later": "Позже",
 		"checkingUpdates": "Проверка обновлений…",
-		"updateAndRestart": "Обновить и перезапустить"
+		"updateAndRestart": "Обновить и перезапустить",
+		"updateCheckFailed": "Не удалось проверить обновления. Попробуйте позже.",
+		"updateCheckFailedWithError": "Не удалось проверить обновления: {{error}}",
+		"noUpdateAvailable": "Обновление приложения пока недоступно для скачивания. Можно продолжать работу — Cline подключён к обновлённому Hub — и повторить попытку позже."
 	},
 	"terminal": {
 		"resize": "Изменить размер терминала",
@@ -2159,6 +2180,13 @@
 		"retry": "Повторить",
 		"exportDiagnostics": "Экспортировать диагностику",
 		"starting": "Запуск Cline…"
+	},
+	"quitHold": {
+		"holdPrefix": "Удерживайте",
+		"holdSuffix": "для выхода"
+	},
+	"sessionImport": {
+		"summarizingHistory": "Сжимаю импортированную историю {{tool}}..."
 	},
 	"sessionCommandBar": {
 		"dialogDescription": "Поиск сообщений во всех сессиях Cline",

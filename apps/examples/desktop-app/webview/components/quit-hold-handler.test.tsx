@@ -3,6 +3,7 @@
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import "@/lib/i18n";
 import { defaultKeybindings } from "@/lib/keybindings";
 import { QuitHoldHandler } from "./quit-hold-handler";
 
