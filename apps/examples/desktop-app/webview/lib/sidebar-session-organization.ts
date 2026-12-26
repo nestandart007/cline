@@ -70,6 +70,7 @@ function uniqueWorkspaceLabel(path: string, workspacePaths: string[]): string {
 
 export function groupThreadsByProject(
 	threads: SessionThread[],
+	extraWorkspacePaths: string[] = [],
 ): SidebarProjectGroup[] {
 	const groups = new Map<
 		string,
@@ -81,6 +82,17 @@ export function groupThreadsByProject(
 		const current = groups.get(projectId);
 		if (current) current.threads.push(thread);
 		else groups.set(projectId, { workspacePath, threads: [thread] });
+	}
+	// Keep workspaces that have no open chats visible: add a group for each
+	// known/remembered workspace path that no thread matched yet. These render
+	// as an empty project header (with a "new chat" affordance) instead of
+	// disappearing when its last chat is deleted.
+	for (const raw of extraWorkspacePaths) {
+		const workspacePath = raw.trim();
+		if (!workspacePath || isChatWorkspacePath(workspacePath)) continue;
+		const projectId = normalizeWorkspacePath(workspacePath) || "__other__";
+		if (groups.has(projectId)) continue;
+		groups.set(projectId, { workspacePath, threads: [] });
 	}
 	const workspacePaths = [...groups.values()].map(
 		(group) => group.workspacePath,
