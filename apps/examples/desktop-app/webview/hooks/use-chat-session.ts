@@ -18,8 +18,10 @@ import {
 } from "@/hooks/chat-session/attachments";
 import {
 	getInitialChatConfig,
+	isSeedUntouched,
 	isUntouchedDefaultModel,
 	loadLiveClineDefaultModelId,
+	rememberedLocalModelSelection,
 } from "@/hooks/chat-session/constants";
 import {
 	buildToolPayloadString,
@@ -66,6 +68,8 @@ import { appendCappedCommandOutput } from "@/lib/command-output";
 import { desktopClient } from "@/lib/desktop-client";
 import i18n from "@/lib/i18n";
 import { imageAttachmentMediaType } from "@/lib/image-attachments";
+import { LOCAL_PROVIDER_IDS_CHANGED_EVENT } from "@/lib/local-provider-ids";
+import { readModelSelectionStorageFromWindow } from "@/lib/model-selection";
 import { formatRunError, HUB_INTERRUPTED_MESSAGE_KIND } from "@/lib/run-error";
 import {
 	buildSessionDiffState,
@@ -627,6 +631,33 @@ export function useChatSession(environmentId: string) {
 		return () => {
 			cancelled = true;
 		};
+	}, []);
+	// BYOK/local-server refinement: the provider catalog can land after the
+	// seed was computed (cold start). While the composer still shows that seed
+	// and a remembered local model exists, apply the local-first rule once.
+	useEffect(() => {
+		const onLocalProviderIdsChanged = () => {
+			setConfig((prev) => {
+				if (prev.executionTarget === "cloud") return prev;
+				if (!isSeedUntouched(prev.provider, prev.model)) return prev;
+				const local = rememberedLocalModelSelection(
+					readModelSelectionStorageFromWindow(),
+				);
+				if (!local) return prev;
+				if (local.provider === prev.provider && local.model === prev.model)
+					return prev;
+				return { ...prev, provider: local.provider, model: local.model };
+			});
+		};
+		window.addEventListener(
+			LOCAL_PROVIDER_IDS_CHANGED_EVENT,
+			onLocalProviderIdsChanged,
+		);
+		return () =>
+			window.removeEventListener(
+				LOCAL_PROVIDER_IDS_CHANGED_EVENT,
+				onLocalProviderIdsChanged,
+			);
 	}, []);
 	const [messages, setMessages] = useState<ChatMessage[]>([]);
 	const [historyPreview, setHistoryPreview] = useState<ChatMessage[]>([]);

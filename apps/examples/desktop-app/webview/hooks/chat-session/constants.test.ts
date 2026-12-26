@@ -132,6 +132,29 @@ describe("local-first default for new chats", () => {
 		expect(config.model).toBe("claude-x");
 	});
 
+	it("prefers a remembered BYOK model on a local server over the last pick", async () => {
+		const c = await load();
+		const { cacheLocalProviderIds } = await import("@/lib/local-provider-ids");
+		cacheLocalProviderIds(["openai-compatible"]);
+		await writeSelection("anthropic", {
+			anthropic: "claude-x",
+			"openai-compatible": "qwen2.5-coder:32b",
+		});
+		const config = c.getInitialChatConfig("local");
+		expect(config.provider).toBe("openai-compatible");
+		expect(config.model).toBe("qwen2.5-coder:32b");
+	});
+
+	it("does not treat a BYOK provider as local without a local base URL", async () => {
+		const c = await load();
+		await writeSelection("openai-compatible", {
+			"openai-compatible": "gpt-oss:120b",
+		});
+		const config = c.getInitialChatConfig("local");
+		expect(config.provider).toBe("openai-compatible");
+		expect(config.model).toBe("gpt-oss:120b");
+	});
+
 	it("leaves cloud sessions on the cloud model", async () => {
 		const c = await load();
 		await writeSelection("anthropic", {

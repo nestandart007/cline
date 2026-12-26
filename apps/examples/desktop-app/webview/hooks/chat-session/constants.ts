@@ -7,6 +7,7 @@ import {
 } from "@cline/shared/browser";
 import type { ChatSessionConfig } from "@/lib/chat-schema";
 import { desktopClient } from "@/lib/desktop-client";
+import { readCachedLocalProviderIds } from "@/lib/local-provider-ids";
 import {
 	type ExecutionTarget,
 	type ModelSelectionStorage,
@@ -35,20 +36,47 @@ const BUNDLED_DEFAULT_MODEL_ID =
 const LOCAL_RUNTIME_IDS = Object.keys(LOCAL_RUNTIMES) as LocalRuntime[];
 
 /**
- * The first local-runtime provider with a remembered model, in LOCAL_RUNTIMES
- * order. New chats prefer it over the last (possibly cloud) pick, so a fresh
- * session starts on the local model the user has been running.
+ * The first remembered local model, preferring the managed runtimes
+ * (LOCAL_RUNTIMES order: ollama, then lmstudio) and then any BYOK provider
+ * whose base URL points at a local server. New chats prefer it over the last
+ * (possibly cloud) pick, so a fresh session starts on a local model.
  */
-function rememberedLocalModelSelection(
-	selection: ModelSelectionStorage,
-): { provider: LocalRuntime; model: string } | undefined {
-	for (const runtime of LOCAL_RUNTIME_IDS) {
-		const model = selection.lastModelByProvider[runtime];
+export function rememberedLocalModelSelection(
+	selection: ModelSelectionStorage | null | undefined,
+): { provider: string; model: string } | undefined {
+	const byProvider = selection?.lastModelByProvider;
+	if (!byProvider) return undefined;
+	const candidates = [...LOCAL_RUNTIME_IDS];
+	for (const id of readCachedLocalProviderIds() ?? []) {
+		if (!candidates.includes(id)) candidates.push(id);
+	}
+	for (const providerId of candidates) {
+		const model = byProvider[providerId];
 		if (model) {
-			return { provider: runtime, model };
+			return { provider: providerId, model };
 		}
 	}
 	return undefined;
+}
+
+/**
+ * Seed guard: the last seed getInitialChatConfig() handed out. The chat pane
+ * may only override the composer while it still matches this seed, so the
+ * late local-provider refinement never clobbers an explicit user pick.
+ */
+let seedGuard: { provider: string; model: string } | null = null;
+
+function rememberSeed(seed: { provider: string; model: string }): void {
+	seedGuard = seed;
+}
+
+/** True while the composer still shows the last computed seed. */
+export function isSeedUntouched(provider: string, model: string): boolean {
+	return (
+		seedGuard !== null &&
+		seedGuard.provider === normalizeProviderId(provider) &&
+		seedGuard.model === normalizeProviderModelId(model)
+	);
 }
 
 let liveDefaultModelId: string | undefined;
@@ -150,13 +178,16 @@ export function getInitialChatConfig(
 			? readExecutionTargetFromWindow()
 			: "local");
 	if (executionTarget !== "cloud") {
+		rememberSeed({ provider, model });
 		return local;
 	}
+	const cloudModel = getInitialCloudModel(provider, model);
+	rememberSeed({ provider: DEFAULT_CHAT_CONFIG.provider, model: cloudModel });
 	return {
 		...local,
 		executionTarget: "cloud",
 		provider: DEFAULT_CHAT_CONFIG.provider,
-		model: getInitialCloudModel(provider, model),
+		model: cloudModel,
 		workspaceRoot: "",
 		cwd: "",
 	};

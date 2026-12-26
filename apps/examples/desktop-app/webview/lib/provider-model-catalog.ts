@@ -7,6 +7,10 @@ import {
 	type ProviderAuthInfo,
 } from "@cline/shared/browser";
 import { desktopClient } from "@/lib/desktop-client";
+import {
+	cacheLocalProviderIds,
+	collectLocalProviderIds,
+} from "@/lib/local-provider-ids";
 import { isProviderConnected } from "@/lib/provider-connection";
 import type {
 	Provider,
@@ -236,6 +240,9 @@ export function fetchProviderCatalog(options?: {
 		.then((payload) => {
 			if (providerCatalogCache?.promise === promise)
 				providerCatalogPayload = payload;
+			// Keep the local-provider id set (managed runtimes + BYOK providers
+			// with a local base URL) warm for the synchronous new-chat seed.
+			cacheLocalProviderIds(collectLocalProviderIds(payload.providers));
 			return payload;
 		})
 		.catch((error) => {
