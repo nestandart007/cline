@@ -1,3 +1,5 @@
+> **⚠️ AI-Development Fork / Форк с агентской разработкой.** This fork is developed entirely by AI agents — not a single line of code was written manually. Details: [AI-DISCLOSURE.md](AI-DISCLOSURE.md).
+> Этот форк разрабатывается исключительно AI-агентами — ни одна строка кода не написана вручную. Подробности: [AI-DISCLOSURE.md](AI-DISCLOSURE.md).
 <p align="center">
   <img src="assets/icons/icon.png" width="80" alt="Cline" />
 </p>
