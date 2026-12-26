@@ -155,6 +155,73 @@ export type ToolSummary = {
 	errorText?: string;
 };
 
+/** One localized action phrase with separate in-progress/completed forms. */
+export type ToolActionLabel = { inProgress: string; completed: string };
+
+/**
+ * Localized phrase for a grouped aggregate row ("Read 3 files"). The
+ * consumer owns the full composition — word order and plural rules — so
+ * languages with richer agreement render naturally.
+ */
+export type ToolAggregateLabel = {
+	format: (count: number, inProgress: boolean) => string;
+};
+
+/**
+ * Consumer-supplied label phrases for `buildToolSummary`. Every field is
+ * optional; omitted pieces keep the module's English defaults so
+ * host-agnostic consumers stay language-neutral. Inline prefixes are
+ * composed without trailing spaces — the summary adds the separator.
+ */
+export type ToolSummaryLabels = {
+	/** Fallback row label per kind when the input is absent or unparsable. */
+	fallback?: Partial<Record<ToolKind, ToolActionLabel>>;
+	read?: {
+		/** Prefix before a single file's name. */
+		file?: ToolActionLabel;
+		/** Grouped row, e.g. "Read 3 files". */
+		files?: ToolAggregateLabel;
+	};
+	command?: {
+		/** Prefix before a single command. */
+		single?: ToolActionLabel;
+		/** Grouped row, e.g. "Ran 2 commands". */
+		multiple?: ToolAggregateLabel;
+	};
+	search?: {
+		single?: ToolActionLabel;
+		multiple?: ToolAggregateLabel;
+	};
+	web?: {
+		single?: ToolActionLabel;
+		multiple?: ToolAggregateLabel;
+	};
+	edit?: {
+		create?: ToolActionLabel;
+		delete?: ToolActionLabel;
+		update?: ToolActionLabel;
+		/** Grouped row for multi-file edits, e.g. "Edited 2 files". */
+		files?: ToolAggregateLabel;
+		/** Expanded-panel line for a deleted file; receives the formatted path. */
+		deletedDetail?: (path: string) => string;
+		/** Fallback row when patch input is unparsable. */
+		applyPatch?: ToolActionLabel;
+	};
+	editor?: {
+		create?: ToolActionLabel;
+		insert?: ToolActionLabel;
+		edit?: ToolActionLabel;
+	};
+	/** Prefix before the spawned agent's task; the summary appends ": ". */
+	spawn?: ToolActionLabel;
+	/** Prefix before the skill name. */
+	skill?: ToolActionLabel;
+	question?: {
+		asking: (question: string) => string;
+		asked: (question: string) => string;
+	};
+};
+
 export type ToolSummaryOptions = {
 	/** How file paths render in labels/details. Default: "shortened". */
 	pathStyle?: "shortened" | "basename" | "full";
@@ -167,9 +234,15 @@ export type ToolSummaryOptions = {
 	 * edge. Set a number only for width-constrained surfaces like TUIs.
 	 */
 	maxInlineChars?: number;
+	/**
+	 * Localized label phrases. Consumers that render in a specific language
+	 * (e.g. the desktop app) pass `t()`-derived phrases here; absent entries
+	 * keep the module's English defaults.
+	 */
+	labels?: ToolSummaryLabels;
 };
 
-const DEFAULT_OPTIONS: Required<ToolSummaryOptions> = {
+const DEFAULT_OPTIONS: Omit<Required<ToolSummaryOptions>, "labels"> = {
 	pathStyle: "shortened",
 	maxOutputChars: 64 * 1024,
 	maxInlineChars: Number.POSITIVE_INFINITY,
@@ -287,7 +360,14 @@ function extractErrorText(
 	return capText(extractOutputText(normalized), maxChars);
 }
 
-function fallbackLabel(kind: ToolKind, toolName: string, inProgress: boolean) {
+function fallbackLabel(
+	kind: ToolKind,
+	toolName: string,
+	inProgress: boolean,
+	labels: ToolSummaryLabels,
+) {
+	const override = labels.fallback?.[kind];
+	if (override) return actionText(override, inProgress);
 	switch (kind) {
 		case "read":
 			return inProgress ? "Reading file" : "Read file";
@@ -312,6 +392,36 @@ function fallbackLabel(kind: ToolKind, toolName: string, inProgress: boolean) {
 				? `Running ${humanizeToolName(toolName)}`
 				: humanizeToolName(toolName);
 	}
+}
+
+/** Resolve one action phrase, keeping the English default when unset. */
+function actionLabel(
+	override: ToolActionLabel | undefined,
+	inProgressDefault: string,
+	completedDefault: string,
+): ToolActionLabel {
+	return (
+		override ?? {
+			inProgress: inProgressDefault,
+			completed: completedDefault,
+		}
+	);
+}
+
+function actionText(label: ToolActionLabel, inProgress: boolean): string {
+	return inProgress ? label.inProgress : label.completed;
+}
+
+/**
+ * Resolve an aggregate phrase formatter: the consumer's `format` when
+ * supplied, otherwise the module's English verb + pluralized noun.
+ */
+function aggregateFormatter(
+	override: ToolAggregateLabel | undefined,
+	aggregate: Omit<ToolAggregate, "count">,
+): (count: number, inProgress: boolean) => string {
+	if (override) return override.format;
+	return (count, inProgress) => aggregateLabel(aggregate, count, inProgress);
 }
 
 const READ_AGGREGATE = {
@@ -401,10 +511,88 @@ export function buildToolSummary(
 	const isError = payload.isError ?? false;
 	const input = normalizeValue(payload.input);
 	const fallbackAggregate = FALLBACK_AGGREGATES[kind];
+	// Resolve every phrase once: consumer overrides when supplied, English
+	// defaults otherwise. Inline prefixes carry no trailing space; the call
+	// sites below add the separator.
+	const labels = opts.labels ?? {};
+	const readFileLabel = actionLabel(
+		labels.read?.file,
+		"Reading file",
+		"Read file",
+	);
+	const readFilesLabel = aggregateFormatter(labels.read?.files, READ_AGGREGATE);
+	const commandLabel = actionLabel(
+		labels.command?.single,
+		"Running command",
+		"Ran command",
+	);
+	const commandsLabel = aggregateFormatter(
+		labels.command?.multiple,
+		COMMAND_AGGREGATE,
+	);
+	const searchLabel = actionLabel(
+		labels.search?.single,
+		"Searching",
+		"Searched",
+	);
+	const searchesLabel = aggregateFormatter(
+		labels.search?.multiple,
+		SEARCH_AGGREGATE,
+	);
+	const webFetchLabel = actionLabel(labels.web?.single, "Fetching", "Fetched");
+	const linksLabel = aggregateFormatter(labels.web?.multiple, WEB_AGGREGATE);
+	const patchCreateLabel = actionLabel(
+		labels.edit?.create,
+		"Creating file",
+		"Created file",
+	);
+	const patchDeleteLabel = actionLabel(
+		labels.edit?.delete,
+		"Deleting file",
+		"Deleted file",
+	);
+	const patchUpdateLabel = actionLabel(
+		labels.edit?.update,
+		"Editing file",
+		"Edited file",
+	);
+	const editFilesLabel = aggregateFormatter(labels.edit?.files, EDIT_AGGREGATE);
+	const patchDeletedDetail =
+		labels.edit?.deletedDetail ?? ((path: string) => `Deleted ${path}`);
+	const patchApplyLabel = actionLabel(
+		labels.edit?.applyPatch,
+		"Applying patch",
+		"Applied patch",
+	);
+	const editorCreateLabel = actionLabel(
+		labels.editor?.create,
+		"Creating file",
+		"Created file",
+	);
+	const editorInsertLabel = actionLabel(
+		labels.editor?.insert,
+		"Inserting into",
+		"Inserted into",
+	);
+	const editorEditLabel = actionLabel(
+		labels.editor?.edit,
+		"Editing file",
+		"Edited file",
+	);
+	const spawnLabel = actionLabel(
+		labels.spawn,
+		"Spawning agent",
+		"Spawned agent",
+	);
+	const skillLabel = actionLabel(labels.skill, "Using skill", "Used skill");
+	const questionAsking =
+		labels.question?.asking ?? ((question: string) => `Asking "${question}"`);
+	const questionAsked =
+		labels.question?.asked ?? ((question: string) => `Asked "${question}"`);
 	const base: ToolSummary = {
 		toolName,
 		kind,
-		...labeled([{ text: fallbackLabel(kind, toolName, inProgress) }]),
+		...labeled([{ text: fallbackLabel(kind, toolName, inProgress, labels) }]),
 		aggregate: fallbackAggregate
 			? { ...fallbackAggregate, count: 1 }
 			: undefined,
@@ -452,7 +640,7 @@ export function buildToolSummary(
 				...labeled(
 					single
 						? [
-								{ text: `${inProgress ? "Reading" : "Read"} file ` },
+								{ text: `${actionText(readFileLabel, inProgress)} ` },
 								{
 									text: `${displayFileName(single.path)}${lineRangeLabelSuffix(single.startLine, single.endLine)}`,
 									code: true,
@@ -460,11 +648,7 @@ export function buildToolSummary(
 							]
 						: [
 								{
-									text: aggregateLabel(
-										READ_AGGREGATE,
-										info.files.length,
-										inProgress,
-									),
+									text: readFilesLabel(info.files.length, inProgress),
 								},
 							],
 				),
@@ -492,16 +676,12 @@ export function buildToolSummary(
 				...labeled(
 					singleInline !== null
 						? [
-								{ text: `${inProgress ? "Running" : "Ran"} command ` },
+								{ text: `${actionText(commandLabel, inProgress)} ` },
 								{ text: singleInline, code: true },
 							]
 						: [
 								{
-									text: aggregateLabel(
-										COMMAND_AGGREGATE,
-										commands.length,
-										inProgress,
-									),
+									text: commandsLabel(commands.length, inProgress),
 								},
 							],
 				),
@@ -525,7 +705,7 @@ export function buildToolSummary(
 				...labeled(
 					info.queries.length === 1
 						? [
-								{ text: `${inProgress ? "Searching" : "Searched"} ` },
+								{ text: `${actionText(searchLabel, inProgress)} ` },
 								{
 									text: truncate(info.queries[0], opts.maxInlineChars),
 									code: true,
@@ -533,11 +713,7 @@ export function buildToolSummary(
 							]
 						: [
 								{
-									text: aggregateLabel(
-										SEARCH_AGGREGATE,
-										info.queries.length,
-										inProgress,
-									),
+									text: searchesLabel(info.queries.length, inProgress),
 								},
 							],
 				),
@@ -556,7 +732,7 @@ export function buildToolSummary(
 				...labeled(
 					info.urls.length === 1
 						? [
-								{ text: `${inProgress ? "Fetching" : "Fetched"} ` },
+								{ text: `${actionText(webFetchLabel, inProgress)} ` },
 								{
 									text: truncate(info.urls[0], opts.maxInlineChars),
 									code: true,
@@ -564,11 +740,7 @@ export function buildToolSummary(
 							]
 						: [
 								{
-									text: aggregateLabel(
-										WEB_AGGREGATE,
-										info.urls.length,
-										inProgress,
-									),
+									text: linksLabel(info.urls.length, inProgress),
 								},
 							],
 				),
@@ -585,16 +757,10 @@ export function buildToolSummary(
 			const single = info.files.length === 1 ? info.files[0] : null;
 			const actionVerb = (action: "add" | "update" | "delete") =>
 				action === "add"
-					? inProgress
-						? "Creating file"
-						: "Created file"
+					? patchCreateLabel
 					: action === "delete"
-						? inProgress
-							? "Deleting file"
-							: "Deleted file"
-						: inProgress
-							? "Editing file"
-							: "Edited file";
+						? patchDeleteLabel
+						: patchUpdateLabel;
 			// Renames display as `old → new`.
 			const fileLabel = (file: (typeof info.files)[number]) =>
 				file.movedTo
@@ -609,16 +775,14 @@ export function buildToolSummary(
 				...labeled(
 					single
 						? [
-								{ text: `${actionVerb(single.action)} ` },
+								{
+									text: `${actionText(actionVerb(single.action), inProgress)} `,
+								},
 								{ text: fileLabel(single), code: true },
 							]
 						: [
 								{
-									text: aggregateLabel(
-										EDIT_AGGREGATE,
-										info.files.length,
-										inProgress,
-									),
+									text: editFilesLabel(info.files.length, inProgress),
 								},
 							],
 				),
@@ -652,14 +816,14 @@ export function buildToolSummary(
 				})),
 				details: info.files.map((file) =>
 					file.action === "delete"
-						? `Deleted ${filePathDetail(file)}`
+						? patchDeletedDetail(filePathDetail(file))
 						: `${filePathDetail(file)} +${file.additions} -${file.deletions}`,
 				),
 			};
 		}
 		return {
 			...base,
-			...labeled([{ text: inProgress ? "Applying patch" : "Applied patch" }]),
+			...labeled([{ text: actionText(patchApplyLabel, inProgress) }]),
 			aggregate: { ...EDIT_AGGREGATE, count: 1 },
 		};
 	}
@@ -681,17 +845,12 @@ export function buildToolSummary(
 						: typeof inputRecord?.new_text === "string"
 							? "create"
 							: "edit";
-		const verb = inProgress
-			? command === "create"
-				? "Creating file"
+		const verb =
+			command === "create"
+				? editorCreateLabel
 				: command === "insert"
-					? "Inserting into"
-					: "Editing file"
-			: command === "create"
-				? "Created file"
-				: command === "insert"
-					? "Inserted into"
-					: "Edited file";
+					? editorInsertLabel
+					: editorEditLabel;
 
 		let diff: ToolSummary["diff"];
 		let diffText: string | undefined;
@@ -716,7 +875,7 @@ export function buildToolSummary(
 			return {
 				...base,
 				...labeled([
-					{ text: `${verb} ` },
+					{ text: `${actionText(verb, inProgress)} ` },
 					{ text: displayFileName(path), code: true },
 				]),
 				aggregate: { ...EDIT_AGGREGATE, count: 1 },
@@ -748,7 +907,7 @@ export function buildToolSummary(
 			return {
 				...base,
 				...labeled([
-					{ text: `${inProgress ? "Spawning" : "Spawned"} agent: ` },
+					{ text: `${actionText(spawnLabel, inProgress)}: ` },
 					{ text: truncate(info.task, opts.maxInlineChars) },
 				]),
 				aggregate: { ...SPAWN_AGGREGATE, count: 1 },
@@ -767,7 +926,7 @@ export function buildToolSummary(
 			return {
 				...base,
 				...labeled([
-					{ text: `${inProgress ? "Using" : "Used"} skill ` },
+					{ text: `${actionText(skillLabel, inProgress)} ` },
 					{ text: truncate(skill, opts.maxInlineChars), code: true },
 				]),
 				items: [{ type: "text", text: detail }],
@@ -779,11 +938,14 @@ export function buildToolSummary(
 	if (kind === "question") {
 		const info = parseAskQuestionInput(input);
 		if (info) {
+			const questionText = truncate(info.question, opts.maxInlineChars);
 			return {
 				...base,
 				...labeled([
 					{
-						text: `${inProgress ? "Asking" : "Asked"} "${truncate(info.question, opts.maxInlineChars)}"`,
+						text: inProgress
+							? questionAsking(questionText)
+							: questionAsked(questionText),
 					},
 				]),
 				items: [

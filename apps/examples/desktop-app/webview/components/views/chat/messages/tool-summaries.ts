@@ -1,8 +1,12 @@
 import { UxVerificationReportSchema } from "@cline/shared/browser";
 import {
 	buildToolSummary,
+	type ToolActionLabel,
+	type ToolAggregateLabel,
 	type ToolSummary,
+	type ToolSummaryLabels,
 } from "@cline/ui/components/agent-chat/tool-summary";
+import type { TFunction } from "i18next";
 import { z } from "zod";
 import type { ChatMessage } from "@/lib/chat-schema";
 
@@ -133,15 +137,174 @@ function parseToolMessage(message: ChatMessage) {
 	return { payload, toolName, inProgress };
 }
 
-export function buildToolPresentation(message: ChatMessage): ToolPresentation {
-	const { payload, toolName, inProgress } = parseToolMessage(message);
-	const summary = buildToolSummary({
-		toolName,
-		input: payload?.input,
-		result: payload?.result,
-		isError: Boolean(payload?.isError),
-		inProgress,
+/**
+ * Builds the localized tool-row label set for `buildToolSummary`. The SDK
+ * module keeps English defaults for host-agnostic consumers; the desktop
+ * feeds every phrase through `t()` so tool rows follow the app language.
+ * Aggregate phrases own their full composition because Russian plural
+ * agreement and word order differ from English.
+ */
+export function buildToolSummaryLabels(t: TFunction): ToolSummaryLabels {
+	const pair = (
+		inProgressKey: string,
+		completedKey: string,
+	): ToolActionLabel => ({
+		inProgress: t(inProgressKey),
+		completed: t(completedKey),
 	});
+	const aggregate = (
+		completedKey: string,
+		inProgressKey: string,
+	): ToolAggregateLabel => ({
+		format: (count, inProgress) =>
+			inProgress ? t(inProgressKey, { count }) : t(completedKey, { count }),
+	});
+	return {
+		fallback: {
+			read: pair(
+				"chat.toolSummary.readInProgress",
+				"chat.toolSummary.readCompleted",
+			),
+			edit: pair(
+				"chat.toolSummary.editInProgress",
+				"chat.toolSummary.editCompleted",
+			),
+			command: pair(
+				"chat.toolSummary.commandInProgress",
+				"chat.toolSummary.commandCompleted",
+			),
+			search: pair(
+				"chat.toolSummary.searchInProgress",
+				"chat.toolSummary.searchCompleted",
+			),
+			web: pair(
+				"chat.toolSummary.webFallbackInProgress",
+				"chat.toolSummary.webFallbackCompleted",
+			),
+			spawn: pair(
+				"chat.toolSummary.spawnInProgress",
+				"chat.toolSummary.spawnCompleted",
+			),
+			skill: pair(
+				"chat.toolSummary.skillInProgress",
+				"chat.toolSummary.skillCompleted",
+			),
+			question: pair(
+				"chat.toolSummary.questionFallbackInProgress",
+				"chat.toolSummary.questionFallbackCompleted",
+			),
+			mcp: pair(
+				"chat.toolSummary.mcpInProgress",
+				"chat.toolSummary.mcpCompleted",
+			),
+		},
+		read: {
+			file: pair(
+				"chat.toolSummary.readInProgress",
+				"chat.toolSummary.readCompleted",
+			),
+			files: aggregate(
+				"chat.toolSummary.readFilesCompleted",
+				"chat.toolSummary.readFilesInProgress",
+			),
+		},
+		command: {
+			single: pair(
+				"chat.toolSummary.commandInProgress",
+				"chat.toolSummary.commandCompleted",
+			),
+			multiple: aggregate(
+				"chat.toolSummary.commandsCompleted",
+				"chat.toolSummary.commandsInProgress",
+			),
+		},
+		search: {
+			single: pair(
+				"chat.toolSummary.searchInProgress",
+				"chat.toolSummary.searchCompleted",
+			),
+			multiple: aggregate(
+				"chat.toolSummary.searchesCompleted",
+				"chat.toolSummary.searchesInProgress",
+			),
+		},
+		web: {
+			single: pair(
+				"chat.toolSummary.webFetchInProgress",
+				"chat.toolSummary.webFetchCompleted",
+			),
+			multiple: aggregate(
+				"chat.toolSummary.linksCompleted",
+				"chat.toolSummary.linksInProgress",
+			),
+		},
+		edit: {
+			create: pair(
+				"chat.toolSummary.createInProgress",
+				"chat.toolSummary.createCompleted",
+			),
+			delete: pair(
+				"chat.toolSummary.deleteInProgress",
+				"chat.toolSummary.deleteCompleted",
+			),
+			update: pair(
+				"chat.toolSummary.editInProgress",
+				"chat.toolSummary.editCompleted",
+			),
+			files: aggregate(
+				"chat.toolSummary.editedFilesCompleted",
+				"chat.toolSummary.editedFilesInProgress",
+			),
+			deletedDetail: (path) => t("chat.toolSummary.deletedDetail", { path }),
+			applyPatch: pair(
+				"chat.toolSummary.applyPatchInProgress",
+				"chat.toolSummary.applyPatchCompleted",
+			),
+		},
+		editor: {
+			create: pair(
+				"chat.toolSummary.createInProgress",
+				"chat.toolSummary.createCompleted",
+			),
+			insert: pair(
+				"chat.toolSummary.insertInProgress",
+				"chat.toolSummary.insertCompleted",
+			),
+			edit: pair(
+				"chat.toolSummary.editInProgress",
+				"chat.toolSummary.editCompleted",
+			),
+		},
+		spawn: pair(
+			"chat.toolSummary.spawnInProgress",
+			"chat.toolSummary.spawnCompleted",
+		),
+		skill: pair(
+			"chat.toolSummary.skillInProgress",
+			"chat.toolSummary.skillCompleted",
+		),
+		question: {
+			asking: (question) => t("chat.toolSummary.questionAsking", { question }),
+			asked: (question) => t("chat.toolSummary.questionAsked", { question }),
+		},
+	};
+}
+
+export function buildToolPresentation(
+	message: ChatMessage,
+	labels?: ToolSummaryLabels,
+): ToolPresentation {
+	const { payload, toolName, inProgress } = parseToolMessage(message);
+	const summary = buildToolSummary(
+		{
+			toolName,
+			input: payload?.input,
+			result: payload?.result,
+			isError: Boolean(payload?.isError),
+			inProgress,
+		},
+		labels ? { labels } : undefined,
+	);
 	return { message, payload, toolName, inProgress, summary };
 }
 
