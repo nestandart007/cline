@@ -1,5 +1,22 @@
 # Changelog
 
+## [4.1.30-fork.1] - 2026-12-26
+
+First fork integration release: completed work branches merged into `main` (upstream v4.1.30 + AI-development disclaimer).
+
+### Added
+
+- UI localization with an English/Russian language picker in settings (desktop app views plus vscode settings screens); SDK shared components accept localized labels (thinking block, tool rows, context window meter, prompt queue).
+- Prompt queue: queued messages can be edited or removed, and a queued message can be sent ahead of the queue ("steer") so it reaches the running task without waiting for its turn.
+
+### Changed
+
+- Workspace/project chat improvements merged from the features branch: wider welcome dropdown panels so folder paths fit, sidebar session organization tweaks.
+
+### Fixed
+
+- Deleting a subagent session no longer wipes the root session history.
+
 ## [4.1.30]
 
 ### Fixed
