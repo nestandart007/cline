@@ -167,7 +167,7 @@ const HicapModelPicker: React.FC<HicapModelPickerProps> = ({ isPopup, currentMod
 		<div className="w-full">
 			<div className="flex flex-col">
 				<label htmlFor="model-search">
-					<span className="font-medium">Model ID</span>
+					<span className="font-medium">{t("settings.providers.modelId")}</span>
 				</label>
 
 				<div className="relative w-full" ref={dropdownRef}>

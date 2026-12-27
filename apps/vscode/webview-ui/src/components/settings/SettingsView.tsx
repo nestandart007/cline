@@ -14,6 +14,7 @@ import {
 	Wrench,
 } from "lucide-react"
 import { useCallback, useEffect, useMemo, useState } from "react"
+import { useTranslation } from "react-i18next"
 import { useEvent } from "react-use"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { type ClineUser, useClineAuth } from "@/context/ClineAuthContext"
@@ -134,6 +135,7 @@ const renderSectionHeader = (tabId: string) => {
 }
 
 const SettingsView = ({ navigationRequest, onDone }: SettingsViewProps) => {
+	const { t } = useTranslation()
 	const initialTarget = resolveSettingsTarget(navigationRequest?.target)
 	// Memoize to avoid recreation
 	const TAB_CONTENT_MAP: Record<SettingsTabID, React.FC<any>> = useMemo(
@@ -260,7 +262,7 @@ const SettingsView = ({ navigationRequest, onDone }: SettingsViewProps) => {
 
 	return (
 		<Tab>
-			<ViewHeader environment={environment} onDone={onDone} title="Settings" />
+			<ViewHeader environment={environment} onDone={onDone} title={t("menu.settings")} />
 
 			<div className="flex flex-1 overflow-hidden">
 				<TabList

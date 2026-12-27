@@ -261,7 +261,7 @@ const RequestyModelPicker: React.FC<RequestyModelPickerProps> = ({ isPopup, base
 					{showReasoningEffort && (
 						<ReasoningEffortSelector
 							currentMode={currentMode}
-							description="Use None to disable extended thinking. Higher effort improves depth, but uses more tokens."
+							description={t("settings.providers.extendedThinkingDesc")}
 							onEffortChange={handleReasoningEffortChange}
 							value={reasoningEffort}
 						/>
