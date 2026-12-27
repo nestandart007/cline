@@ -62,6 +62,27 @@
 			"modelNameOrLink": "Model name or Hugging Face link",
 			"memoryNote": "Models loaded here stay in memory until you unload them."
 		},
+		"apiConfig": {
+			"modelSettingsAria": "Model settings for",
+			"local": "Local",
+			"cloud": "Cloud",
+			"planMode": "Plan Mode",
+			"actMode": "Act Mode",
+			"separateModels": "Use different models for Plan and Act modes",
+			"separateModelsHint": "Switching between Plan and Act mode will persist the API and model used in the previous mode. This may be helpful e.g. when using a strong reasoning model to architect a plan for a cheaper coding model to act on.",
+			"cloudIntro": "Cloud tasks run in an isolated sandbox on a Cline model. Usage-Billing models use Cline credits{{clinePassClause}} and ClineFree models are free with limited usage. This model is separate from your local Plan and Act models.",
+			"cloudIntroClinePassClause": ", ClinePass models use your subscription,",
+			"runningModelPrefix": "The current cloud task runs on",
+			"runningModelSuffix": ". A model change applies to the next cloud task.",
+			"clinePassNoticeBefore": "These models need a",
+			"clinePassNoticeAfter": "subscription, a low-cost monthly plan for the latest open-weights models.",
+			"subscribe": "Subscribe"
+		},
+		"clinePassHint": {
+			"description": " — a low-cost subscription for the latest open-weights models.",
+			"tryIt": "Try it",
+			"dismissAria": "Dismiss ClinePass hint"
+		},
 		"general": {
 			"telemetryTooltip": "This setting is managed by your organization's remote configuration",
 			"telemetryCheckbox": "Allow error and usage reporting",
