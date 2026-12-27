@@ -498,6 +498,20 @@
 		"remoteConfig": {
 			"updateFailed": "Failed to update managed configuration",
 			"loadFailed": "Failed to load managed configuration"
+		},
+		"validate": {
+			"apiKeyOrProvider": "You must provide a valid API key or choose a different provider.",
+			"bedrockRegion": "You must choose a region to use with AWS Bedrock.",
+			"apiKey": "You must provide a valid API key",
+			"authUrl": "You must provide a valid Auth URL or choose a different provider.",
+			"baseUrlKey": "You must provide a valid Base URL key or choose a different provider.",
+			"baseUrl": "You must provide a valid Base URL or choose a different provider.",
+			"baseModelId": "You must provide a valid base URL, API key, and model ID.",
+			"clientId": "You must provide a valid Client Id or choose a different provider.",
+			"clientSecret": "You must provide a valid Client Secret or choose a different provider.",
+			"gcp": "You must provide a valid Google Cloud Project ID and Region.",
+			"modelId": "You must provide a valid model ID.",
+			"modelSelector": "You must provide a valid model selector."
 		}
 	},
 	"welcome": {
