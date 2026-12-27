@@ -109,6 +109,7 @@
 		"terminal": {
 			"executionMode": "Режим выполнения терминала",
 			"backgroundExecOption": "Фоновое выполнение",
+			"vsCodeTerminalOption": "Терминал VS Code",
 			"executionModeDescription": "Выберите, будет ли Cline выполнять команды в терминале VS Code или в фоновом процессе.",
 			"shellIntegrationTimeout": "Тайм-аут интеграции оболочки (секунды)",
 			"timeoutPlaceholder": "Введите тайм-аут в секундах",
@@ -238,6 +239,7 @@
 			"selectModel": "Выберите модель...",
 			"useCustomModelId": "Использовать свой ID модели…",
 			"loadingModels": "Загрузка моделей…",
+			"noModelsFound": "Модели не найдены",
 			"modelListStale": "Список моделей может быть устаревшим для текущей конфигурации провайдера.",
 			"baseUrl": "Базовый URL",
 			"baseUrlOptional": "Базовый URL (необязательно)",

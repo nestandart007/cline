@@ -254,8 +254,8 @@ const VercelModelPicker: React.FC<VercelModelPickerProps> = ({ isPopup, currentM
 								<DropdownItem isSelected={false}>
 									<span style={{ color: "var(--vscode-descriptionForeground)" }}>
 										{Object.keys(vercelAiGatewayModels).length === 0
-											? "Loading models..."
-											: "No models found"}
+											? t("settings.providers.loadingModels")
+											: t("settings.providers.noModelsFound")}
 									</span>
 								</DropdownItem>
 							)}

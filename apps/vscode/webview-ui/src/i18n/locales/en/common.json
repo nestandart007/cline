@@ -109,6 +109,7 @@
 		"terminal": {
 			"executionMode": "Terminal Execution Mode",
 			"backgroundExecOption": "Background Exec",
+			"vsCodeTerminalOption": "VS Code Terminal",
 			"executionModeDescription": "Choose whether Cline runs commands in the VS Code terminal or a background process.",
 			"shellIntegrationTimeout": "Shell integration timeout (seconds)",
 			"timeoutPlaceholder": "Enter timeout in seconds",
@@ -238,6 +239,7 @@
 			"selectModel": "Select a model...",
 			"useCustomModelId": "Use custom model ID\u2026",
 			"loadingModels": "Loading models\u2026",
+			"noModelsFound": "No models found",
 			"modelListStale": "Model list may be stale for the current provider configuration.",
 			"baseUrl": "Base URL",
 			"baseUrlOptional": "Base URL (optional)",

@@ -104,7 +104,7 @@ const TerminalSettingsSection: React.FC<TerminalSettingsSectionProps> = ({ rende
 								id="terminal-execution-mode"
 								onChange={(event) => handleExecutionModeChange(event as Event)}
 								value={executionMode}>
-								<VSCodeOption value="vscodeTerminal">VS Code Terminal</VSCodeOption>
+								<VSCodeOption value="vscodeTerminal">{t("settings.terminal.vsCodeTerminalOption")}</VSCodeOption>
 								<VSCodeOption value="backgroundExec">{t("settings.terminal.backgroundExecOption")}</VSCodeOption>
 							</VSCodeDropdown>
 							<p className="text-xs text-[var(--vscode-descriptionForeground)] mt-1">
