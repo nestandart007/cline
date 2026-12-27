@@ -12,6 +12,15 @@
 			"telemetryTooltip": "This setting is managed by your organization's remote configuration",
 			"telemetryCheckbox": "Allow error and usage reporting",
 			"telemetryDescription": "Help improve Cline by sending usage data and error reports. Reports don't include your code or prompts, except for requests to the Cline and ClinePass providers. See our <0>telemetry overview</0> and <1>privacy policy</1> for more details."
+		},
+		"openRouter": {
+			"loading": "Loading...",
+			"balanceTitle": "Remaining balance: {{balance}}\nLimit: {{limit}}\nUsage: {{usage}}",
+			"balance": "Balance: {{balance}}",
+			"enterApiKey": "Enter API Key...",
+			"apiKeyLabel": "OpenRouter API Key",
+			"getKey": "Get OpenRouter API Key",
+			"storedLocally": "This key is stored locally and only used to make API requests from this extension."
 		}
 	},
 	"welcome": {
@@ -632,5 +641,8 @@
 		"waitingMinutes": "Waiting for {{minutes}}m {{seconds}}s...",
 		"waitingSeconds": "Waiting for {{seconds}}s...",
 		"clickToOpenInBrowser": "Click to open in browser"
+	},
+	"ui": {
+		"dialogClose": "Close"
 	}
 }
