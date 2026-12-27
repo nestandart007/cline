@@ -827,7 +827,10 @@
 			"problems": "Problems",
 			"terminal": "Terminal",
 			"pasteUrl": "Paste URL to fetch contents",
-			"noResultsFound": "No results found"
+			"noResultsFound": "No results found",
+			"gitCommits": "Git Commits",
+			"addFile": "Add File",
+			"addFolder": "Add Folder"
 		},
 		"hooks": {
 			"label": "Hook:",
@@ -902,6 +905,21 @@
 			"newTask": "Cline wants to start a new task:",
 			"condenseConversation": "Cline wants to condense your conversation:",
 			"githubIssue": "Cline wants to create a Github issue:"
+		},
+		"chatTextArea": {
+			"dimensionError": "Image dimensions exceed 7500px",
+			"unsupportedFiles": "Files other than images are currently disabled",
+			"addContext": "Add Context",
+			"addFilesImages": "Add Files & Images"
+		},
+		"commandOutput": {
+			"approvalWarning": "The model has determined this command requires explicit approval."
+		},
+		"slashCommand": {
+			"noMatching": "No matching commands found"
+		},
+		"subagent": {
+			"statusUnavailable": "Subagent status update unavailable."
 		}
 	},
 	"history": {

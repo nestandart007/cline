@@ -827,7 +827,10 @@
 			"problems": "Ошибки",
 			"terminal": "Терминал",
 			"pasteUrl": "Вставить URL для загрузки содержимого",
-			"noResultsFound": "Ничего не найдено"
+			"noResultsFound": "Ничего не найдено",
+			"gitCommits": "Git-коммиты",
+			"addFile": "Добавить файл",
+			"addFolder": "Добавить папку"
 		},
 		"hooks": {
 			"label": "Хук:",
@@ -902,6 +905,21 @@
 			"newTask": "Cline хочет начать новую задачу:",
 			"condenseConversation": "Cline хочет сжать ваш диалог:",
 			"githubIssue": "Cline хочет создать issue на Github:"
+		},
+		"chatTextArea": {
+			"dimensionError": "Размеры изображения превышают 7500px",
+			"unsupportedFiles": "Файлы, отличные от изображений, сейчас отключены",
+			"addContext": "Добавить контекст",
+			"addFilesImages": "Добавить файлы и изображения"
+		},
+		"commandOutput": {
+			"approvalWarning": "Модель определила, что эта команда требует явного одобрения."
+		},
+		"slashCommand": {
+			"noMatching": "Подходящие команды не найдены"
+		},
+		"subagent": {
+			"statusUnavailable": "Обновление статуса субагента недоступно."
 		}
 	},
 	"history": {

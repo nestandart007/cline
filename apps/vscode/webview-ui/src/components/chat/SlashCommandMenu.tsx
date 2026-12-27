@@ -1,5 +1,6 @@
 import type { McpServer } from "@shared/mcp"
 import React, { useCallback, useEffect, useRef } from "react"
+import { useTranslation } from "react-i18next"
 import ScreenReaderAnnounce from "@/components/common/ScreenReaderAnnounce"
 import { useMenuAnnouncement } from "@/hooks/useMenuAnnouncement"
 import type { SlashCommand } from "@/utils/slash-commands"
@@ -31,6 +32,7 @@ const SlashCommandMenu: React.FC<SlashCommandMenuProps> = ({
 	mcpServers = [],
 }) => {
 	const menuRef = useRef<HTMLDivElement>(null)
+	const { t } = useTranslation()
 
 	// Filter commands based on query
 	const filteredCommands = getMatchingSlashCommands(
@@ -149,7 +151,9 @@ const SlashCommandMenu: React.FC<SlashCommandMenuProps> = ({
 					</>
 				) : (
 					<div aria-selected="false" className="py-2 px-3 cursor-default flex flex-col" role="option">
-						<div className="text-[0.85em] text-(--vscode-descriptionForeground)">No matching commands found</div>
+						<div className="text-[0.85em] text-(--vscode-descriptionForeground)">
+							{t("chat.slashCommand.noMatching")}
+						</div>
 					</div>
 				)}
 			</div>

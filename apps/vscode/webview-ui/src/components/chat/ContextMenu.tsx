@@ -104,29 +104,34 @@ const ContextMenu: React.FC<ContextMenuProps> = ({
 	}
 
 	// Get accessible label for an option (used for screen readers and aria-label)
-	const getOptionLabel = useCallback((option: ContextMenuQueryItem): string => {
-		// Check simple labels first
-		const simpleLabel = SIMPLE_OPTION_LABELS[option.type]
-		if (simpleLabel) {
-			return simpleLabel
-		}
+	const getOptionLabel = useCallback(
+		(option: ContextMenuQueryItem): string => {
+			// Check simple labels first
+			const simpleLabel = SIMPLE_OPTION_LABELS[option.type]
+			if (simpleLabel) {
+				return simpleLabel
+			}
 
-		switch (option.type) {
-			case ContextMenuOptionType.Git:
-				if (option.value) {
-					return `${option.label}${option.description ? `, ${option.description}` : ""}`
-				}
-				return "Git Commits"
-			case ContextMenuOptionType.File:
-			case ContextMenuOptionType.Folder:
-				if (option.value) {
-					return option.label || option.value
-				}
-				return `Add ${option.type === ContextMenuOptionType.File ? "File" : "Folder"}`
-			default:
-				return option.label || option.value || ""
-		}
-	}, [])
+			switch (option.type) {
+				case ContextMenuOptionType.Git:
+					if (option.value) {
+						return `${option.label}${option.description ? `, ${option.description}` : ""}`
+					}
+					return t("chat.contextMenu.gitCommits")
+				case ContextMenuOptionType.File:
+				case ContextMenuOptionType.Folder:
+					if (option.value) {
+						return option.label || option.value
+					}
+					return option.type === ContextMenuOptionType.File
+						? t("chat.contextMenu.addFile")
+						: t("chat.contextMenu.addFolder")
+				default:
+					return option.label || option.value || ""
+			}
+		},
+		[t],
+	)
 
 	const renderOptionContent = (option: ContextMenuQueryItem) => {
 		// Handle simple label types
@@ -158,7 +163,7 @@ const ContextMenu: React.FC<ContextMenuProps> = ({
 						</div>
 					)
 				}
-				return <span>Git Commits</span>
+				return <span>{t("chat.contextMenu.gitCommits")}</span>
 			case ContextMenuOptionType.File:
 			case ContextMenuOptionType.Folder:
 				if (option.value) {
