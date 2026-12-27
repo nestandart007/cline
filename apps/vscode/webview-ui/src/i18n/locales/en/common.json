@@ -849,7 +849,9 @@
 			"resetChat": "Reset Chat",
 			"noCheckpointPart1": "No checkpoint is available for this message. Enable Checkpoints in ",
 			"settingsLink": "Settings",
-			"noCheckpointPart2": " to create checkpoints for future messages."
+			"noCheckpointPart2": " to create checkpoints for future messages.",
+			"editRegenerate": "Edit and regenerate from here",
+			"rewindKeepEdits": "Rewind conversation, keep current code edits"
 		},
 		"welcome": {
 			"tryClinePass": "Try ClinePass",
@@ -878,6 +880,28 @@
 		"browserSession": {
 			"consoleLogs": "Console Logs",
 			"noNewLogs": "(No new logs)"
+		},
+		"rowHeaders": {
+			"error": "Error",
+			"havingTrouble": "Cline is having trouble...",
+			"executeCommand": "Cline wants to execute this command:",
+			"mcpWantsTool": "Cline wants to use a tool on the ",
+			"mcpWantsResource": "Cline wants to access a resource on the ",
+			"mcpServerSuffix": " MCP server:",
+			"question": "Cline has a question:",
+			"conditionalRules": "Conditional rules applied:",
+			"deleteFile": "Cline wants to delete this file:",
+			"createFile": "Cline wants to create a new file:",
+			"readFile": "Cline wants to read this file:",
+			"outsideWorkspace": "This file is outside of your workspace",
+			"condensing": "Cline is condensing the conversation:",
+			"collapseSummary": "Collapse summary",
+			"expandSummary": "Expand summary",
+			"skillLoaded": "Cline loaded the skill:",
+			"mcpNotification": "MCP Notification: ",
+			"newTask": "Cline wants to start a new task:",
+			"condenseConversation": "Cline wants to condense your conversation:",
+			"githubIssue": "Cline wants to create a Github issue:"
 		}
 	},
 	"history": {

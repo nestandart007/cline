@@ -182,7 +182,7 @@ const UserMessage: React.FC<UserMessageProps> = ({ text, images, files, messageT
 			title={messageTs && !isEditing ? "Edit and regenerate from here" : undefined}>
 			{messageTs && !isEditing && (
 				<Tooltip>
-					<TooltipContent side="left">Edit and regenerate from here</TooltipContent>
+					<TooltipContent side="left">{t("chat.userMessage.editRegenerate")}</TooltipContent>
 					<TooltipTrigger asChild>
 						<button
 							aria-label="Edit and regenerate from this message"
@@ -225,7 +225,7 @@ const UserMessage: React.FC<UserMessageProps> = ({ text, images, files, messageT
 						</button>
 						<div className="flex items-center gap-1.5">
 							<Tooltip>
-								<TooltipContent side="top">Rewind conversation, keep current code edits</TooltipContent>
+								<TooltipContent side="top">{t("chat.userMessage.rewindKeepEdits")}</TooltipContent>
 								<TooltipTrigger asChild>
 									<span className="inline-flex shrink-0">
 										<button

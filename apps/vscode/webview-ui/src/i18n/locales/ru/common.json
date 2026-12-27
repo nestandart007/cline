@@ -849,7 +849,9 @@
 			"resetChat": "Сбросить чат",
 			"noCheckpointPart1": "Для этого сообщения нет контрольной точки. Включите контрольные точки в ",
 			"settingsLink": "настройках",
-			"noCheckpointPart2": ", чтобы создавать контрольные точки для будущих сообщений."
+			"noCheckpointPart2": ", чтобы создавать контрольные точки для будущих сообщений.",
+			"editRegenerate": "Редактировать и сгенерировать заново отсюда",
+			"rewindKeepEdits": "Откатить диалог, сохранив текущие правки кода"
 		},
 		"welcome": {
 			"tryClinePass": "Попробуйте ClinePass",
@@ -878,6 +880,28 @@
 		"browserSession": {
 			"consoleLogs": "Логи консоли",
 			"noNewLogs": "(Новых логов нет)"
+		},
+		"rowHeaders": {
+			"error": "Ошибка",
+			"havingTrouble": "У Cline возникли проблемы...",
+			"executeCommand": "Cline хочет выполнить эту команду:",
+			"mcpWantsTool": "Cline хочет использовать инструмент на ",
+			"mcpWantsResource": "Cline хочет получить доступ к ресурсу ",
+			"mcpServerSuffix": " MCP-сервере:",
+			"question": "У Cline есть вопрос:",
+			"conditionalRules": "Применены условные правила:",
+			"deleteFile": "Cline хочет удалить этот файл:",
+			"createFile": "Cline хочет создать новый файл:",
+			"readFile": "Cline хочет прочитать этот файл:",
+			"outsideWorkspace": "Этот файл находится вне вашей рабочей области",
+			"condensing": "Cline сжимает диалог:",
+			"collapseSummary": "Свернуть сводку",
+			"expandSummary": "Развернуть сводку",
+			"skillLoaded": "Cline загрузил навык:",
+			"mcpNotification": "Уведомление MCP: ",
+			"newTask": "Cline хочет начать новую задачу:",
+			"condenseConversation": "Cline хочет сжать ваш диалог:",
+			"githubIssue": "Cline хочет создать issue на Github:"
 		}
 	},
 	"history": {
