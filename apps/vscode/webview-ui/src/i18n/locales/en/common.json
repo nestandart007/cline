@@ -204,7 +204,13 @@
 			"adaptiveThinkingDesc": "Use None to disable adaptive thinking. Higher effort increases response detail and token usage.",
 			"autoFetchNotice": "The extension automatically fetches the latest Cline model list.",
 			"clinePassIncluded": "Included with ClinePass",
-			"clineCloudFree": "Free in the cloud with limited usage"
+			"clineCloudFree": "Free in the cloud with limited usage",
+			"freeModel": "Free model",
+			"recommendedModel": "Recommended model"
+		},
+		"reasoningEffort": {
+			"label": "Reasoning Effort",
+			"defaultDescription": "Higher effort improves depth, but uses more tokens."
 		},
 		"general": {
 			"telemetryTooltip": "This setting is managed by your organization's remote configuration",

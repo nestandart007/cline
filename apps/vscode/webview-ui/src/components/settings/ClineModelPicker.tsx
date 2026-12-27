@@ -15,6 +15,7 @@ import { useExtensionState } from "@/context/ExtensionStateContext"
 import { useDynamicProviderSelection } from "@/hooks/useDynamicProviderSelection"
 import { useProviderConfig } from "@/hooks/useProviderConfig"
 import { useProviderModels } from "@/hooks/useProviderModels"
+import i18n from "@/i18n"
 import { ModelsServiceClient, StateServiceClient } from "@/services/grpc-client"
 import { highlight } from "../history/HistoryView"
 import { ModelInfoView } from "./common/ModelInfoView"
@@ -85,7 +86,9 @@ function normalizeModelId(modelId: string): string {
 function toFeaturedModelCardEntry(
 	model: Pick<ClineRecommendedModel, "id" | "name" | "description" | "tags">,
 	fallbackLabel: string,
-	fallbackDescription = fallbackLabel === "FREE" ? "Free model" : "Recommended model",
+	fallbackDescription = fallbackLabel === "FREE"
+		? i18n.t("settings.modelPicker.freeModel")
+		: i18n.t("settings.modelPicker.recommendedModel"),
 ): FeaturedModelCardEntry | null {
 	if (!model.id) {
 		return null

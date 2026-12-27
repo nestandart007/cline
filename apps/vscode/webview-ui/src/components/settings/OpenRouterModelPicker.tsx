@@ -336,10 +336,10 @@ const OpenRouterModelPicker: React.FC<OpenRouterModelPickerProps> = ({ isPopup, 
 							currentMode={currentMode}
 							description={
 								showAdaptiveThinkingEffort
-									? "Use None to disable adaptive thinking. Higher effort increases response detail and token usage."
-									: "Use None to disable extended thinking. Higher effort improves depth, but uses more tokens."
+									? t("settings.modelPicker.adaptiveThinkingDesc")
+									: t("settings.providers.extendedThinkingDesc")
 							}
-							label={showAdaptiveThinkingEffort ? "Adaptive Thinking" : undefined}
+							label={showAdaptiveThinkingEffort ? t("settings.modelPicker.adaptiveThinking") : undefined}
 							onEffortChange={handleReasoningEffortChange}
 							value={reasoningEffort}
 						/>
