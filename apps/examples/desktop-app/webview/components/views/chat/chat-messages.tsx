@@ -25,6 +25,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { useFeatureFlags } from "@/hooks/use-feature-flags";
 import { toast } from "@/hooks/use-toast";
+import { localizeBackendMessage } from "@/lib/backend-message";
 import type {
 	ChatMessage,
 	ChatMessageImage,
@@ -454,7 +455,7 @@ function ChatMessagesImpl({
 			} catch (err) {
 				const message =
 					err instanceof Error
-						? err.message
+						? localizeBackendMessage(err.message)
 						: t("chat.chatMessages.couldNotRestoreCheckpoint");
 				setCheckpointErrors((prev) => ({ ...prev, [messageId]: message }));
 			} finally {
@@ -490,7 +491,7 @@ function ChatMessagesImpl({
 			} catch (err) {
 				const message =
 					err instanceof Error
-						? err.message
+						? localizeBackendMessage(err.message)
 						: t("chat.chatMessages.couldNotRestartFromMessage");
 				setEditErrors((prev) => ({ ...prev, [messageId]: message }));
 			} finally {

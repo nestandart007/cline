@@ -1614,6 +1614,10 @@
 			"copyFailedDescription": "The message could not be copied to the clipboard.",
 			"couldNotRestoreCheckpoint": "Could not restore checkpoint.",
 			"couldNotRestartFromMessage": "Could not restart from this message.",
+			"noActiveSessionToRestore": "No active session to restore",
+			"waitBeforeUndo": "Wait for the current turn to finish before undoing",
+			"noActiveSessionToFork": "No active session to fork.",
+			"waitBeforeFork": "Wait for the current turn to finish before forking.",
 			"couldNotForkSession": "Could not fork session.",
 			"thinking": "Thinking...",
 			"switchingSession": "Switching session...",
@@ -2247,6 +2251,14 @@
 		"failed": "The run failed",
 		"failedWithDetail": "The run failed: {{detail}}",
 		"failedNoResponse": "The run failed before a response was produced."
+	},
+	"backendErrors": {
+		"workspaceRestoreBusy": "Wait for all turns in this workspace to finish before restoring it",
+		"workspaceRestoreSend": "Cannot send a prompt while the session workspace is being restored",
+		"compactWhileRunning": "Cannot compact while a response is in progress. Try again once the current turn finishes.",
+		"noMessagesToCompact": "No messages to compact.",
+		"compactionInProgress": "Compaction is in progress. Stop it before sending another message.",
+		"providerSwitchInProgress": "A provider switch is already in progress"
 	},
 	"sessionCommandBar": {
 		"dialogDescription": "Search messages across all Cline sessions",
