@@ -1,6 +1,7 @@
 import { CLINE_PROVIDER_REMOVED_GUIDANCE } from "@shared/cline-provider-stage"
 import type { ClineMessage } from "@shared/ExtensionMessage"
 import { memo } from "react"
+import { useTranslation } from "react-i18next"
 import { ClineAuthStatus } from "@/components/account/ClineAuthStatus"
 import ClineFreeModelLimitError from "@/components/chat/ClineFreeModelLimitError"
 import ClineFreePromotionEndedError from "@/components/chat/ClineFreePromotionEndedError"
@@ -28,6 +29,7 @@ const ErrorRow = memo((props: ErrorRowProps) => {
 	const { message, errorType, apiRequestFailedMessage, apiReqStreamingFailedMessage, retryFailedRequest } = props
 	const { clineUser } = useClineAuth()
 	const { navigateToSettings } = useExtensionState()
+	const { t } = useTranslation()
 	const rawApiError = apiRequestFailedMessage || apiReqStreamingFailedMessage
 
 	const { isLoginLoading, authStatusMessage, handleSignIn } = useClineSignIn()
@@ -108,7 +110,11 @@ const ErrorRow = memo((props: ErrorRowProps) => {
 						return (
 							<p className="m-0 whitespace-pre-wrap text-error wrap-anywhere">
 								{errorMessage}
-								{requestId && <div>Request ID: {requestId}</div>}
+								{requestId && (
+									<div>
+										{t("chat.error.requestId")} {requestId}
+									</div>
+								)}
 							</p>
 						)
 					}
@@ -160,7 +166,11 @@ const ErrorRow = memo((props: ErrorRowProps) => {
 								{providerId && <span className="uppercase">[{providerId}] </span>}
 								{errorCode && <span>{errorCode}</span>}
 								{errorMessage}
-								{requestId && <div>Request ID: {requestId}</div>}
+								{requestId && (
+									<div>
+										{t("chat.error.requestId")} {requestId}
+									</div>
+								)}
 							</header>
 
 							{notFoundGuidance && <div>{notFoundGuidance}</div>}
@@ -168,11 +178,11 @@ const ErrorRow = memo((props: ErrorRowProps) => {
 							{/* Windows Powershell Issue */}
 							{errorMessage?.toLowerCase()?.includes("powershell") && (
 								<div>
-									It seems like you're having Windows PowerShell issues, please see this{" "}
+									{t("chat.error.powershellHint")}{" "}
 									<a
 										className="underline text-inherit"
 										href="https://github.com/cline/cline/wiki/TroubleShooting-%E2%80%90-%22PowerShell-is-not-recognized-as-an-internal-or-external-command%22">
-										troubleshooting guide
+										{t("chat.error.troubleshootingGuide")}
 									</a>
 									.
 								</div>
@@ -190,7 +200,7 @@ const ErrorRow = memo((props: ErrorRowProps) => {
 						<div className="flex flex-col items-start gap-2 rounded-sm bg-quote p-2">
 							<p className="m-0 wrap-anywhere">{message.text}</p>
 							<Button onClick={() => navigateToSettings("api-config")} size="sm" variant="secondary">
-								Open settings
+								{t("chat.error.openSettings")}
 							</Button>
 						</div>
 					)
@@ -202,7 +212,7 @@ const ErrorRow = memo((props: ErrorRowProps) => {
 			case "diff_error":
 				return (
 					<div className="flex flex-col p-2 rounded text-xs opacity-80 bg-quote text-foreground">
-						<div>The model used search patterns that don't match anything in the file. Retrying...</div>
+						<div>{t("chat.error.searchRetry")}</div>
 					</div>
 				)
 
@@ -210,8 +220,9 @@ const ErrorRow = memo((props: ErrorRowProps) => {
 				return (
 					<div className="flex flex-col p-2 rounded text-xs opacity-80 bg-quote text-foreground">
 						<div>
-							Cline tried to access <code>{message.text}</code> which is blocked by the <code>.clineignore</code>
-							file.
+							{t("chat.error.clineignorePart1")} <code>{message.text}</code> {t("chat.error.clineignorePart2")}{" "}
+							<code>.clineignore</code>
+							{t("chat.error.clineignoreFilePart")}
 						</div>
 					</div>
 				)

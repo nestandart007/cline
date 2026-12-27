@@ -882,7 +882,9 @@
 		},
 		"browserSession": {
 			"consoleLogs": "Console Logs",
-			"noNewLogs": "(No new logs)"
+			"noNewLogs": "(No new logs)",
+			"sessionStarted": "Browser Session Started",
+			"browseAction": "Browse Action: "
 		},
 		"rowHeaders": {
 			"error": "Error",
@@ -957,6 +959,16 @@
 			"chooseAnotherProvider": "Choose another provider to continue.",
 			"openSettings": "Open settings",
 			"retryRequest": "Retry Request"
+		},
+		"error": {
+			"requestId": "Request ID:",
+			"powershellHint": "It seems like you're having Windows PowerShell issues, please see this",
+			"troubleshootingGuide": "troubleshooting guide",
+			"openSettings": "Open settings",
+			"searchRetry": "The model used search patterns that don't match anything in the file. Retrying...",
+			"clineignorePart1": "Cline tried to access",
+			"clineignorePart2": "which is blocked by the",
+			"clineignoreFilePart": "file."
 		}
 	},
 	"history": {

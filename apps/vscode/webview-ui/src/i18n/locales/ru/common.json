@@ -882,7 +882,9 @@
 		},
 		"browserSession": {
 			"consoleLogs": "Логи консоли",
-			"noNewLogs": "(Новых логов нет)"
+			"noNewLogs": "(Новых логов нет)",
+			"sessionStarted": "Сессия браузера начата",
+			"browseAction": "Действие в браузере: "
 		},
 		"rowHeaders": {
 			"error": "Ошибка",
@@ -957,6 +959,16 @@
 			"chooseAnotherProvider": "Выберите другого провайдера, чтобы продолжить.",
 			"openSettings": "Открыть настройки",
 			"retryRequest": "Повторить запрос"
+		},
+		"error": {
+			"requestId": "ID запроса:",
+			"powershellHint": "Похоже, у вас проблемы с Windows PowerShell, см. это",
+			"troubleshootingGuide": "руководство по устранению",
+			"openSettings": "Открыть настройки",
+			"searchRetry": "Модель использовала шаблоны поиска, которые ничего не нашли в файле. Повторяю попытку...",
+			"clineignorePart1": "Cline пытался получить доступ к",
+			"clineignorePart2": "который заблокирован",
+			"clineignoreFilePart": "файлом."
 		}
 	},
 	"history": {
