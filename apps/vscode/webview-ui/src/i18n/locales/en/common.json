@@ -761,6 +761,18 @@
 			"noPaymentHistory": "No payment history"
 		}
 	},
+	"chat": {
+		"taskHeader": {
+			"compactTask": "Compact Task",
+			"copyText": "Copy Text",
+			"copy": "Copy",
+			"deleteTask": "Delete Task",
+			"deleteTaskWithSize": "Delete Task (size: {{size}})",
+			"newTaskTooltip": "Start a New Task",
+			"openHistoryTooltip": "Open Conversation History File",
+			"openHistoryAria": "Open Disk Conversation History"
+		}
+	},
 	"history": {
 		"recent": "Recent",
 		"viewAll": "View All",

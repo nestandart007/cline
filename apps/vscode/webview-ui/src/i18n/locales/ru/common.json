@@ -761,6 +761,18 @@
 			"noPaymentHistory": "Истории платежей нет"
 		}
 	},
+	"chat": {
+		"taskHeader": {
+			"compactTask": "Компактировать задачу",
+			"copyText": "Копировать текст",
+			"copy": "Копировать",
+			"deleteTask": "Удалить задачу",
+			"deleteTaskWithSize": "Удалить задачу (размер: {{size}})",
+			"newTaskTooltip": "Начать новую задачу",
+			"openHistoryTooltip": "Открыть файл истории диалога",
+			"openHistoryAria": "Открыть историю диалога на диске"
+		}
+	},
 	"history": {
 		"recent": "Недавние",
 		"viewAll": "Показать все",
