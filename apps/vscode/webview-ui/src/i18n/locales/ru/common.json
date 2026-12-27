@@ -38,6 +38,13 @@
 			"storedLocally": "Этот ключ хранится локально и используется только для отправки API-запросов из этого расширения.",
 			"adaptiveThinking": "Адаптивное мышление",
 			"extendedThinkingDesc": "Используйте None, чтобы отключить расширенное мышление. Более высокий уровень повышает глубину, но требует больше токенов.",
+			"adaptiveThinkingDesc": "Используйте None, чтобы отключить адаптивное мышление. Более высокий уровень повышает детализацию ответов и расход токенов.",
+			"custom": "Своя",
+			"loading": "Загрузка...",
+			"modelId": "ID модели",
+			"noteBody": "Cline использует сложные промпты, поэтому поведение может различаться между моделями. Менее производительные модели могут работать не так, как ожидается.",
+			"remoteConfigManaged": "Эта настройка управляется удалённой конфигурацией вашей организации",
+			"retry": "Повторить",
 			"aihubmix": {
 				"discountHelpText": "Запросите скидку 10% прямо сейчас!"
 			},
@@ -48,6 +55,33 @@
 			"askSage": {
 				"enterApiUrl": "Введите URL API AskSage...",
 				"apiUrlLabel": "URL API AskSage"
+			},
+			"bedrock": {
+				"authApiKey": "API-ключ",
+				"authProfile": "Профиль AWS",
+				"authCredentials": "Учётные данные AWS",
+				"profileNameLabel": "Имя профиля AWS",
+				"profileNamePlaceholder": "Введите имя профиля (профиль по умолчанию, если пусто)",
+				"apiKeyLabel": "API-ключ AWS Bedrock",
+				"enterApiKey": "Введите API-ключ Bedrock",
+				"accessKeyLabel": "Access Key AWS",
+				"enterAccessKey": "Введите Access Key...",
+				"secretKeyLabel": "Secret Key AWS",
+				"enterSecretKey": "Введите Secret Key...",
+				"sessionTokenLabel": "Токен сессии AWS",
+				"enterSessionToken": "Введите токен сессии...",
+				"searchRegion": "Поиск или ввод своего региона...",
+				"awsRegionLabel": "Регион AWS",
+				"clearSearch": "Очистить поиск",
+				"useVpcEndpoint": "Использовать собственный VPC endpoint",
+				"vpcEndpointPlaceholder": "Введите URL VPC endpoint (необязательно)",
+				"useCrossRegionInference": "Использовать кросс-региональный вывод",
+				"useGlobalInference": "Использовать глобальный профиль вывода",
+				"usePromptCache": "Использовать кэширование промптов",
+				"profileHelp": "Используются учётные данные профиля AWS из ~/.aws/credentials. Оставьте имя профиля пустым, чтобы использовать профиль по умолчанию. Эти учётные данные используются только локально для отправки API-запросов из этого расширения.",
+				"credentialsHelp": "Аутентификация выполняется путём ввода ключей выше или через стандартные провайдеры учётных данных AWS, например ~/.aws/credentials или переменные окружения. Эти учётные данные используются только локально для отправки API-запросов из этого расширения.",
+				"customModelHelp": "Выберите «Своя» при использовании Application Inference Profile в Bedrock. Укажите ARN Application Inference Profile в поле ID модели.",
+				"baseInferenceModel": "Базовая модель вывода"
 			},
 			"claudeCode": {
 				"defaultPathPlaceholder": "По умолчанию: claude",
@@ -68,6 +102,79 @@
 				"storedLocallyPricing": "Этот ключ хранится локально и используется только для отправки API-запросов из этого расширения. Мы не показываем цены здесь, потому что они зависят от настроек вашего провайдера Hugging Face и недоступны через их API единообразно.",
 				"getKeyHere": "Получить API-ключ здесь"
 			},
+			"litellm": {
+				"baseUrlPlaceholder": "По умолчанию: http://localhost:4000",
+				"apiKeyPlaceholder": "По умолчанию: noop",
+				"stale": "Список моделей может быть устаревшим для текущей конфигурации LiteLLM.",
+				"searchOrEnter": "Поиск или ввод своего ID модели...",
+				"refreshModels": "Обновить модели",
+				"thinkingBefore": "Расширенное мышление доступно для моделей, таких как Sonnet-4, o3-mini, Deepseek R1 и т.д. Подробнее о ",
+				"thinkingLink": "конфигурации режима мышления",
+				"unifiedBefore": "LiteLLM предоставляет единый интерфейс для доступа к моделям различных LLM-провайдеров. Подробности смотрите в ",
+				"quickstartGuide": "руководстве по быстрому старту",
+				"unifiedAfter": "."
+			},
+			"lmStudio": {
+				"apiKeyHelp": "Нужно только если на сервере LM Studio включена функция «Require Authentication». Хранится локально.",
+				"enterApiKey": "Введите API-ключ LM Studio...",
+				"baseUrlPlaceholder": "По умолчанию: http://localhost:1234",
+				"notEditable": "Нельзя изменить — значение возвращается подключённым эндпоинтом",
+				"contextWindow": "Контекстное окно",
+				"modelExample": "например, meta-llama-3.1-8b-instruct",
+				"helpBefore": "LM Studio позволяет запускать модели локально на вашем компьютере. Инструкции по началу работы смотрите в ",
+				"quickstartGuide": "руководстве по быстрому старту.",
+				"helpMiddle1": "Также нужно запустить ",
+				"localServer": "локальный сервер LM Studio",
+				"featureText": ", чтобы использовать его с этим расширением: ",
+				"helpAfter": "."
+			},
+			"modelPicker": {
+				"notInList": "(нет в текущем списке)",
+				"selectedNotInList": "Выбранная модель «{{modelId}}» отсутствует в текущем списке.",
+				"customModelIdLabel": "Свой ID модели",
+				"enterCustomModelId": "Введите свой ID модели",
+				"useCustomModel": "Использовать свою модель"
+			},
+			"moonshot": {
+				"entrypoint": "Точка входа Moonshot"
+			},
+			"oca": {
+				"baseUrlLabel": "Пользовательский базовый URL (необязательно)",
+				"connecting": "Подключение…",
+				"employeeCheckbox": "Я сотрудник Oracle",
+				"employmentAria": "Работа в Oracle",
+				"feedbackButton": "Оставить отзыв",
+				"feedbackPrompt": "Есть идея для Oracle Code Assist?",
+				"helpBefore": "Попросите вашего ИТ-администратора настроить Oracle Code Assist в качестве провайдера моделей. Сотрудники Oracle могут ознакомиться с ",
+				"logOut": "Выйти",
+				"quickstartGuide": "руководством по быстрому старту",
+				"refreshError": "Не удалось обновить список моделей. Проверьте сессию или сеть.",
+				"signInAgain": "Войти снова",
+				"signInButton": "Войти через Oracle Code Assist",
+				"signedIn": "Выполнен вход",
+				"unknownUser": "Неизвестный пользователь"
+			},
+			"ollama": {
+				"baseUrlPlaceholder": "По умолчанию: http://localhost:11434",
+				"apiKeyHelp": "Необязательный API-ключ для аутентифицируемых экземпляров Ollama или облачных сервисов. Оставьте пустым для локальных установок.",
+				"enterApiKey": "Введите API-ключ (необязательно)...",
+				"searchSelectModel": "Поиск и выбор модели...",
+				"exampleModel": "например, llama3.1",
+				"fetchError": "Не удалось получить список моделей с сервера Ollama. Убедитесь, что Ollama запущен и доступен, или введите ID модели вручную выше.",
+				"contextWindowPlaceholder": "По умолчанию: 32768",
+				"contextWindowLabel": "Контекстное окно модели",
+				"timeoutPlaceholder": "По умолчанию: 300000 (5 минут)",
+				"timeoutLabel": "Таймаут запроса (мс)",
+				"timeoutHelp": "Максимальное время ожидания ответа API в миллисекундах перед таймаутом.",
+				"beforeLink": "Ollama позволяет запускать модели локально на вашем компьютере. Инструкции по началу работы смотрите в ",
+				"quickstartGuide": "руководстве по быстрому старту."
+			},
+			"openAiCodex": {
+				"signedInTo": "Вы вошли в OpenAI Codex",
+				"signOut": "Выйти",
+				"helpText": "Войдите по подписке ChatGPT Plus или Pro, чтобы использовать модели GPT-5 без API-ключа.",
+				"signInButton": "Войти в OpenAI Codex"
+			},
 			"qwen": {
 				"apiLineLabel": "Линия API Alibaba",
 				"apiLineHelp": "Выберите подходящий интерфейс API в зависимости от вашего расположения. Если вы находитесь в Китае, выберите интерфейс China API. В противном случае выберите интерфейс International API."
@@ -87,10 +194,47 @@
 				"getApiKey": "Получить API-ключ Requesty",
 				"customBaseUrl": "Пользовательский базовый URL"
 			},
+			"sapAiCore": {
+				"authUrlLabel": "URL авторизации AI Core",
+				"authUrlPlaceholder": "Введите URL авторизации AI Core...",
+				"baseUrlLabel": "Базовый URL AI Core",
+				"baseUrlPlaceholder": "Введите базовый URL AI Core...",
+				"clientIdLabel": "Идентификатор клиента AI Core",
+				"clientIdPlaceholder": "Введите идентификатор клиента AI Core...",
+				"clientIdSet": "Идентификатор клиента задан. Чтобы изменить его, введите значение заново.",
+				"clientSecretLabel": "Секрет клиента AI Core",
+				"clientSecretPlaceholder": "Введите секрет клиента AI Core...",
+				"clientSecretSet": "Секрет клиента задан. Чтобы изменить его, введите значение заново.",
+				"configureCredentials": "Настройте учётные данные SAP AI Core, чтобы увидеть доступные модели.",
+				"credentialsHelp": "Эти учётные данные хранятся локально и используются только для выполнения API-запросов из этого расширения.",
+				"fetchError": "Не удалось получить модели. Проверьте конфигурацию.",
+				"helpLink": "Подробнее о доступе к API SAP AI Core можно узнать здесь.",
+				"noDeployments": "Не удалось получить модели из экземпляра сервиса SAP AI Core. Проверьте конфигурацию SAP AI Core или убедитесь, что ваши развертывания созданы и запущены в экземпляре сервиса",
+				"orchestrationDisabled": "Если отключено, предоставляется доступ только к развернутым моделям в вашем экземпляре сервиса AI Core.",
+				"orchestrationEnabled": "Если включено, предоставляется доступ ко всем доступным моделям без необходимости в отдельных развертываниях.",
+				"orchestrationMode": "Режим оркестрации",
+				"resourceGroupLabel": "Группа ресурсов AI Core",
+				"resourceGroupPlaceholder": "Введите группу ресурсов AI Core..."
+			},
 			"vercel": {
 				"apiKeyLabel": "API-ключ Vercel AI Gateway",
 				"getKeyBy": "Получить API-ключ Vercel AI Gateway можно,",
 				"signingUpHere": "зарегистрировавшись здесь."
+			},
+			"vertex": {
+				"contextWindowSize": "Размер контекстного окна",
+				"customModelHelp": "Настройте возможности пользовательской модели, если они отличаются от значений по умолчанию.",
+				"helpBefore": "Для использования Google Cloud Vertex AI вам нужно ",
+				"helpLink1": "1) создать аккаунт Google Cloud › включить API Vertex AI › включить нужные модели Claude,",
+				"helpLink2": "2) установить Google Cloud CLI › настроить Application Default Credentials.",
+				"maxOutputTokens": "Максимальное количество выходных токенов",
+				"mustBePositiveInteger": "{label} должно быть положительным целым числом.",
+				"projectIdLabel": "ID проекта Google Cloud",
+				"projectIdPlaceholder": "Введите ID проекта...",
+				"regionLabel": "Регион Google Cloud",
+				"selectRegion": "Выберите регион...",
+				"supportsImages": "Поддерживает изображения",
+				"supportsReasoning": "Поддерживает рассуждения"
 			},
 			"vsCodeLm": {
 				"languageModel": "Языковая модель",

@@ -38,6 +38,13 @@
 			"storedLocally": "This key is stored locally and only used to make API requests from this extension.",
 			"adaptiveThinking": "Adaptive Thinking",
 			"extendedThinkingDesc": "Use None to disable extended thinking. Higher effort improves depth, but uses more tokens.",
+			"adaptiveThinkingDesc": "Use None to disable adaptive thinking. Higher effort increases response detail and token usage.",
+			"custom": "Custom",
+			"loading": "Loading...",
+			"modelId": "Model ID",
+			"noteBody": "Cline uses complex prompts, so behavior can vary across models. Less capable models may not work as expected.",
+			"remoteConfigManaged": "This setting is managed by your organization's remote configuration",
+			"retry": "Retry",
 			"aihubmix": {
 				"discountHelpText": "Now request 10% discount!"
 			},
@@ -48,6 +55,33 @@
 			"askSage": {
 				"enterApiUrl": "Enter AskSage API URL...",
 				"apiUrlLabel": "AskSage API URL"
+			},
+			"bedrock": {
+				"authApiKey": "API Key",
+				"authProfile": "AWS Profile",
+				"authCredentials": "AWS Credentials",
+				"profileNameLabel": "AWS Profile Name",
+				"profileNamePlaceholder": "Enter profile name (default if empty)",
+				"apiKeyLabel": "AWS Bedrock Api Key",
+				"enterApiKey": "Enter Bedrock Api Key",
+				"accessKeyLabel": "AWS Access Key",
+				"enterAccessKey": "Enter Access Key...",
+				"secretKeyLabel": "AWS Secret Key",
+				"enterSecretKey": "Enter Secret Key...",
+				"sessionTokenLabel": "AWS Session Token",
+				"enterSessionToken": "Enter Session Token...",
+				"searchRegion": "Search or enter custom region...",
+				"awsRegionLabel": "AWS Region",
+				"clearSearch": "Clear search",
+				"useVpcEndpoint": "Use custom VPC endpoint",
+				"vpcEndpointPlaceholder": "Enter VPC Endpoint URL (optional)",
+				"useCrossRegionInference": "Use cross-region inference",
+				"useGlobalInference": "Use global inference profile",
+				"usePromptCache": "Use prompt caching",
+				"profileHelp": "Using AWS Profile credentials from ~/.aws/credentials. Leave profile name empty to use the default profile. These credentials are only used locally to make API requests from this extension.",
+				"credentialsHelp": "Authenticate by either providing the keys above or use the default AWS credential providers, i.e. ~/.aws/credentials or environment variables. These credentials are only used locally to make API requests from this extension.",
+				"customModelHelp": "Select \"Custom\" when using the Application Inference Profile in Bedrock. Enter the Application Inference Profile ARN in the Model ID field.",
+				"baseInferenceModel": "Base Inference Model"
 			},
 			"claudeCode": {
 				"defaultPathPlaceholder": "Default: claude",
@@ -68,6 +102,79 @@
 				"storedLocallyPricing": "This key is stored locally and only used to make API requests from this extension. We don't show pricing here because it depends on your Hugging Face provider settings and isn't consistently available via their API",
 				"getKeyHere": "Get your API key here"
 			},
+			"litellm": {
+				"baseUrlPlaceholder": "Default: http://localhost:4000",
+				"apiKeyPlaceholder": "Default: noop",
+				"stale": "Model list may be stale for the current LiteLLM configuration.",
+				"searchOrEnter": "Search or enter a custom model ID...",
+				"refreshModels": "Refresh models",
+				"thinkingBefore": "Extended thinking is available for models such as Sonnet-4, o3-mini, Deepseek R1, etc. More info on ",
+				"thinkingLink": "thinking mode configuration",
+				"unifiedBefore": "LiteLLM provides a unified interface to access various LLM providers' models. See their ",
+				"quickstartGuide": "quickstart guide",
+				"unifiedAfter": " for more information."
+			},
+			"lmStudio": {
+				"apiKeyHelp": "Only needed if LM Studio's server has 'Require Authentication' enabled. Stored locally.",
+				"enterApiKey": "Enter LM Studio API Key...",
+				"baseUrlPlaceholder": "Default: http://localhost:1234",
+				"notEditable": "Not editable - the value is returned by the connected endpoint",
+				"contextWindow": "Context Window",
+				"modelExample": "e.g. meta-llama-3.1-8b-instruct",
+				"helpBefore": "LM Studio allows you to run models locally on your computer. For instructions on how to get started, see their ",
+				"quickstartGuide": "quickstart guide.",
+				"helpMiddle1": "You will also need to start LM Studio's ",
+				"localServer": "local server",
+				"featureText": " feature with ",
+				"helpAfter": " to use it with this extension. "
+			},
+			"modelPicker": {
+				"notInList": "(not in current list)",
+				"selectedNotInList": "Selected model “{{modelId}}” is not in the current list.",
+				"customModelIdLabel": "Custom model ID",
+				"enterCustomModelId": "Enter custom model ID",
+				"useCustomModel": "Use custom model"
+			},
+			"moonshot": {
+				"entrypoint": "Moonshot Entrypoint"
+			},
+			"oca": {
+				"baseUrlLabel": "Custom Base URL (optional)",
+				"connecting": "Connecting…",
+				"employeeCheckbox": "I’m an Oracle Employee",
+				"employmentAria": "Oracle employment",
+				"feedbackButton": "Provide feedback",
+				"feedbackPrompt": "Have an idea for Oracle Code Assist?",
+				"helpBefore": "Please ask your IT administrator to set up Oracle Code Assist as a model provider. Oracle Employees, please see the ",
+				"logOut": "Log out",
+				"quickstartGuide": "quickstart guide",
+				"refreshError": "Failed to refresh models. Check your session or network.",
+				"signInAgain": "Sign in again",
+				"signInButton": "Sign in with Oracle Code Assist",
+				"signedIn": "Signed in",
+				"unknownUser": "Unknown User"
+			},
+			"ollama": {
+				"baseUrlPlaceholder": "Default: http://localhost:11434",
+				"apiKeyHelp": "Optional API key for authenticated Ollama instances or cloud services. Leave empty for local installations.",
+				"enterApiKey": "Enter API Key (optional)...",
+				"searchSelectModel": "Search and select a model...",
+				"exampleModel": "e.g. llama3.1",
+				"fetchError": "Unable to fetch models from Ollama server. Please ensure Ollama is running and accessible, or enter the model ID manually above.",
+				"contextWindowPlaceholder": "Default: 32768",
+				"contextWindowLabel": "Model Context Window",
+				"timeoutPlaceholder": "Default: 300000 (5 minutes)",
+				"timeoutLabel": "Request Timeout (ms)",
+				"timeoutHelp": "Maximum time in milliseconds to wait for API responses before timing out.",
+				"beforeLink": "Ollama allows you to run models locally on your computer. For instructions on how to get started, see their ",
+				"quickstartGuide": "quickstart guide."
+			},
+			"openAiCodex": {
+				"signedInTo": "Signed in to OpenAI Codex",
+				"signOut": "Sign Out",
+				"helpText": "Sign in with your ChatGPT Plus or Pro subscription to use GPT-5 models without an API key.",
+				"signInButton": "Sign in to OpenAI Codex"
+			},
 			"qwen": {
 				"apiLineLabel": "Alibaba API Line",
 				"apiLineHelp": "Please select the appropriate API interface based on your location. If you are in China, choose the China API interface. Otherwise, choose the International API interface."
@@ -87,10 +194,47 @@
 				"getApiKey": "Get Requesty API Key",
 				"customBaseUrl": "Custom base URL"
 			},
+			"sapAiCore": {
+				"authUrlLabel": "AI Core Auth URL",
+				"authUrlPlaceholder": "Enter AI Core Auth URL...",
+				"baseUrlLabel": "AI Core Base URL",
+				"baseUrlPlaceholder": "Enter AI Core Base URL...",
+				"clientIdLabel": "AI Core Client Id",
+				"clientIdPlaceholder": "Enter AI Core Client Id...",
+				"clientIdSet": "Client Id is set. To change it, please re-enter the value.",
+				"clientSecretLabel": "AI Core Client Secret",
+				"clientSecretPlaceholder": "Enter AI Core Client Secret...",
+				"clientSecretSet": "Client Secret is set. To change it, please re-enter the value.",
+				"configureCredentials": "Please configure your SAP AI Core credentials to see available models.",
+				"credentialsHelp": "These credentials are stored locally and only used to make API requests from this extension.",
+				"fetchError": "Failed to fetch models. Please check your configuration.",
+				"helpLink": "You can find more information about SAP AI Core API access here.",
+				"noDeployments": "Unable to fetch models from SAP AI Core service instance. Please check your SAP AI Core configuration or ensure your deployments are deployed and running in the service instance",
+				"orchestrationDisabled": "When disabled, provides access only to deployed models in your AI Core service instance.",
+				"orchestrationEnabled": "When enabled, provides access to all available models without requiring individual deployments.",
+				"orchestrationMode": "Orchestration Mode",
+				"resourceGroupLabel": "AI Core Resource Group",
+				"resourceGroupPlaceholder": "Enter AI Core Resource Group..."
+			},
 			"vercel": {
 				"apiKeyLabel": "Vercel AI Gateway API Key",
 				"getKeyBy": "You can get a Vercel AI Gateway API key by",
 				"signingUpHere": "signing up here."
+			},
+			"vertex": {
+				"contextWindowSize": "Context Window Size",
+				"customModelHelp": "Adjust the custom model's capabilities if they differ from the defaults.",
+				"helpBefore": "To use Google Cloud Vertex AI, you need to ",
+				"helpLink1": "1) create a Google Cloud account › enable the Vertex AI API › enable the desired Claude models,",
+				"helpLink2": "2) install the Google Cloud CLI › configure Application Default Credentials.",
+				"maxOutputTokens": "Max Output Tokens",
+				"mustBePositiveInteger": "{label} must be a positive integer.",
+				"projectIdLabel": "Google Cloud Project ID",
+				"projectIdPlaceholder": "Enter Project ID...",
+				"regionLabel": "Google Cloud Region",
+				"selectRegion": "Select a region...",
+				"supportsImages": "Supports Images",
+				"supportsReasoning": "Supports Reasoning"
 			},
 			"vsCodeLm": {
 				"languageModel": "Language Model",

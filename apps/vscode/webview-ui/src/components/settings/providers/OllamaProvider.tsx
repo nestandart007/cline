@@ -3,6 +3,7 @@ import { StringRequest } from "@shared/proto/cline/common"
 import { Mode } from "@shared/storage/types"
 import { VSCodeLink } from "@vscode/webview-ui-toolkit/react"
 import { useCallback, useEffect, useMemo, useState } from "react"
+import { useTranslation } from "react-i18next"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 import { useProviderConfig } from "@/hooks/useProviderConfig"
 import { useProviderModelSelection } from "@/hooks/useProviderModelSelection"
@@ -27,6 +28,7 @@ interface OllamaProviderProps {
  * The Ollama provider configuration component
  */
 export const OllamaProvider = ({ showModelOptions, isPopup, currentMode }: OllamaProviderProps) => {
+	const { t } = useTranslation()
 	const { apiConfiguration } = useExtensionState()
 	const { handleFieldChange } = useApiConfigurationHandlers()
 	const { config, write, commitSelection } = useProviderConfig("ollama")
@@ -103,25 +105,25 @@ export const OllamaProvider = ({ showModelOptions, isPopup, currentMode }: Ollam
 		<div className="flex flex-col gap-2">
 			<BaseUrlField
 				initialValue={ollamaBaseUrl}
-				label="Use custom base URL"
+				label={t("settings.providers.useCustomBaseUrl")}
 				onChange={handleBaseUrlChange}
 				onClear={handleBaseUrlClear}
-				placeholder="Default: http://localhost:11434"
+				placeholder={t("settings.providers.ollama.baseUrlPlaceholder")}
 			/>
 
 			{ollamaBaseUrl && (
 				<ApiKeyField
-					helpText="Optional API key for authenticated Ollama instances or cloud services. Leave empty for local installations."
+					helpText={t("settings.providers.ollama.apiKeyHelp")}
 					initialValue={savedApiKeyMask}
 					onChange={handleApiKeyChange}
-					placeholder="Enter API Key (optional)..."
+					placeholder={t("settings.providers.ollama.enterApiKey")}
 					providerName="Ollama"
 				/>
 			)}
 
 			{/* Model selection - use filterable picker */}
 			<label htmlFor="ollama-model-selection">
-				<span className="font-semibold">Model</span>
+				<span className="font-semibold">{t("settings.providers.model")}</span>
 			</label>
 			<OllamaModelPicker
 				ollamaModels={ollamaModels}
@@ -136,16 +138,17 @@ export const OllamaProvider = ({ showModelOptions, isPopup, currentMode }: Ollam
 						modelInfo: { ...ollamaModelInfo, name: trimmedModelId },
 					}).catch((error) => console.error("Failed to update Ollama model selection:", error))
 				}}
-				placeholder={ollamaModels.length > 0 ? "Search and select a model..." : "e.g. llama3.1"}
+				placeholder={
+					ollamaModels.length > 0
+						? t("settings.providers.ollama.searchSelectModel")
+						: t("settings.providers.ollama.exampleModel")
+				}
 				selectedModelId={selectedModel.modelId || ""}
 			/>
 
 			{/* Show status message based on model availability */}
 			{ollamaModels.length === 0 && (
-				<p className="text-sm mt-1 text-description italic">
-					Unable to fetch models from Ollama server. Please ensure Ollama is running and accessible, or enter the model
-					ID manually above.
-				</p>
+				<p className="text-sm mt-1 text-description italic">{t("settings.providers.ollama.fetchError")}</p>
 			)}
 
 			{/* Render only after the provider config RPC has resolved: the
@@ -182,9 +185,9 @@ export const OllamaProvider = ({ showModelOptions, isPopup, currentMode }: Ollam
 							}).catch((error) => console.error("Failed to update Ollama context window:", error))
 						}
 					}}
-					placeholder={"Default: 32768"}
+					placeholder={t("settings.providers.ollama.contextWindowPlaceholder")}
 					style={{ width: "100%" }}>
-					<span className="font-semibold">Model Context Window</span>
+					<span className="font-semibold">{t("settings.providers.ollama.contextWindowLabel")}</span>
 				</DebouncedTextField>
 			)}
 
@@ -201,13 +204,11 @@ export const OllamaProvider = ({ showModelOptions, isPopup, currentMode }: Ollam
 								handleFieldChange("requestTimeoutMs", numValue)
 							}
 						}}
-						placeholder="Default: 300000 (5 minutes)"
+						placeholder={t("settings.providers.ollama.timeoutPlaceholder")}
 						style={{ width: "100%" }}>
-						<span className="font-semibold">Request Timeout (ms)</span>
+						<span className="font-semibold">{t("settings.providers.ollama.timeoutLabel")}</span>
 					</DebouncedTextField>
-					<p className="text-xs mt-0 text-description">
-						Maximum time in milliseconds to wait for API responses before timing out.
-					</p>
+					<p className="text-xs mt-0 text-description">{t("settings.providers.ollama.timeoutHelp")}</p>
 				</>
 			)}
 
@@ -217,15 +218,14 @@ export const OllamaProvider = ({ showModelOptions, isPopup, currentMode }: Ollam
 					marginTop: "5px",
 					color: "var(--vscode-descriptionForeground)",
 				}}>
-				Ollama allows you to run models locally on your computer. For instructions on how to get started, see their{" "}
+				{t("settings.providers.ollama.beforeLink")}
 				<VSCodeLink
 					href="https://github.com/ollama/ollama/blob/main/README.md"
 					style={{ display: "inline", fontSize: "inherit" }}>
-					quickstart guide.
+					{t("settings.providers.ollama.quickstartGuide")}
 				</VSCodeLink>{" "}
 				<span style={{ color: "var(--vscode-errorForeground)" }}>
-					(<span style={{ fontWeight: 500 }}>Note:</span> Cline uses complex prompts, so behavior can vary across
-					models. Less capable models may not work as expected.)
+					(<span style={{ fontWeight: 500 }}>{t("settings.providers.note")}</span> {t("settings.providers.noteBody")})
 				</span>
 			</p>
 		</div>

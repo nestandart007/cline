@@ -1,5 +1,6 @@
 import { Mode } from "@shared/storage/types"
 import { useRef, useState } from "react"
+import { useTranslation } from "react-i18next"
 import { type ProviderId } from "@/context/ExtensionStateContext"
 import { useProviderConfig } from "@/hooks/useProviderConfig"
 import { useProviderModelSelection } from "@/hooks/useProviderModelSelection"
@@ -47,6 +48,7 @@ export const GenericProviderSettings = ({
 	isPopup,
 	currentMode,
 }: GenericProviderSettingsProps) => {
+	const { t } = useTranslation()
 	const { models, defaultModelId, isLoading, isStale, error, refresh } = useProviderModels(providerId)
 	const { config, write, commitSelection, reasoningEffort } = useProviderConfig(providerId)
 	const { selectedModel, commitModelSelection } = useProviderModelSelection(providerId, currentMode, {
@@ -121,7 +123,7 @@ export const GenericProviderSettings = ({
 				onBlur={handleInputBlur}
 				onChange={handleApiKeyChange}
 				onFocus={handleInputFocus}
-				placeholder="Enter API Key..."
+				placeholder={t("settings.providers.enterApiKey")}
 				providerName={providerName}
 				signupUrl={signupUrl}
 			/>

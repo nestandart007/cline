@@ -1,3 +1,4 @@
+import "@/i18n"
 import type { ProviderConfigResponse } from "@shared/proto/cline/models"
 import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import type { ChangeEventHandler, FormEventHandler, ReactNode } from "react"
