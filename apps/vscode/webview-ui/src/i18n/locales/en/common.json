@@ -198,6 +198,10 @@
 			"storedLocally": "This key is stored locally and only used to make API requests from this extension."
 		},
 		"providers": {
+			"clinePass": {
+				"tabSubscribed": "Subscribed",
+				"freeTabDescription": "Try with limited usage, separate from ClinePass quota."
+			},
 			"enterApiKey": "Enter API Key...",
 			"model": "Model",
 			"useCustomBaseUrl": "Use custom base URL",

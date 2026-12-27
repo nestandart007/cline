@@ -5,6 +5,7 @@ import { EmptyRequest } from "@shared/proto/cline/common"
 import { type ClineRecommendedModel, ClineRecommendedModelsResponse } from "@shared/proto/cline/models"
 import { Mode } from "@shared/storage/types"
 import { useEffect, useMemo, useState } from "react"
+import { useTranslation } from "react-i18next"
 import styled from "styled-components"
 import { buildClinePassSubscriptionPageUrl } from "@/components/onboarding/clinePassSubscribe"
 import { useClineAuth } from "@/context/ClineAuthContext"
@@ -27,7 +28,6 @@ interface ClinePassProviderProps {
 
 const CLINE_PASS_PROVIDER_ID = "cline-pass"
 const CLINE_PASS_MODEL_ID_PREFIX = "cline-pass/"
-const FREE_TAB_DESCRIPTION = "Try with limited usage, separate from ClinePass quota."
 
 interface FeaturedTabEntry {
 	id: string
@@ -97,6 +97,7 @@ export const ClinePassProvider = ({ showModelOptions, isPopup, currentMode }: Cl
 		customModelInfo: clinePassFallbackModelInfo,
 	})
 	const { clineUser } = useClineAuth()
+	const { t } = useTranslation()
 	const [subscribedModels, setSubscribedModels] = useState<ClineRecommendedModel[]>([])
 	const [freeModels, setFreeModels] = useState<ClineRecommendedModel[]>([])
 	const [activeTab, setActiveTab] = useState<"subscribed" | "free">("subscribed")
@@ -177,17 +178,19 @@ export const ClinePassProvider = ({ showModelOptions, isPopup, currentMode }: Cl
 					{/* Tabs */}
 					<TabsContainer style={{ marginTop: 4 }}>
 						<Tab active={activeTab === "subscribed"} onClick={() => setActiveTab("subscribed")}>
-							Subscribed
+							{t("settings.providers.clinePass.tabSubscribed")}
 						</Tab>
 						{freeCards.length > 0 && (
 							<Tab active={activeTab === "free"} onClick={() => setActiveTab("free")}>
-								Free
+								{t("settings.modelPicker.tabFree")}
 							</Tab>
 						)}
 					</TabsContainer>
 
 					{/* Tab description */}
-					{activeTab === "free" && <TabDescription>{FREE_TAB_DESCRIPTION}</TabDescription>}
+					{activeTab === "free" && (
+						<TabDescription>{t("settings.providers.clinePass.freeTabDescription")}</TabDescription>
+					)}
 
 					{/* Model Cards */}
 					<div style={{ marginBottom: "6px" }}>
