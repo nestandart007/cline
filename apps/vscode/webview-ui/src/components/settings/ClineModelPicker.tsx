@@ -9,6 +9,7 @@ import { VSCodeTextField } from "@vscode/webview-ui-toolkit/react"
 import Fuse from "fuse.js"
 import type React from "react"
 import { type KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useTranslation } from "react-i18next"
 import styled from "styled-components"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 import { useDynamicProviderSelection } from "@/hooks/useDynamicProviderSelection"
@@ -116,6 +117,7 @@ const ClineModelPicker: React.FC<ClineModelPickerProps> = ({
 	initialTab,
 	cloudSelection,
 }) => {
+	const { t } = useTranslation()
 	const { handleModeFieldsChange, handleFieldChange } = useApiConfigurationHandlers()
 	const { apiConfiguration, favoritedModelIds } = useExtensionState()
 	const { models: catalogClineModels, defaultModelId: clineDefaultModelId } = useProviderModels("cline")
@@ -165,10 +167,10 @@ const ClineModelPicker: React.FC<ClineModelPickerProps> = ({
 						{ id: "clineCloud", label: "ClineFree", models: clineCloudModels },
 					]
 				: [
-						{ id: "recommended", label: "Recommended", models: recommendedModels },
-						{ id: "free", label: "Free", models: freeModels },
+						{ id: "recommended", label: t("settings.modelPicker.tabRecommended"), models: recommendedModels },
+						{ id: "free", label: t("settings.modelPicker.tabFree"), models: freeModels },
 					],
-		[isCloud, includeClinePass, recommendedModels, freeModels, clinePassModels, clineCloudModels],
+		[isCloud, includeClinePass, recommendedModels, freeModels, clinePassModels, clineCloudModels, t],
 	)
 	const visibleTab = featuredTabs.find((tab) => tab.id === activeTab) ?? featuredTabs[0]
 	const hasSuccessfulClineRecommendedModelsFetchRef = useRef(false)
@@ -193,12 +195,12 @@ const ClineModelPicker: React.FC<ClineModelPickerProps> = ({
 			setClineFreeModels(free)
 			setClinePassModels(
 				(response.clinePass ?? [])
-					.map((model) => toFeaturedModelCardEntry(model, "", "Included with ClinePass"))
+					.map((model) => toFeaturedModelCardEntry(model, "", t("settings.modelPicker.clinePassIncluded")))
 					.filter((model): model is FeaturedModelCardEntry => model !== null),
 			)
 			setClineCloudModels(
 				(response.clineCloud ?? [])
-					.map((model) => toFeaturedModelCardEntry(model, "FREE", "Free in the cloud with limited usage"))
+					.map((model) => toFeaturedModelCardEntry(model, "FREE", t("settings.modelPicker.clineCloudFree")))
 					.filter((model): model is FeaturedModelCardEntry => model !== null),
 			)
 			return true
@@ -206,7 +208,7 @@ const ClineModelPicker: React.FC<ClineModelPickerProps> = ({
 			console.error("Failed to refresh Cline recommended models:", error)
 			return false
 		}
-	}, [])
+	}, [t])
 
 	const clearClineRecommendedModelsRetryTimeout = useCallback(() => {
 		if (clineRecommendedModelsRetryTimeoutRef.current !== null) {
@@ -493,7 +495,7 @@ const ClineModelPicker: React.FC<ClineModelPickerProps> = ({
 			</style>
 			<div style={{ display: "flex", flexDirection: "column" }}>
 				<label htmlFor="model-search">
-					<span style={{ fontWeight: 500 }}>Model</span>
+					<span style={{ fontWeight: 500 }}>{t("settings.modelPicker.model")}</span>
 				</label>
 
 				{/* Tabs */}
@@ -539,7 +541,7 @@ const ClineModelPicker: React.FC<ClineModelPickerProps> = ({
 							setIsDropdownVisible(true)
 						}}
 						onKeyDown={handleKeyDown}
-						placeholder="Search and select a model..."
+						placeholder={t("settings.modelPicker.searchPlaceholder")}
 						role="combobox"
 						style={{
 							width: "100%",
@@ -549,7 +551,7 @@ const ClineModelPicker: React.FC<ClineModelPickerProps> = ({
 						value={searchTerm}>
 						{searchTerm && (
 							<button
-								aria-label="Clear search"
+								aria-label={t("settings.apiOptions.clearSearch")}
 								className="input-icon-button codicon codicon-close"
 								onClick={() => {
 									setSearchTerm("")
@@ -618,12 +620,8 @@ const ClineModelPicker: React.FC<ClineModelPickerProps> = ({
 								showAdaptiveThinkingEffort ? (["none", "low", "medium", "high", "xhigh"] as const) : undefined
 							}
 							currentMode={currentMode}
-							description={
-								showAdaptiveThinkingEffort
-									? "Use None to disable adaptive thinking. Higher effort increases response detail and token usage."
-									: undefined
-							}
-							label={showAdaptiveThinkingEffort ? "Adaptive Thinking" : undefined}
+							description={showAdaptiveThinkingEffort ? t("settings.modelPicker.adaptiveThinkingDesc") : undefined}
+							label={showAdaptiveThinkingEffort ? t("settings.modelPicker.adaptiveThinking") : undefined}
 							onEffortChange={(effort) => {
 								writeProviderConfig(reasoningEffortPatch(effort))
 							}}
@@ -647,7 +645,7 @@ const ClineModelPicker: React.FC<ClineModelPickerProps> = ({
 						marginTop: 0,
 						color: "var(--vscode-descriptionForeground)",
 					}}>
-					The extension automatically fetches the latest Cline model list.
+					{t("settings.modelPicker.autoFetchNotice")}
 				</p>
 			)}
 		</div>

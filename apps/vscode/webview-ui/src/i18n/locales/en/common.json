@@ -166,6 +166,17 @@
 			"routingThroughputHint": "Sort by throughput, prioritizing highest throughput (may increase cost)",
 			"routingLatencyHint": "Sort by response time, prioritizing lowest latency"
 		},
+		"modelPicker": {
+			"model": "Model",
+			"tabRecommended": "Recommended",
+			"tabFree": "Free",
+			"searchPlaceholder": "Search and select a model...",
+			"adaptiveThinking": "Adaptive Thinking",
+			"adaptiveThinkingDesc": "Use None to disable adaptive thinking. Higher effort increases response detail and token usage.",
+			"autoFetchNotice": "The extension automatically fetches the latest Cline model list.",
+			"clinePassIncluded": "Included with ClinePass",
+			"clineCloudFree": "Free in the cloud with limited usage"
+		},
 		"general": {
 			"telemetryTooltip": "This setting is managed by your organization's remote configuration",
 			"telemetryCheckbox": "Allow error and usage reporting",
