@@ -1,5 +1,6 @@
 import { Mode } from "@shared/storage/types"
 import { VSCodeLink, VSCodeTextField } from "@vscode/webview-ui-toolkit/react"
+import { useTranslation } from "react-i18next"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 import { useStaticProviderSelection } from "@/hooks/useStaticProviderSelection"
 import { ModelInfoView } from "../common/ModelInfoView"
@@ -19,6 +20,7 @@ interface QwenCodeProviderProps {
  * The Qwen Code provider configuration component
  */
 export const QwenCodeProvider = ({ showModelOptions, isPopup, currentMode }: QwenCodeProviderProps) => {
+	const { t } = useTranslation()
 	const { apiConfiguration } = useExtensionState()
 	const { handleFieldChange } = useApiConfigurationHandlers()
 
@@ -31,31 +33,30 @@ export const QwenCodeProvider = ({ showModelOptions, isPopup, currentMode }: Qwe
 
 	return (
 		<div>
-			<h3 style={{ color: "var(--vscode-foreground)", margin: "8px 0" }}>Qwen Code API Configuration</h3>
+			<h3 style={{ color: "var(--vscode-foreground)", margin: "8px 0" }}>{t("settings.providers.qwenCode.heading")}</h3>
 			<VSCodeTextField
 				onInput={(e: any) => handleFieldChange("qwenCodeOauthPath", e.target.value)}
 				placeholder="~/.qwen/oauth_creds.json"
 				style={{ width: "100%" }}
 				value={apiConfiguration?.qwenCodeOauthPath || ""}>
-				OAuth Credentials Path
+				{t("settings.providers.qwenCode.oauthPathLabel")}
 			</VSCodeTextField>
 			<div style={{ fontSize: "12px", color: "var(--vscode-descriptionForeground)", marginTop: "4px" }}>
-				Path to your Qwen OAuth credentials file. Use ~/.qwen/oauth_creds.json or provide a custom path.
+				{t("settings.providers.qwenCode.oauthPathHelp")}
 			</div>
 
 			<div style={{ fontSize: "12px", color: "var(--vscode-descriptionForeground)", marginTop: "12px" }}>
-				Qwen Code is an OAuth-based API that requires authentication through the official Qwen client. You'll need to set
-				up OAuth credentials first.
+				{t("settings.providers.qwenCode.intro")}
 			</div>
 
 			<div style={{ fontSize: "12px", color: "var(--vscode-descriptionForeground)", marginTop: "8px" }}>
-				To get started:
+				{t("settings.providers.qwenCode.getStarted")}
 				<br />
-				1. Install the official Qwen client
+				{t("settings.providers.qwenCode.step1")}
 				<br />
-				2. Authenticate using your account
+				{t("settings.providers.qwenCode.step2")}
 				<br />
-				3. OAuth credentials will be stored automatically
+				{t("settings.providers.qwenCode.step3")}
 			</div>
 
 			<VSCodeLink
@@ -66,13 +67,13 @@ export const QwenCodeProvider = ({ showModelOptions, isPopup, currentMode }: Qwe
 					display: "inline-block",
 					fontSize: "12px",
 				}}>
-				Setup Instructions
+				{t("settings.providers.qwenCode.setupInstructions")}
 			</VSCodeLink>
 
 			{showModelOptions && (
 				<>
 					<ModelSelector
-						label="Model"
+						label={t("settings.providers.model")}
 						models={models}
 						onChange={(modelId) => {
 							const fieldName = currentMode === "plan" ? "planModeApiModelId" : "actModeApiModelId"

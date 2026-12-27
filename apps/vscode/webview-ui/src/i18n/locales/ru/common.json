@@ -21,6 +21,89 @@
 			"apiKeyLabel": "API-ключ OpenRouter",
 			"getKey": "Получить API-ключ OpenRouter",
 			"storedLocally": "Этот ключ хранится локально и используется только для отправки API-запросов из этого расширения."
+		},
+		"providers": {
+			"enterApiKey": "Введите API-ключ...",
+			"model": "Модель",
+			"useCustomBaseUrl": "Использовать собственный базовый URL",
+			"customBaseUrlOptional": "Пользовательский базовый URL (необязательно)",
+			"selectModel": "Выберите модель...",
+			"useCustomModelId": "Использовать свой ID модели…",
+			"loadingModels": "Загрузка моделей…",
+			"modelListStale": "Список моделей может быть устаревшим для текущей конфигурации провайдера.",
+			"baseUrl": "Базовый URL",
+			"baseUrlOptional": "Базовый URL (необязательно)",
+			"apiKey": "API-ключ",
+			"note": "Примечание:",
+			"storedLocally": "Этот ключ хранится локально и используется только для отправки API-запросов из этого расширения.",
+			"adaptiveThinking": "Адаптивное мышление",
+			"extendedThinkingDesc": "Используйте None, чтобы отключить расширенное мышление. Более высокий уровень повышает глубину, но требует больше токенов.",
+			"aihubmix": {
+				"discountHelpText": "Запросите скидку 10% прямо сейчас!"
+			},
+			"anthropic": {
+				"adaptiveThinkingDesc": "Используйте None, чтобы отключить адаптивное мышление. Более высокий уровень повышает детализацию ответов и расход токенов.",
+				"defaultUrlPlaceholder": "По умолчанию: https://api.anthropic.com"
+			},
+			"askSage": {
+				"enterApiUrl": "Введите URL API AskSage...",
+				"apiUrlLabel": "URL API AskSage"
+			},
+			"claudeCode": {
+				"defaultPathPlaceholder": "По умолчанию: claude",
+				"cliPathLabel": "Путь к CLI Claude Code",
+				"cliPathHelp": "Путь к CLI Claude Code.",
+				"latestVersion": "По умолчанию используйте последнюю версию {{model}}."
+			},
+			"dify": {
+				"enterBaseUrl": "Введите базовый URL...",
+				"description": "Dify — платформа, предоставляющая доступ к различным AI-моделям через единый API. Укажите URL вашего экземпляра Dify и API-ключ, чтобы начать.",
+				"noteBody": "Выбор модели выполняется в конфигурации вашего приложения Dify."
+			},
+			"hicap": {
+				"apiKeyLabel": "API-ключ Hicap"
+			},
+			"huggingFace": {
+				"apiKeyLabel": "API-ключ Hugging Face",
+				"storedLocallyPricing": "Этот ключ хранится локально и используется только для отправки API-запросов из этого расширения. Мы не показываем цены здесь, потому что они зависят от настроек вашего провайдера Hugging Face и недоступны через их API единообразно.",
+				"getKeyHere": "Получить API-ключ здесь"
+			},
+			"qwen": {
+				"apiLineLabel": "Линия API Alibaba",
+				"apiLineHelp": "Выберите подходящий интерфейс API в зависимости от вашего расположения. Если вы находитесь в Китае, выберите интерфейс China API. В противном случае выберите интерфейс International API."
+			},
+			"qwenCode": {
+				"heading": "Конфигурация API Qwen Code",
+				"oauthPathLabel": "Путь к учётным данным OAuth",
+				"oauthPathHelp": "Путь к файлу учётных данных OAuth Qwen. Используйте ~/.qwen/oauth_creds.json или укажите свой путь.",
+				"intro": "Qwen Code — это API на основе OAuth, требующий аутентификации через официальный клиент Qwen. Сначала нужно настроить учётные данные OAuth.",
+				"getStarted": "Для начала:",
+				"step1": "1. Установите официальный клиент Qwen",
+				"step2": "2. Выполните аутентификацию с помощью вашей учётной записи",
+				"step3": "3. Учётные данные OAuth будут сохранены автоматически",
+				"setupInstructions": "Инструкции по настройке"
+			},
+			"requesty": {
+				"getApiKey": "Получить API-ключ Requesty",
+				"customBaseUrl": "Пользовательский базовый URL"
+			},
+			"vercel": {
+				"apiKeyLabel": "API-ключ Vercel AI Gateway",
+				"getKeyBy": "Получить API-ключ Vercel AI Gateway можно,",
+				"signingUpHere": "зарегистрировавшись здесь."
+			},
+			"vsCodeLm": {
+				"languageModel": "Языковая модель",
+				"emptyHelpBefore": "Используются модели, предоставленные другими расширениями через API языковых моделей VS Code. Самый распространённый источник — GitHub Copilot: установите",
+				"copilotExtensionLink": "расширение Copilot",
+				"emptyHelpMiddle": "и включите модели в настройках Copilot — но здесь появится любое расширение, регистрирующее провайдер языковых моделей.",
+				"refreshModelList": "Обновите список моделей",
+				"emptyHelpAfter": "после включения моделей."
+			},
+			"zAi": {
+				"entrypointLabel": "Точка входа Z AI",
+				"entrypointHelp": "Выберите подходящую точку входа API в зависимости от вашего расположения. Если вы находитесь в Китае, выберите open.bigmodel.cn. В противном случае выберите api.z.ai."
+			}
 		}
 	},
 	"welcome": {

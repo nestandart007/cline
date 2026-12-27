@@ -21,6 +21,89 @@
 			"apiKeyLabel": "OpenRouter API Key",
 			"getKey": "Get OpenRouter API Key",
 			"storedLocally": "This key is stored locally and only used to make API requests from this extension."
+		},
+		"providers": {
+			"enterApiKey": "Enter API Key...",
+			"model": "Model",
+			"useCustomBaseUrl": "Use custom base URL",
+			"customBaseUrlOptional": "Custom Base URL (optional)",
+			"selectModel": "Select a model...",
+			"useCustomModelId": "Use custom model ID\u2026",
+			"loadingModels": "Loading models\u2026",
+			"modelListStale": "Model list may be stale for the current provider configuration.",
+			"baseUrl": "Base URL",
+			"baseUrlOptional": "Base URL (optional)",
+			"apiKey": "API Key",
+			"note": "Note:",
+			"storedLocally": "This key is stored locally and only used to make API requests from this extension.",
+			"adaptiveThinking": "Adaptive Thinking",
+			"extendedThinkingDesc": "Use None to disable extended thinking. Higher effort improves depth, but uses more tokens.",
+			"aihubmix": {
+				"discountHelpText": "Now request 10% discount!"
+			},
+			"anthropic": {
+				"adaptiveThinkingDesc": "Use None to disable adaptive thinking. Higher effort increases response detail and token usage.",
+				"defaultUrlPlaceholder": "Default: https://api.anthropic.com"
+			},
+			"askSage": {
+				"enterApiUrl": "Enter AskSage API URL...",
+				"apiUrlLabel": "AskSage API URL"
+			},
+			"claudeCode": {
+				"defaultPathPlaceholder": "Default: claude",
+				"cliPathLabel": "Claude Code CLI Path",
+				"cliPathHelp": "Path to the Claude Code CLI.",
+				"latestVersion": "Use the latest version of {{model}} by default."
+			},
+			"dify": {
+				"enterBaseUrl": "Enter base URL...",
+				"description": "Dify is a platform that provides access to various AI models through a unified API. Configure your Dify instance URL and API key to get started.",
+				"noteBody": "The model selection is handled within your Dify application configuration."
+			},
+			"hicap": {
+				"apiKeyLabel": "Hicap API Key"
+			},
+			"huggingFace": {
+				"apiKeyLabel": "Hugging Face API Key",
+				"storedLocallyPricing": "This key is stored locally and only used to make API requests from this extension. We don't show pricing here because it depends on your Hugging Face provider settings and isn't consistently available via their API",
+				"getKeyHere": "Get your API key here"
+			},
+			"qwen": {
+				"apiLineLabel": "Alibaba API Line",
+				"apiLineHelp": "Please select the appropriate API interface based on your location. If you are in China, choose the China API interface. Otherwise, choose the International API interface."
+			},
+			"qwenCode": {
+				"heading": "Qwen Code API Configuration",
+				"oauthPathLabel": "OAuth Credentials Path",
+				"oauthPathHelp": "Path to your Qwen OAuth credentials file. Use ~/.qwen/oauth_creds.json or provide a custom path.",
+				"intro": "Qwen Code is an OAuth-based API that requires authentication through the official Qwen client. You'll need to set up OAuth credentials first.",
+				"getStarted": "To get started:",
+				"step1": "1. Install the official Qwen client",
+				"step2": "2. Authenticate using your account",
+				"step3": "3. OAuth credentials will be stored automatically",
+				"setupInstructions": "Setup Instructions"
+			},
+			"requesty": {
+				"getApiKey": "Get Requesty API Key",
+				"customBaseUrl": "Custom base URL"
+			},
+			"vercel": {
+				"apiKeyLabel": "Vercel AI Gateway API Key",
+				"getKeyBy": "You can get a Vercel AI Gateway API key by",
+				"signingUpHere": "signing up here."
+			},
+			"vsCodeLm": {
+				"languageModel": "Language Model",
+				"emptyHelpBefore": "Uses models contributed by other extensions through the VS Code Language Model API. The most common source is GitHub Copilot \u2014 install the",
+				"copilotExtensionLink": "Copilot extension",
+				"emptyHelpMiddle": "and enable models in Copilot settings \u2014 but any extension that registers a language model provider will appear here.",
+				"refreshModelList": "Refresh the model list",
+				"emptyHelpAfter": "after enabling models."
+			},
+			"zAi": {
+				"entrypointLabel": "Z AI Entrypoint",
+				"entrypointHelp": "Please select the appropriate API entrypoint based on your location. If you are in China, choose open.bigmodel.cn. Otherwise, choose api.z.ai."
+			}
 		}
 	},
 	"welcome": {

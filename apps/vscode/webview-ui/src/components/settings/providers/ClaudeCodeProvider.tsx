@@ -1,5 +1,6 @@
 import { openAiModelInfoSafeDefaults } from "@shared/api"
 import { Mode } from "@shared/storage/types"
+import { useTranslation } from "react-i18next"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 import { useProviderConfig } from "@/hooks/useProviderConfig"
 import { useProviderModelSelection } from "@/hooks/useProviderModelSelection"
@@ -25,6 +26,7 @@ interface ClaudeCodeProviderProps {
  * The Claude Code provider configuration component
  */
 export const ClaudeCodeProvider = ({ showModelOptions, isPopup, currentMode }: ClaudeCodeProviderProps) => {
+	const { t } = useTranslation()
 	const { apiConfiguration } = useExtensionState()
 	const { handleFieldChange } = useApiConfigurationHandlers()
 	const providerId = "claude-code"
@@ -60,10 +62,10 @@ export const ClaudeCodeProvider = ({ showModelOptions, isPopup, currentMode }: C
 			<DebouncedTextField
 				initialValue={apiConfiguration?.claudeCodePath || ""}
 				onChange={(value) => handleFieldChange("claudeCodePath", value)}
-				placeholder="Default: claude"
+				placeholder={t("settings.providers.claudeCode.defaultPathPlaceholder")}
 				style={{ width: "100%", marginTop: 3 }}
 				type="text">
-				<span style={{ fontWeight: 500 }}>Claude Code CLI Path</span>
+				<span style={{ fontWeight: 500 }}>{t("settings.providers.claudeCode.cliPathLabel")}</span>
 			</DebouncedTextField>
 
 			<p
@@ -72,12 +74,17 @@ export const ClaudeCodeProvider = ({ showModelOptions, isPopup, currentMode }: C
 					marginTop: 3,
 					color: "var(--vscode-descriptionForeground)",
 				}}>
-				Path to the Claude Code CLI.
+				{t("settings.providers.claudeCode.cliPathHelp")}
 			</p>
 
 			{showModelOptions && (
 				<>
-					<ModelSelector label="Model" models={models} onChange={handleModelSelect} selectedModelId={selectedModelId} />
+					<ModelSelector
+						label={t("settings.providers.model")}
+						models={models}
+						onChange={handleModelSelect}
+						selectedModelId={selectedModelId}
+					/>
 
 					{(selectedModelId === "sonnet" || selectedModelId === "opus") && (
 						<p
@@ -87,14 +94,14 @@ export const ClaudeCodeProvider = ({ showModelOptions, isPopup, currentMode }: C
 								marginTop: 2,
 								color: "var(--vscode-descriptionForeground)",
 							}}>
-							Use the latest version of {selectedModelId} by default.
+							{t("settings.providers.claudeCode.latestVersion", { model: selectedModelId })}
 						</p>
 					)}
 
 					{selectedModelInfo.supportsReasoning === true && (
 						<ReasoningEffortSelector
 							currentMode={currentMode}
-							description="Use None to disable extended thinking. Higher effort improves depth, but uses more tokens."
+							description={t("settings.providers.extendedThinkingDesc")}
 							onEffortChange={(effort) => {
 								void write(reasoningEffortPatch(effort)).catch((err) =>
 									console.error("Failed to update Claude Code reasoning effort:", err),
