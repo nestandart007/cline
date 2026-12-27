@@ -1008,7 +1008,7 @@
 		},
 		"queuedPrompts": {
 			"cancelMessage": "Отменить сообщение в очереди",
-			"steer": "Steer",
+			"steer": "Управлять",
 			"oneAttachment": "1 вложение",
 			"nAttachments_one": "{{count}} вложение",
 			"nAttachments_few": "{{count}} вложения",
