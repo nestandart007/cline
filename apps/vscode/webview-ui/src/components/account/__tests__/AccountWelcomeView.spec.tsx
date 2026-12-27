@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 import { useExtensionState } from "@/context/ExtensionStateContext"
+import "../../../i18n"
 import { AccountWelcomeView } from "../AccountWelcomeView"
 
 vi.mock("@/context/ExtensionStateContext", () => ({ useExtensionState: vi.fn() }))

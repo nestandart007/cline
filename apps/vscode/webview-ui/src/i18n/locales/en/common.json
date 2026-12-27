@@ -170,5 +170,66 @@
 			"actMode": "Act Mode",
 			"haveAccount": "Already have a Cline account?"
 		}
+	},
+	"account": {
+		"title": "Account",
+		"personal": "Personal",
+		"remoteConfigLockedTooltip": "This cannot be changed while your organization has remote configuration enabled.",
+		"switchingAccount": "Switching account",
+		"role": "Role",
+		"switchFailed": "Could not confirm account switch: {{error}}",
+		"switchPending": "Account switch is still pending. You can navigate while it finishes.",
+		"dashboard": "Dashboard",
+		"logOut": "Log out",
+		"privacySettings": "Privacy settings",
+		"clineEnvironment": "Cline Environment",
+		"remoteConfigToggle": "Opt out of remote config",
+		"roles": {
+			"owner": "Owner",
+			"admin": "Admin",
+			"member": "Member"
+		},
+		"welcome": {
+			"signUpDescription": "Sign up for an account to get access to the latest models, billing dashboard to view usage and credits, and more upcoming features.",
+			"signInDescription": "Sign in to your Cline account to view usage and billing.",
+			"signUp": "Sign up with Cline",
+			"signIn": "Sign in to Cline",
+			"termsNotice": "By continuing, you agree to the",
+			"termsOfService": "Terms of Service",
+			"and": "and",
+			"privacyPolicy": "Privacy Policy."
+		},
+		"authStatus": {
+			"enterCode": "Enter this code in your browser:",
+			"copyCode": "Copy Cline sign-in code",
+			"copied": "Copied",
+			"copy": "Copy"
+		},
+		"clinePass": {
+			"usingProvider": "You're using the ClinePass provider. Manage your subscription and view usage from your dashboard.",
+			"manageSubscription": "Manage Subscription",
+			"promoDescription": "A monthly subscription for the latest open-weights models, at much lower cost than paying for direct API access.",
+			"getClinePass": "Get ClinePass",
+			"useProvider": "Use ClinePass Provider",
+			"welcomeCalloutSuffix": "— a low-cost monthly subscription for the latest open-weights models, much cheaper than direct API access. Sign up to subscribe from your dashboard."
+		},
+		"credits": {
+			"lastUpdated": "Last updated: {{time}}",
+			"currentBalance": "CURRENT BALANCE",
+			"addCredits": "Add Credits",
+			"usageHistory": "USAGE HISTORY",
+			"paymentsHistory": "PAYMENTS HISTORY",
+			"loading": "Loading...",
+			"date": "Date",
+			"model": "Model",
+			"creditsUsed": "Credits Used",
+			"webSearch": "Web Search",
+			"webFetch": "Web Fetch",
+			"webFetchLlm": "Web Fetch (LLM)",
+			"noUsageHistory": "No usage history",
+			"totalCost": "Total Cost",
+			"credits": "Credits",
+			"noPaymentHistory": "No payment history"
+		}
 	}
 }

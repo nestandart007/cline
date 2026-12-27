@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
+import "../../i18n"
 import { CreditBalance } from "./CreditBalance"
 
 const extensionState = vi.hoisted(() => ({ clineProviderStage: undefined as { stage: string } | undefined }))

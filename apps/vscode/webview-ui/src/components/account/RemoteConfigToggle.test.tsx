@@ -1,6 +1,7 @@
 import type { UserOrganization } from "@shared/proto/index.cline"
 import { fireEvent, render, screen } from "@testing-library/react"
 import { beforeEach, describe, expect, it, vi } from "vitest"
+import "../../i18n"
 import { RemoteConfigToggle } from "./RemoteConfigToggle"
 
 const mocks = vi.hoisted(() => ({

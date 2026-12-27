@@ -6,14 +6,15 @@ export const getMainRole = (roles?: string[]) => {
 		return undefined
 	}
 
+	// Returns i18n keys; the caller translates them.
 	if (roles.includes("owner")) {
-		return "Owner"
+		return "account.roles.owner"
 	}
 	if (roles.includes("admin")) {
-		return "Admin"
+		return "account.roles.admin"
 	}
 
-	return "Member"
+	return "account.roles.member"
 }
 
 export const getClineUris = (base: string, type: "dashboard" | "credits", route?: "account" | "organization") => {

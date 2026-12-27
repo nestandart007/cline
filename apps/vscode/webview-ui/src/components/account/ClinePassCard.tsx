@@ -1,5 +1,6 @@
 import { VSCodeButton, VSCodeDivider } from "@vscode/webview-ui-toolkit/react"
 import { Sparkles } from "lucide-react"
+import { useTranslation } from "react-i18next"
 import { useClinePassPromo } from "@/hooks/useClinePassPromo"
 import VSCodeButtonLink from "../common/VSCodeButtonLink"
 
@@ -11,6 +12,7 @@ import VSCodeButtonLink from "../common/VSCodeButtonLink"
 export const ClinePassCard = () => {
 	const { isClinePassEnabled, isUsingClinePass, subscribeUrl, manageSubscriptionUrl, switchToClinePassProvider } =
 		useClinePassPromo()
+	const { t } = useTranslation()
 
 	if (!isClinePassEnabled) {
 		return null
@@ -26,34 +28,29 @@ export const ClinePassCard = () => {
 
 			{isUsingClinePass ? (
 				<>
-					<p className="m-0 text-sm text-description">
-						You're using the ClinePass provider. Manage your subscription and view usage from your dashboard.
-					</p>
+					<p className="m-0 text-sm text-description">{t("account.clinePass.usingProvider")}</p>
 					<div className="w-full flex gap-2 flex-col min-[225px]:flex-row">
 						<div className="w-full min-[225px]:w-1/2">
 							<VSCodeButtonLink appearance="secondary" className="w-full" href={manageSubscriptionUrl}>
-								Manage Subscription
+								{t("account.clinePass.manageSubscription")}
 							</VSCodeButtonLink>
 						</div>
 					</div>
 				</>
 			) : (
 				<>
-					<p className="m-0 text-sm text-description">
-						A monthly subscription for the latest open-weights models, at much lower cost than paying for direct API
-						access.
-					</p>
+					<p className="m-0 text-sm text-description">{t("account.clinePass.promoDescription")}</p>
 					<div className="w-full flex gap-2 flex-col min-[225px]:flex-row">
 						<div className="w-full min-[225px]:w-1/2">
 							<VSCodeButtonLink appearance="primary" className="w-full" href={subscribeUrl}>
-								Get ClinePass
+								{t("account.clinePass.getClinePass")}
 							</VSCodeButtonLink>
 						</div>
 						<VSCodeButton
 							appearance="secondary"
 							className="w-full min-[225px]:w-1/2"
 							onClick={() => void switchToClinePassProvider()}>
-							Use ClinePass Provider
+							{t("account.clinePass.useProvider")}
 						</VSCodeButton>
 					</div>
 				</>
@@ -67,6 +64,7 @@ export const ClinePassCard = () => {
  */
 export const ClinePassWelcomeCallout = () => {
 	const { isClinePassEnabled } = useClinePassPromo()
+	const { t } = useTranslation()
 
 	if (!isClinePassEnabled) {
 		return null
@@ -78,8 +76,7 @@ export const ClinePassWelcomeCallout = () => {
 			data-testid="cline-pass-welcome-callout">
 			<Sparkles className="size-4 shrink-0 mt-0.5 text-[var(--vscode-charts-yellow)]" />
 			<p className="m-0 text-xs text-description">
-				<span className="font-semibold text-foreground">ClinePass</span> — a low-cost monthly subscription for the latest
-				open-weights models, much cheaper than direct API access. Sign up to subscribe from your dashboard.
+				<span className="font-semibold text-foreground">ClinePass</span> {t("account.clinePass.welcomeCalloutSuffix")}
 			</p>
 		</div>
 	)

@@ -1,4 +1,5 @@
 import { VSCodeButton, VSCodeLink } from "@vscode/webview-ui-toolkit/react"
+import { useTranslation } from "react-i18next"
 import { ClineAuthStatus } from "@/components/account/ClineAuthStatus"
 import { useClineSignIn } from "@/context/ClineAuthContext"
 import { useExtensionState } from "@/context/ExtensionStateContext"
@@ -13,21 +14,18 @@ export const AccountWelcomeView = () => {
 	const { environment } = useExtensionState()
 	const { canSignUp } = useClineProviderCapabilities()
 	const { isLoginLoading, authStatusMessage, handleSignIn } = useClineSignIn()
+	const { t } = useTranslation()
 
 	return (
 		<div className="flex flex-col items-center gap-2.5">
 			<ClineLogoVariable className="size-16 mb-4" environment={environment} />
 
-			<p>
-				{canSignUp
-					? "Sign up for an account to get access to the latest models, billing dashboard to view usage and credits, and more upcoming features."
-					: "Sign in to your Cline account to view usage and billing."}
-			</p>
+			<p>{canSignUp ? t("account.welcome.signUpDescription") : t("account.welcome.signInDescription")}</p>
 
 			<ClinePassWelcomeCallout />
 
 			<VSCodeButton className="w-full mb-4" disabled={isLoginLoading} onClick={handleSignIn}>
-				{canSignUp ? "Sign up with Cline" : "Sign in to Cline"}
+				{canSignUp ? t("account.welcome.signUp") : t("account.welcome.signIn")}
 				{isLoginLoading && (
 					<span className="ml-1 animate-spin">
 						<span className="codicon codicon-refresh" />
@@ -38,8 +36,10 @@ export const AccountWelcomeView = () => {
 			<ClineAuthStatus message={authStatusMessage} />
 
 			<p className="text-(--vscode-descriptionForeground) text-xs text-center m-0">
-				By continuing, you agree to the <VSCodeLink href="https://cline.bot/tos">Terms of Service</VSCodeLink> and{" "}
-				<VSCodeLink href="https://cline.bot/privacy">Privacy Policy.</VSCodeLink>
+				{t("account.welcome.termsNotice")}{" "}
+				<VSCodeLink href="https://cline.bot/tos">{t("account.welcome.termsOfService")}</VSCodeLink>{" "}
+				{t("account.welcome.and")}{" "}
+				<VSCodeLink href="https://cline.bot/privacy">{t("account.welcome.privacyPolicy")}</VSCodeLink>
 			</p>
 		</div>
 	)
