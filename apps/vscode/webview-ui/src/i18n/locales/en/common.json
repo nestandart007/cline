@@ -70,5 +70,105 @@
 		"history": "History",
 		"account": "Account",
 		"settings": "Settings"
+	},
+	"onboarding": {
+		"steps": {
+			"userType": {
+				"title": "How will you use Cline?",
+				"description": "Select an option below to get started."
+			},
+			"clinePass": {
+				"title": "Select a ClinePass model"
+			},
+			"free": {
+				"title": "Select a free model"
+			},
+			"power": {
+				"title": "Select your model"
+			},
+			"local": {
+				"title": "Run local model"
+			},
+			"byok": {
+				"title": "Configure your provider"
+			},
+			"waiting": {
+				"title": "Almost there!",
+				"description": "Complete account creation in your browser. Then come back here to finish up."
+			}
+		},
+		"buttons": {
+			"continue": "Continue",
+			"loginToCline": "Login to Cline",
+			"createMyAccount": "Create my Account",
+			"back": "Back",
+			"waitingForSignIn": "Waiting for sign in...",
+			"saving": "Saving...",
+			"signIn": "Sign in"
+		},
+		"userTypes": {
+			"clinePass": {
+				"title": "ClinePass",
+				"description": "Low cost subscription plan for best open weights model."
+			},
+			"free": {
+				"title": "Absolutely Free",
+				"description": "Get started at no cost"
+			},
+			"frontier": {
+				"title": "Frontier Model",
+				"description": "Claude, GPT Codex, Gemini, etc."
+			},
+			"local": {
+				"title": "Run local model",
+				"description": "Free and private, with Ollama or LM Studio"
+			},
+			"byok": {
+				"title": "Bring my own API key",
+				"description": "Use Cline with your provider of choice"
+			}
+		},
+		"learnMore": "Learn more",
+		"modelSelection": {
+			"support": "Support: ",
+			"speed": "Speed: ",
+			"context": "Context: ",
+			"otherOptions": "other options",
+			"searchPlaceholder": "Search model...",
+			"noResults": "No result found for \"{{term}}\"",
+			"clinePassEmptyTitle": "No ClinePass models are available right now.",
+			"clinePassEmptyHint": "Please choose another option or try again later.",
+			"groups": {
+				"free": "free",
+				"frontier": "frontier",
+				"openSource": "open source"
+			},
+			"capabilities": {
+				"images": "Images",
+				"promptCache": "Prompt Cache",
+				"tools": "Tools"
+			},
+			"speedLabels": {
+				"average": "Average",
+				"instant": "Instant",
+				"fast": "Fast",
+				"slow": "Slow"
+			},
+			"priceFree": "Free"
+		},
+		"footer": {
+			"waitingNote": "Complete sign in in your browser. We'll continue automatically once you're done.",
+			"localModelHint": "Choose Use with Cline on a model to continue",
+			"changeLater": "You can change this later in settings"
+		},
+		"providerSetup": {
+			"welcomeTitle": "Welcome to Cline",
+			"connectProviderDescription": "Connect a model provider to get started.",
+			"chooseProvider": "Choose a provider.",
+			"saveFailed": "Could not save setup. Please try again.",
+			"planMode": "Plan Mode",
+			"actMode": "Act Mode",
+			"haveAccount": "Already have a Cline account?"
+		}
 	}
 }

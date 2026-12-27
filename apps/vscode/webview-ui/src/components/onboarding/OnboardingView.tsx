@@ -6,6 +6,7 @@ import type { OpenRouterModelInfo } from "@shared/proto/index.cline"
 import { VSCodeLink } from "@vscode/webview-ui-toolkit/react"
 import { AlertCircleIcon, CircleCheckIcon, CircleIcon, ListIcon, LoaderCircleIcon, ZapIcon } from "lucide-react"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useTranslation } from "react-i18next"
 import ClineLogoWhite from "@/assets/ClineLogoWhite"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -26,9 +27,9 @@ import {
 	CLINEPASS_GROUP,
 	getCapabilities,
 	getClineUIOnboardingGroups,
-	getOnboardingGroupDisplayName,
+	getOnboardingGroupLabelKey,
 	getPriceRange,
-	getSpeedLabel,
+	getSpeedLabelKey,
 	type OnboardingModelsByGroup,
 } from "./data-models"
 import { getUserTypeSelections, NEW_USER_TYPE, STEP_CONFIG } from "./data-steps"
@@ -79,6 +80,13 @@ function getModelGroupKey(userType: ModelSelectionProps["userType"]): keyof Onbo
 	return userType === NEW_USER_TYPE.FREE ? "free" : "power"
 }
 
+const PriceBadge = ({ info }: { info: OpenRouterModelInfo }) => {
+	const { t } = useTranslation()
+	// getPriceRange returns an i18n key for the free tier or a currency symbol.
+	const range = getPriceRange(info)
+	return <Badge>{range.includes(".") ? t(range) : range}</Badge>
+}
+
 const ModelSelection = ({
 	userType,
 	selectedModelId,
@@ -88,6 +96,7 @@ const ModelSelection = ({
 	setSearchTerm,
 	onboardingModels,
 }: ModelSelectionProps) => {
+	const { t } = useTranslation()
 	const isClinePass = userType === NEW_USER_TYPE.CLINE_PASS
 	const modelGroups = onboardingModels[getModelGroupKey(userType)]
 	// ClinePass costs are covered by the subscription, so prices are hidden.
@@ -123,13 +132,17 @@ const ModelSelection = ({
 								{model.badge}
 							</Badge>
 						) : !hidePrice && model.info ? (
-							<Badge>{getPriceRange(model.info)}</Badge>
+							<PriceBadge info={model.info} />
 						) : null}
 					</ItemTitle>
 					{isSelected && model.info && (
 						<ItemDescription>
-							<span className="text-foreground/70 text-sm">Support: </span>
-							<span className="text-foreground text-sm">{getCapabilities(model.info).join(", ")}</span>
+							<span className="text-foreground/70 text-sm">{t("onboarding.modelSelection.support")}</span>
+							<span className="text-foreground text-sm">
+								{getCapabilities(model.info)
+									.map((key) => t(key))
+									.join(", ")}
+							</span>
 						</ItemDescription>
 					)}
 				</ItemHeader>
@@ -138,17 +151,17 @@ const ModelSelection = ({
 						<div className="flex flex-col gap-3">
 							<div className="inline-flex gap-1 [&_svg]:stroke-success [&_svg]:size-3 items-center text-sm">
 								<ZapIcon />
-								<span>Speed: </span>
-								<span className="text-foreground/70">{getSpeedLabel(model.latency)}</span>
+								<span>{t("onboarding.modelSelection.speed")}</span>
+								<span className="text-foreground/70">{t(getSpeedLabelKey(model.latency))}</span>
 							</div>
 							{model.info && (
 								<div className="flex w-full justify-between">
 									<div className="inline-flex gap-1 [&_svg]:stroke-foreground [&_svg]:size-3 items-center text-sm">
 										<ListIcon />
-										<span>Context: </span>
+										<span>{t("onboarding.modelSelection.context")}</span>
 										<span className="text-foreground/70">{(model?.info.contextWindow || 0) / 1000}k</span>
 									</div>
-									{!hidePrice && <Badge>{getPriceRange(model.info)}</Badge>}
+									{!hidePrice && <PriceBadge info={model.info} />}
 								</div>
 							)}
 						</div>
@@ -162,8 +175,8 @@ const ModelSelection = ({
 	if (isClinePass && modelGroups.length === 0) {
 		return (
 			<div className="flex w-full max-w-lg flex-col items-center justify-center my-8 px-2 text-center">
-				<p className="text-foreground text-sm m-0">No ClinePass models are available right now.</p>
-				<p className="text-foreground/70 text-sm mt-1">Please choose another option or try again later.</p>
+				<p className="text-foreground text-sm m-0">{t("onboarding.modelSelection.clinePassEmptyTitle")}</p>
+				<p className="text-foreground/70 text-sm mt-1">{t("onboarding.modelSelection.clinePassEmptyHint")}</p>
 			</div>
 		)
 	}
@@ -180,7 +193,10 @@ const ModelSelection = ({
 									"text-sm font-bold text-foreground/70 mb-2",
 									isClinePassGroup ? "normal-case" : "uppercase",
 								)}>
-								{getOnboardingGroupDisplayName(group.group)}
+								{(() => {
+									const labelKey = getOnboardingGroupLabelKey(group.group)
+									return labelKey ? t(labelKey) : group.group
+								})()}
 							</h4>
 							{group.models.map((model) => (
 								<ModelItem id={model.id} isSelected={selectedModelId === model.id} key={model.id} model={model} />
@@ -194,7 +210,9 @@ const ModelSelection = ({
 			{!isClinePass && (
 				<div className="flex w-full max-w-lg flex-col gap-6 my-4 border-t border-muted-foreground">
 					<div className="flex flex-col gap-3 mt-6" key="search-results">
-						<h4 className="text-sm font-bold text-foreground/70 uppercase mb-2">other options</h4>
+						<h4 className="text-sm font-bold text-foreground/70 uppercase mb-2">
+							{t("onboarding.modelSelection.otherOptions")}
+						</h4>
 						<Input
 							autoFocus={false}
 							className="focus-visible:border-button-background"
@@ -205,7 +223,7 @@ const ModelSelection = ({
 								setSearchTerm(e.target.value)
 							}}
 							onClick={() => onSelectModel("")}
-							placeholder="Search model..."
+							placeholder={t("onboarding.modelSelection.searchPlaceholder")}
 							type="search"
 							value={searchTerm}
 						/>
@@ -246,7 +264,9 @@ const ModelSelection = ({
 									return <ModelItem id={id} isSelected={isSelected} key={id} model={onboardingModel} />
 								})}
 							{searchTerm.length > 0 && searchedModels.length === 0 && (
-								<p className="px-1 mt-1 text-sm text-foreground/70">No result found for "{searchTerm}"</p>
+								<p className="px-1 mt-1 text-sm text-foreground/70">
+									{t("onboarding.modelSelection.noResults", { term: searchTerm })}
+								</p>
 							)}
 						</div>
 					</div>
@@ -262,50 +282,53 @@ type UserTypeSelectionProps = {
 	userTypeSelections: ReturnType<typeof getUserTypeSelections>
 }
 
-const UserTypeSelectionStep = ({ userType, onSelectUserType, userTypeSelections }: UserTypeSelectionProps) => (
-	<div className="flex flex-col w-full items-center">
-		<div className="flex w-full max-w-lg flex-col gap-3 my-2">
-			{userTypeSelections.map((option) => {
-				const isSelected = userType === option.type
+const UserTypeSelectionStep = ({ userType, onSelectUserType, userTypeSelections }: UserTypeSelectionProps) => {
+	const { t } = useTranslation()
+	return (
+		<div className="flex flex-col w-full items-center">
+			<div className="flex w-full max-w-lg flex-col gap-3 my-2">
+				{userTypeSelections.map((option) => {
+					const isSelected = userType === option.type
 
-				return (
-					<Item
-						className={cn("cursor-pointer hover:cursor-pointer w-full", {
-							"bg-input-background/50 border border-input-foreground/30": isSelected,
-						})}
-						key={option.type}
-						onClick={() => onSelectUserType(option.type)}>
-						<ItemMedia className="[&_svg]:stroke-button-background" variant="icon">
-							{isSelected ? <CircleCheckIcon className="stroke-1.5" /> : <CircleIcon className="stroke-1" />}
-						</ItemMedia>
-						<ItemContent className="w-full">
-							<ItemTitle>{option.title}</ItemTitle>
-							<ItemDescription>
-								{option.description}
-								{option.learnMoreUrl && (
-									<>
-										{" "}
-										<VSCodeLink
-											className="inline"
-											onClick={(e) => {
-												e.stopPropagation()
-												UiServiceClient.openUrl(
-													StringRequest.create({ value: option.learnMoreUrl }),
-												).catch((err) => console.error("Failed to open learn more link:", err))
-											}}
-											style={{ fontSize: "inherit" }}>
-											Learn more
-										</VSCodeLink>
-									</>
-								)}
-							</ItemDescription>
-						</ItemContent>
-					</Item>
-				)
-			})}
+					return (
+						<Item
+							className={cn("cursor-pointer hover:cursor-pointer w-full", {
+								"bg-input-background/50 border border-input-foreground/30": isSelected,
+							})}
+							key={option.type}
+							onClick={() => onSelectUserType(option.type)}>
+							<ItemMedia className="[&_svg]:stroke-button-background" variant="icon">
+								{isSelected ? <CircleCheckIcon className="stroke-1.5" /> : <CircleIcon className="stroke-1" />}
+							</ItemMedia>
+							<ItemContent className="w-full">
+								<ItemTitle>{t(option.titleKey)}</ItemTitle>
+								<ItemDescription>
+									{t(option.descriptionKey)}
+									{option.learnMoreUrl && (
+										<>
+											{" "}
+											<VSCodeLink
+												className="inline"
+												onClick={(e) => {
+													e.stopPropagation()
+													UiServiceClient.openUrl(
+														StringRequest.create({ value: option.learnMoreUrl }),
+													).catch((err) => console.error("Failed to open learn more link:", err))
+												}}
+												style={{ fontSize: "inherit" }}>
+												{t("onboarding.learnMore")}
+											</VSCodeLink>
+										</>
+									)}
+								</ItemDescription>
+							</ItemContent>
+						</Item>
+					)
+				})}
+			</div>
 		</div>
-	</div>
-)
+	)
+}
 
 type OnboardingStepContentProps = {
 	step: number
@@ -625,26 +648,30 @@ const OnboardingViewContent = ({ onboardingModels }: { onboardingModels: Onboard
 		[stepNumber, currentPage, userType, selectedModelId, finishOnboarding, loginAndFinishOnboarding, setShowWelcome],
 	)
 
+	const { t } = useTranslation()
+
 	const stepDisplayInfo = useMemo(() => {
 		const step = stepNumber === 0 || stepNumber === 2 ? STEP_CONFIG[stepNumber] : null
-		const title = step ? step.title : userType ? STEP_CONFIG[userType].title : STEP_CONFIG[0].title
-		const description = step ? step.description : null
+		const titleKey = step ? step.titleKey : userType ? STEP_CONFIG[userType].titleKey : STEP_CONFIG[0].titleKey
+		const descriptionKey = step ? step.descriptionKey : null
 		const buttons = step ? step.buttons : userType ? STEP_CONFIG[userType].buttons : STEP_CONFIG[0].buttons
-		return { title, description, buttons }
+		return { titleKey, descriptionKey, buttons }
 	}, [stepNumber, userType])
 
 	return (
 		<div className="fixed inset-0 p-0 flex flex-col w-full">
 			<div className="h-full px-5 xs:mx-10 overflow-auto flex flex-col gap-4 items-center justify-center">
 				<ClineLogoWhite className="size-16 flex-shrink-0" />
-				<h2 className="text-lg font-semibold p-0 flex-shrink-0">{stepDisplayInfo.title}</h2>
+				<h2 className="text-lg font-semibold p-0 flex-shrink-0">{t(stepDisplayInfo.titleKey)}</h2>
 				{stepNumber === 2 && (
 					<div className="flex w-full max-w-lg flex-col gap-6 my-4 items-center ">
 						<LoaderCircleIcon className="animate-spin" />
 					</div>
 				)}
-				{stepDisplayInfo.description && (
-					<p className="text-foreground text-sm text-center m-0 p-0 flex-shrink-0">{stepDisplayInfo.description}</p>
+				{stepDisplayInfo.descriptionKey && (
+					<p className="text-foreground text-sm text-center m-0 p-0 flex-shrink-0">
+						{t(stepDisplayInfo.descriptionKey)}
+					</p>
 				)}
 
 				<div className="flex-1 w-full flex max-w-lg overflow-y-auto min-h-0">
@@ -675,18 +702,18 @@ const OnboardingViewContent = ({ onboardingModels }: { onboardingModels: Onboard
 							<Button
 								className={`w-full rounded-xs ${isActionLoading ? "animate-pulse" : ""}`}
 								disabled={disabled}
-								key={btn.text}
+								key={btn.textKey}
 								onClick={() => handleFooterAction(btn.action)}
 								variant={btn.variant}>
 								{showSpinner && <LoaderCircleIcon className="mr-2 size-4 animate-spin" />}
-								{showSpinner ? "Waiting for sign in..." : btn.text}
+								{showSpinner ? t("onboarding.buttons.waitingForSignIn") : t(btn.textKey)}
 							</Button>
 						)
 					})}
 
 					{isActionLoading && stepNumber !== 2 && (
 						<div className="items-center justify-center flex text-sm text-foreground/70 text-pretty text-center">
-							Complete sign in in your browser. We'll continue automatically once you're done.
+							{t("onboarding.footer.waitingNote")}
 						</div>
 					)}
 
@@ -694,8 +721,8 @@ const OnboardingViewContent = ({ onboardingModels }: { onboardingModels: Onboard
 						<div className="items-center justify-center flex text-sm text-foreground gap-2 mb-3 text-pretty">
 							<AlertCircleIcon className="shrink-0 size-2" />{" "}
 							{currentPage === "local_models" && !localModelChosen
-								? "Choose Use with Cline on a model to continue"
-								: "You can change this later in settings"}
+								? t("onboarding.footer.localModelHint")
+								: t("onboarding.footer.changeLater")}
 						</div>
 					)}
 				</footer>

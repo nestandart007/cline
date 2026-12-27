@@ -60,19 +60,22 @@ export function getClineUIOnboardingGroups(groupedModels: OnboardingModelGroup):
 	}
 }
 
-export function getOnboardingGroupDisplayName(group: string): string {
+export function getOnboardingGroupLabelKey(group: string): string | null {
 	if (group === CLINEPASS_GROUP) {
-		return "ClinePass"
+		// Brand name: rendered as-is, never translated.
+		return null
 	}
-	return group
+	const suffix = group === "open source" ? "openSource" : group
+	return `onboarding.modelSelection.groups.${suffix}`
 }
 
 export function getPriceRange(modelInfo: OpenRouterModelInfo): string {
+	// Returns an i18n key for the free tier or a currency symbol badge (symbols pass through t()).
 	const prompt = Number(modelInfo.inputPrice ?? 0)
 	const completion = Number(modelInfo.outputPrice ?? 0)
 	const cost = prompt + completion
 	if (cost === 0) {
-		return "Free"
+		return "onboarding.modelSelection.priceFree"
 	}
 	if (cost < 10) {
 		return "$"
@@ -84,30 +87,32 @@ export function getPriceRange(modelInfo: OpenRouterModelInfo): string {
 }
 
 export function getCapabilities(modelInfo: OpenRouterModelInfo): string[] {
+	// Returns i18n keys; the caller translates them.
 	const capabilities = new Set<string>()
 	if (modelInfo.supportsImages) {
-		capabilities.add("Images")
+		capabilities.add("onboarding.modelSelection.capabilities.images")
 	}
 	if (modelInfo.supportsPromptCache) {
-		capabilities.add("Prompt Cache")
+		capabilities.add("onboarding.modelSelection.capabilities.promptCache")
 	}
-	capabilities.add("Tools")
+	capabilities.add("onboarding.modelSelection.capabilities.tools")
 	return Array.from(capabilities)
 }
 
-export function getSpeedLabel(latency?: number): string {
+export function getSpeedLabelKey(latency?: number): string {
+	// Returns an i18n key; the caller translates it.
 	if (!latency) {
-		return "Average"
+		return "onboarding.modelSelection.speedLabels.average"
 	}
 	if (latency < 1) {
-		return "Instant"
+		return "onboarding.modelSelection.speedLabels.instant"
 	}
 	if (latency < 2) {
-		return "Fast"
+		return "onboarding.modelSelection.speedLabels.fast"
 	}
 	if (latency > 5) {
-		return "Slow"
+		return "onboarding.modelSelection.speedLabels.slow"
 	}
 
-	return "Average"
+	return "onboarding.modelSelection.speedLabels.average"
 }

@@ -1,6 +1,7 @@
 import type { Mode } from "@shared/storage/types"
 import { isClineManagedProvider } from "@shared/utils/cline"
 import { useEffect, useState } from "react"
+import { useTranslation } from "react-i18next"
 import ClineLogoWhite from "@/assets/ClineLogoWhite"
 import { ClineAuthStatus } from "@/components/account/ClineAuthStatus"
 import { Button } from "@/components/ui/button"
@@ -15,6 +16,7 @@ import ApiOptions from "../settings/ApiOptions"
 const ProviderSetupView = () => {
 	const { apiConfiguration, mode, planActSeparateModelsSetting, setShowWelcome, hideAccount, hideSettings } =
 		useExtensionState()
+	const { t } = useTranslation()
 	const { canUseClineProvider } = useClineProviderCapabilities()
 	const { isLoginLoading, authStatusMessage, handleSignIn } = useClineSignIn()
 	const [currentMode, setCurrentMode] = useState<Mode>(mode)
@@ -28,7 +30,7 @@ const ProviderSetupView = () => {
 			const provider = checkedMode === "plan" ? apiConfiguration?.planModeApiProvider : apiConfiguration?.actModeApiProvider
 			const error =
 				!provider || isClineManagedProvider(provider)
-					? "Choose a provider."
+					? t("onboarding.providerSetup.chooseProvider")
 					: validateApiConfiguration(checkedMode, apiConfiguration)
 			return error && planActSeparateModelsSetting ? `${checkedMode === "plan" ? "Plan" : "Act"}: ${error}` : error
 		})
@@ -64,7 +66,7 @@ const ProviderSetupView = () => {
 			}).catch(console.error)
 		} catch (error) {
 			console.error("Failed to complete onboarding:", error)
-			setSubmitError("Could not save setup. Please try again.")
+			setSubmitError(t("onboarding.providerSetup.saveFailed"))
 		} finally {
 			setIsSubmitting(false)
 		}
@@ -75,14 +77,16 @@ const ProviderSetupView = () => {
 			<div className="mx-auto flex w-full max-w-lg flex-col gap-4">
 				<ClineLogoWhite className="size-16 self-center shrink-0" />
 				<div className="text-center">
-					<h2 className="m-0 text-lg font-semibold">Welcome to Cline</h2>
-					<p className="m-0 mt-1 text-description">Connect a model provider to get started.</p>
+					<h2 className="m-0 text-lg font-semibold">{t("onboarding.providerSetup.welcomeTitle")}</h2>
+					<p className="m-0 mt-1 text-description">{t("onboarding.providerSetup.connectProviderDescription")}</p>
 				</div>
 				{planActSeparateModelsSetting && (
 					<div className="flex">
 						{(["plan", "act"] as const).map((tabMode) => (
 							<TabButton isActive={currentMode === tabMode} key={tabMode} onClick={() => setCurrentMode(tabMode)}>
-								{tabMode === "plan" ? "Plan Mode" : "Act Mode"}
+								{tabMode === "plan"
+									? t("onboarding.providerSetup.planMode")
+									: t("onboarding.providerSetup.actMode")}
 							</TabButton>
 						))}
 					</div>
@@ -95,19 +99,19 @@ const ProviderSetupView = () => {
 				/>
 				{submitError && <p role="alert">{submitError}</p>}
 				<Button disabled={isSubmitting} onClick={handleSubmit}>
-					{isSubmitting ? "Saving..." : "Continue"}
+					{isSubmitting ? t("onboarding.buttons.saving") : t("onboarding.buttons.continue")}
 				</Button>
 				{/* Existing accounts still work until removal; the host closes onboarding on sign-in. */}
 				{canUseClineProvider && (
 					<>
 						<p className="m-0 text-center text-sm text-description">
-							Already have a Cline account?{" "}
+							{t("onboarding.providerSetup.haveAccount")}{" "}
 							<button
 								className="cursor-pointer border-0 bg-transparent p-0 text-link hover:underline disabled:cursor-not-allowed disabled:opacity-50"
 								disabled={isLoginLoading}
 								onClick={handleSignIn}
 								type="button">
-								Sign in
+								{t("onboarding.buttons.signIn")}
 							</button>
 						</p>
 						<ClineAuthStatus message={authStatusMessage} />

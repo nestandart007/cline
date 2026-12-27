@@ -70,5 +70,105 @@
 		"history": "История",
 		"account": "Аккаунт",
 		"settings": "Настройки"
+	},
+	"onboarding": {
+		"steps": {
+			"userType": {
+				"title": "Как вы будете использовать Cline?",
+				"description": "Выберите вариант ниже, чтобы начать."
+			},
+			"clinePass": {
+				"title": "Выберите модель ClinePass"
+			},
+			"free": {
+				"title": "Выберите бесплатную модель"
+			},
+			"power": {
+				"title": "Выберите модель"
+			},
+			"local": {
+				"title": "Запускать локальную модель"
+			},
+			"byok": {
+				"title": "Настройте своего провайдера"
+			},
+			"waiting": {
+				"title": "Почти готово!",
+				"description": "Завершите создание аккаунта в браузере. Затем вернитесь сюда, чтобы закончить."
+			}
+		},
+		"buttons": {
+			"continue": "Продолжить",
+			"loginToCline": "Войти в Cline",
+			"createMyAccount": "Создать аккаунт",
+			"back": "Назад",
+			"waitingForSignIn": "Ожидание входа...",
+			"saving": "Сохранение...",
+			"signIn": "Войти"
+		},
+		"userTypes": {
+			"clinePass": {
+				"title": "ClinePass",
+				"description": "Недорогая подписка на лучшие открытые модели."
+			},
+			"free": {
+				"title": "Абсолютно бесплатно",
+				"description": "Начните без затрат"
+			},
+			"frontier": {
+				"title": "Frontier-модели",
+				"description": "Claude, GPT Codex, Gemini и т.д."
+			},
+			"local": {
+				"title": "Запускать локальную модель",
+				"description": "Бесплатно и приватно, с Ollama или LM Studio"
+			},
+			"byok": {
+				"title": "Свой API-ключ",
+				"description": "Используйте Cline с выбранным провайдером"
+			}
+		},
+		"learnMore": "Подробнее",
+		"modelSelection": {
+			"support": "Поддержка: ",
+			"speed": "Скорость: ",
+			"context": "Контекст: ",
+			"otherOptions": "другие варианты",
+			"searchPlaceholder": "Поиск модели...",
+			"noResults": "По запросу «{{term}}» ничего не найдено",
+			"clinePassEmptyTitle": "Сейчас нет доступных моделей ClinePass.",
+			"clinePassEmptyHint": "Выберите другой вариант или попробуйте позже.",
+			"groups": {
+				"free": "бесплатные",
+				"frontier": "frontier",
+				"openSource": "открытые"
+			},
+			"capabilities": {
+				"images": "Изображения",
+				"promptCache": "Кэш промптов",
+				"tools": "Инструменты"
+			},
+			"speedLabels": {
+				"average": "Средняя",
+				"instant": "Мгновенная",
+				"fast": "Быстрая",
+				"slow": "Медленная"
+			},
+			"priceFree": "Бесплатно"
+		},
+		"footer": {
+			"waitingNote": "Завершите вход в браузере. Мы продолжим автоматически, как только вы закончите.",
+			"localModelHint": "Чтобы продолжить, выберите модель с Use with Cline",
+			"changeLater": "Вы сможете изменить это позже в настройках"
+		},
+		"providerSetup": {
+			"welcomeTitle": "Добро пожаловать в Cline",
+			"connectProviderDescription": "Подключите провайдера моделей, чтобы начать.",
+			"chooseProvider": "Выберите провайдера.",
+			"saveFailed": "Не удалось сохранить настройки. Попробуйте ещё раз.",
+			"planMode": "Режим Plan",
+			"actMode": "Режим Act",
+			"haveAccount": "Уже есть аккаунт Cline?"
+		}
 	}
 }
