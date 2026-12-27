@@ -828,6 +828,28 @@
 			"terminal": "Terminal",
 			"pasteUrl": "Paste URL to fetch contents",
 			"noResultsFound": "No results found"
+		},
+		"hooks": {
+			"label": "Hook:",
+			"statusRunning": "Running",
+			"statusFailed": "Failed",
+			"statusAborted": "Aborted",
+			"statusCompleted": "Completed",
+			"statusUnknown": "Unknown",
+			"exitCode": "(exit: {{code}})",
+			"abort": "Abort",
+			"timeoutHint": "Took longer than 30 seconds. Check for infinite loops or add timeouts to network requests.",
+			"invalidJsonHint": "Hook returned invalid JSON. See error details below for more information."
+		},
+		"userMessage": {
+			"restoreChecking": "Checking for a workspace checkpoint…",
+			"restoreAvailable": "Rewind conversation, reset code edits",
+			"restoreUnavailable": "No workspace checkpoint was created for this message.",
+			"running": "Running...",
+			"resetChat": "Reset Chat",
+			"noCheckpointPart1": "No checkpoint is available for this message. Enable Checkpoints in ",
+			"settingsLink": "Settings",
+			"noCheckpointPart2": " to create checkpoints for future messages."
 		}
 	},
 	"history": {

@@ -4,6 +4,7 @@
  * Confirm that sendMessageFromChatRow is not called
  * even if you confirm the IME conversion (Enter) in message re-edit mode.
  */
+import "@/i18n"
 
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"

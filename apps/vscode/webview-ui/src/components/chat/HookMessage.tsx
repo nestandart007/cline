@@ -1,6 +1,7 @@
 import { ClineMessage } from "@shared/ExtensionMessage"
 import { EmptyRequest } from "@shared/proto/cline/common"
 import { memo, useMemo, useState } from "react"
+import { useTranslation } from "react-i18next"
 import { TaskServiceClient } from "@/services/grpc-client"
 import { CHAT_ROW_EXPANDED_BG_COLOR } from "../common/CodeBlock"
 import { HOOK_OUTPUT_STRING } from "./constants"
@@ -81,6 +82,7 @@ interface HookMetadata {
  * - Running hooks: Always shows pending tool info
  */
 const HookMessage = memo(({ message, CommandOutput }: HookMessageProps) => {
+	const { t } = useTranslation()
 	// Parse hook metadata and output
 	const { metadata, output } = useMemo(() => {
 		const splitMessage = (text: string) => {
@@ -147,8 +149,9 @@ const HookMessage = memo(({ message, CommandOutput }: HookMessageProps) => {
 					style={{
 						color: normalColor,
 						marginBottom: "-1.5px",
-					}}></span>
-				<span style={{ color: normalColor, fontWeight: "bold" }}>Hook:</span>
+					}}
+				/>
+				<span style={{ color: normalColor, fontWeight: "bold" }}>{t("chat.hooks.label")}</span>
 				<span style={{ color: normalColor }}>{metadata.hookName}</span>
 				{metadata.toolName && (
 					<span style={{ color: "var(--vscode-descriptionForeground)", fontSize: "0.9em" }}>({metadata.toolName})</span>
@@ -200,14 +203,14 @@ const HookMessage = memo(({ message, CommandOutput }: HookMessageProps) => {
 								flexShrink: 0,
 							}}>
 							{isRunning
-								? "Running"
+								? t("chat.hooks.statusRunning")
 								: isFailed
-									? "Failed"
+									? t("chat.hooks.statusFailed")
 									: isCancelled
-										? "Aborted"
+										? t("chat.hooks.statusAborted")
 										: isCompleted
-											? "Completed"
-											: "Unknown"}
+											? t("chat.hooks.statusCompleted")
+											: t("chat.hooks.statusUnknown")}
 						</span>
 						{metadata.exitCode !== undefined && metadata.exitCode !== 0 && (
 							<span
@@ -215,7 +218,7 @@ const HookMessage = memo(({ message, CommandOutput }: HookMessageProps) => {
 									color: "var(--vscode-descriptionForeground)",
 									fontSize: "12px",
 								}}>
-								(exit: {metadata.exitCode})
+								{t("chat.hooks.exitCode", { code: metadata.exitCode })}
 							</span>
 						)}
 					</div>
@@ -244,7 +247,7 @@ const HookMessage = memo(({ message, CommandOutput }: HookMessageProps) => {
 								cursor: "pointer",
 								fontFamily: "inherit",
 							}}>
-							Abort
+							{t("chat.hooks.abort")}
 						</button>
 					)}
 				</div>
@@ -258,7 +261,7 @@ const HookMessage = memo(({ message, CommandOutput }: HookMessageProps) => {
 							fontSize: "13px",
 							color: "var(--vscode-descriptionForeground)",
 						}}>
-						Took longer than 30 seconds. Check for infinite loops or add timeouts to network requests.
+						{t("chat.hooks.timeoutHint")}
 					</div>
 				)}
 
@@ -270,7 +273,7 @@ const HookMessage = memo(({ message, CommandOutput }: HookMessageProps) => {
 							fontSize: "13px",
 							color: "var(--vscode-descriptionForeground)",
 						}}>
-						Hook returned invalid JSON. See error details below for more information.
+						{t("chat.hooks.invalidJsonHint")}
 					</div>
 				)}
 
