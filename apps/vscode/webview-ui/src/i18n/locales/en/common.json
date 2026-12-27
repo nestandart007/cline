@@ -131,6 +131,13 @@
 			"richDisplay": "Rich Display",
 			"markdown": "Markdown"
 		},
+		"apiOptions": {
+			"apiProvider": "API Provider",
+			"remoteManagedTooltip": "Provider options are managed by your organization's remote configuration",
+			"searchPlaceholder": "Search and select provider...",
+			"clearSearch": "Clear search",
+			"chooseAnotherProvider": "Choose another provider to continue."
+		},
 		"general": {
 			"telemetryTooltip": "This setting is managed by your organization's remote configuration",
 			"telemetryCheckbox": "Allow error and usage reporting",

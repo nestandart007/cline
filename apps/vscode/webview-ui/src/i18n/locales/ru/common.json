@@ -131,6 +131,13 @@
 			"richDisplay": "Богатое отображение",
 			"markdown": "Markdown"
 		},
+		"apiOptions": {
+			"apiProvider": "Провайдер API",
+			"remoteManagedTooltip": "Варианты провайдеров управляются удалённой конфигурацией вашей организации",
+			"searchPlaceholder": "Поиск и выбор провайдера...",
+			"clearSearch": "Очистить поиск",
+			"chooseAnotherProvider": "Выберите другого провайдера, чтобы продолжить."
+		},
 		"general": {
 			"telemetryTooltip": "Эта настройка управляется удалённой конфигурацией вашей организации",
 			"telemetryCheckbox": "Разрешить отчёты об ошибках и использовании",
