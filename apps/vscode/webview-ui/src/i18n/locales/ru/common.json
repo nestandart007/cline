@@ -1,5 +1,21 @@
 {
 	"settings": {
+		"tabs": {
+			"apiConfig": "Конфигурация API",
+			"localModels": "Локальные модели",
+			"features": "Функции",
+			"featureSettings": "Настройки функций",
+			"terminal": "Терминал",
+			"terminalSettings": "Настройки терминала",
+			"general": "Общие",
+			"generalSettings": "Общие настройки",
+			"remoteConfig": "Удалённая конфигурация",
+			"remotelyConfiguredFields": "Поля, настроенные удалённо",
+			"about": "О Cline",
+			"aboutCline": "О Cline",
+			"debug": "Отладка",
+			"debugTools": "Инструменты отладки"
+		},
 		"uiLanguage": {
 			"title": "Язык интерфейса",
 			"description": "Язык, который используется в интерфейсе Cline."

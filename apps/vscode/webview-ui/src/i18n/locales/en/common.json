@@ -1,5 +1,21 @@
 {
 	"settings": {
+		"tabs": {
+			"apiConfig": "API Configuration",
+			"localModels": "Local Models",
+			"features": "Features",
+			"featureSettings": "Feature Settings",
+			"terminal": "Terminal",
+			"terminalSettings": "Terminal Settings",
+			"general": "General",
+			"generalSettings": "General Settings",
+			"remoteConfig": "Remote Config",
+			"remotelyConfiguredFields": "Remotely configured fields",
+			"about": "About",
+			"aboutCline": "About Cline",
+			"debug": "Debug",
+			"debugTools": "Debug Tools"
+		},
 		"uiLanguage": {
 			"title": "Display Language",
 			"description": "The language used for the Cline user interface."
