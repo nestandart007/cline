@@ -83,6 +83,24 @@
 			"tryIt": "Try it",
 			"dismissAria": "Dismiss ClinePass hint"
 		},
+		"terminal": {
+			"executionMode": "Terminal Execution Mode",
+			"backgroundExecOption": "Background Exec",
+			"executionModeDescription": "Choose whether Cline runs commands in the VS Code terminal or a background process.",
+			"shellIntegrationTimeout": "Shell integration timeout (seconds)",
+			"timeoutPlaceholder": "Enter timeout in seconds",
+			"positiveNumber": "Please enter a positive number",
+			"timeoutDescription": "Set how long Cline waits for shell integration to activate before executing commands. Increase this value if you experience terminal connection timeouts.",
+			"enableReuse": "Enable aggressive terminal reuse",
+			"reuseDescription": "When enabled, Cline will reuse existing terminal windows that aren't in the current working directory. Disable this if you experience issues with task lockout after a terminal command.",
+			"defaultProfile": "Default Terminal Profile",
+			"defaultProfileDescription": "Select the default terminal Cline will use. 'Default' uses your VSCode global setting.",
+			"havingIssues": "Having terminal issues?",
+			"checkOur": "Check our",
+			"quickFixes": "Terminal Quick Fixes",
+			"orThe": "or the",
+			"troubleshootingGuide": "Complete Troubleshooting Guide"
+		},
 		"general": {
 			"telemetryTooltip": "This setting is managed by your organization's remote configuration",
 			"telemetryCheckbox": "Allow error and usage reporting",
