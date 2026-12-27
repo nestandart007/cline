@@ -1,6 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import McpConfigurationView from "./McpConfigurationView"
+import "@/i18n"
 
 const mocks = vi.hoisted(() => ({
 	getLatestMcpServers: vi.fn(),

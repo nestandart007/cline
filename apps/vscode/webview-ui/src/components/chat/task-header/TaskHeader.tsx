@@ -1,6 +1,7 @@
 import { ClineMessage } from "@shared/ExtensionMessage"
 import { ChevronDownIcon, ChevronRightIcon } from "lucide-react"
 import React, { useCallback, useLayoutEffect, useMemo, useState } from "react"
+import { useTranslation } from "react-i18next"
 import { CloudTaskBadge } from "@/components/cloud/CloudTaskBadge"
 import Thumbnails from "@/components/common/Thumbnails"
 import { getModeSpecificFields } from "@/components/settings/utils/providerUtils"
@@ -65,6 +66,7 @@ const TaskHeader: React.FC<TaskHeaderProps> = ({
 	onClose,
 	onSendMessage,
 }) => {
+	const { t } = useTranslation()
 	const {
 		apiConfiguration,
 		currentTaskItem,
@@ -159,7 +161,7 @@ const TaskHeader: React.FC<TaskHeaderProps> = ({
 				}}>
 				{/* Task Title */}
 				<div
-					aria-label={isTaskExpanded ? "Collapse task header" : "Expand task header"}
+					aria-label={isTaskExpanded ? t("chat.taskHeader.collapse") : t("chat.taskHeader.expand")}
 					className="flex justify-between items-start cursor-pointer"
 					onClick={toggleTaskExpanded}
 					onKeyDown={(e) => {

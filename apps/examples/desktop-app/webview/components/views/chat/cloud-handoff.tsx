@@ -120,10 +120,10 @@ export function CloudHandoffGitConfirmation({
 				</details>
 				<AlertDialogFooter>
 					<AlertDialogCancel onClick={() => onDecision(false)}>
-						Cancel
+						{t("chat.cloudHandoff.cancel")}
 					</AlertDialogCancel>
 					<AlertDialogAction onClick={() => onDecision(true)}>
-						Push and continue
+						{t("chat.cloudHandoff.pushAndContinue")}
 					</AlertDialogAction>
 				</AlertDialogFooter>
 			</AlertDialogContent>

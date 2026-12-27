@@ -53,6 +53,7 @@ import type {
 	ToolCallUpdateEvent,
 } from "@/hooks/chat-session/types";
 import { toast } from "@/hooks/use-toast";
+import { localizeBackendMessage } from "@/lib/backend-message";
 import {
 	type ChatMessage,
 	ChatMessageImageSchema,
@@ -938,11 +939,11 @@ export function useChatSession(environmentId: string) {
 			const message = errorMessage(err);
 			const providerId = providerIdRef.current;
 			if (!isCredentialFailure(message)) {
-				setErrorState(message, sid);
+				setErrorState(localizeBackendMessage(message), sid);
 				return;
 			}
 			setErrorState(
-				`${message} ${resolveCredentialFailureHint(providerId, providerAuthRef.current)}`,
+				`${localizeBackendMessage(message)} ${resolveCredentialFailureHint(providerId, providerAuthRef.current)}`,
 				sid,
 				credentialFailureMeta(providerId, providerAuthRef.current),
 			);
@@ -2793,7 +2794,7 @@ export function useChatSession(environmentId: string) {
 					createdAt: Date.now(),
 				});
 			} catch (err) {
-				setErrorState(errorMessage(err));
+				setErrorState(localizeBackendMessage(errorMessage(err)));
 			}
 		},
 		[
@@ -3049,7 +3050,9 @@ export function useChatSession(environmentId: string) {
 									})
 									.catch((err) => {
 										throw new Error(
-											`Couldn't create a worktree: ${errorMessage(err)}`,
+											i18n.t("chat.worktreeCreateFailed", {
+												error: errorMessage(err),
+											}),
 										);
 									})
 									.then(async (worktree) => {
@@ -3125,7 +3128,9 @@ export function useChatSession(environmentId: string) {
 				if (!serializedAttachmentsResult.ok) {
 					markCloudOptimisticFailed();
 					setErrorState(
-						errorMessage(serializedAttachmentsResult.error),
+						localizeBackendMessage(
+							errorMessage(serializedAttachmentsResult.error),
+						),
 						activeSessionId,
 					);
 					finishPromptSubmission();
@@ -3677,7 +3682,10 @@ export function useChatSession(environmentId: string) {
 					setCompactionSessionId(activeSessionId);
 					setStatus("running");
 				} else {
-					setErrorState(errorMessage(err), activeSessionId);
+					setErrorState(
+						localizeBackendMessage(errorMessage(err)),
+						activeSessionId,
+					);
 				}
 			} finally {
 				if (
@@ -3762,7 +3770,7 @@ export function useChatSession(environmentId: string) {
 			} catch (error) {
 				// Keep the approval card actionable and surface the failed remote ack
 				// without marking the still-running agent session as failed.
-				setError(errorMessage(error));
+				setError(localizeBackendMessage(errorMessage(error)));
 			}
 		},
 		[environmentId],
@@ -3796,10 +3804,10 @@ export function useChatSession(environmentId: string) {
 		async (checkpointRunCount: number) => {
 			const activeSessionId = activeSessionIdRef.current;
 			if (!activeSessionId) {
-				throw new Error("No active session to restore");
+				throw new Error(i18n.t("chat.chatMessages.noActiveSessionToRestore"));
 			}
 			if (BUSY_STATUSES.has(status)) {
-				throw new Error("Wait for the current turn to finish before undoing");
+				throw new Error(i18n.t("chat.chatMessages.waitBeforeUndo"));
 			}
 
 			clearAbortFallbackTimeout();
@@ -4242,7 +4250,7 @@ export function useChatSession(environmentId: string) {
 				);
 			} catch (err) {
 				if (hydrationRequestIdRef.current !== requestId) return;
-				const msg = errorMessage(err);
+				const msg = localizeBackendMessage(errorMessage(err));
 				setError(msg);
 				setStatus("error");
 				setMessages([makeErrorChatMessage(session.sessionId, msg)]);
@@ -4278,10 +4286,10 @@ export function useChatSession(environmentId: string) {
 		}> => {
 			const activeSessionId = activeSessionIdRef.current;
 			if (!activeSessionId) {
-				throw new Error("No active session to fork.");
+				throw new Error(i18n.t("chat.chatMessages.noActiveSessionToFork"));
 			}
 			if (BUSY_STATUSES.has(status)) {
-				throw new Error("Wait for the current turn to finish before forking.");
+				throw new Error(i18n.t("chat.chatMessages.waitBeforeFork"));
 			}
 			const payload = (await postSession({
 				action: "fork",

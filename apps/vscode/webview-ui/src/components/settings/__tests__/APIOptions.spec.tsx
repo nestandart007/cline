@@ -1,3 +1,4 @@
+import "@/i18n"
 import { ApiConfiguration } from "@shared/api"
 import { clineProviderStageTitle } from "@shared/cline-provider-stage"
 import { fireEvent, render, screen } from "@testing-library/react"

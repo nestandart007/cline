@@ -7,75 +7,91 @@ export enum NEW_USER_TYPE {
 }
 
 type UserTypeSelection = {
-	title: string
-	description: string
+	titleKey: string
+	descriptionKey: string
 	type: NEW_USER_TYPE
 	learnMoreUrl?: string
 }
 
 export const STEP_CONFIG = {
 	0: {
-		title: "How will you use Cline?",
-		description: "Select an option below to get started.",
+		titleKey: "onboarding.steps.userType.title",
+		descriptionKey: "onboarding.steps.userType.description",
 		buttons: [
-			{ text: "Continue", action: "next", variant: "default" },
-			{ text: "Login to Cline", action: "signin", variant: "secondary" },
+			{ textKey: "onboarding.buttons.continue", action: "next", variant: "default" },
+			{ textKey: "onboarding.buttons.loginToCline", action: "signin", variant: "secondary" },
 		],
 	},
 	[NEW_USER_TYPE.CLINE_PASS]: {
-		title: "Select a ClinePass model",
+		titleKey: "onboarding.steps.clinePass.title",
 		buttons: [
-			{ text: "Create my Account", action: "signup", variant: "default" },
-			{ text: "Back", action: "back", variant: "secondary" },
+			{ textKey: "onboarding.buttons.createMyAccount", action: "signup", variant: "default" },
+			{ textKey: "onboarding.buttons.back", action: "back", variant: "secondary" },
 		],
 	},
 	[NEW_USER_TYPE.FREE]: {
-		title: "Select a free model",
+		titleKey: "onboarding.steps.free.title",
 		buttons: [
-			{ text: "Create my Account", action: "signup", variant: "default" },
-			{ text: "Back", action: "back", variant: "secondary" },
+			{ textKey: "onboarding.buttons.createMyAccount", action: "signup", variant: "default" },
+			{ textKey: "onboarding.buttons.back", action: "back", variant: "secondary" },
 		],
 	},
 	[NEW_USER_TYPE.POWER]: {
-		title: "Select your model",
+		titleKey: "onboarding.steps.power.title",
 		buttons: [
-			{ text: "Create my Account", action: "signup", variant: "default" },
-			{ text: "Back", action: "back", variant: "secondary" },
+			{ textKey: "onboarding.buttons.createMyAccount", action: "signup", variant: "default" },
+			{ textKey: "onboarding.buttons.back", action: "back", variant: "secondary" },
 		],
 	},
 	[NEW_USER_TYPE.LOCAL]: {
-		title: "Run local model",
+		titleKey: "onboarding.steps.local.title",
 		buttons: [
-			{ text: "Continue", action: "done", variant: "default" },
-			{ text: "Back", action: "back", variant: "secondary" },
+			{ textKey: "onboarding.buttons.continue", action: "done", variant: "default" },
+			{ textKey: "onboarding.buttons.back", action: "back", variant: "secondary" },
 		],
 	},
 	[NEW_USER_TYPE.BYOK]: {
-		title: "Configure your provider",
+		titleKey: "onboarding.steps.byok.title",
 		buttons: [
-			{ text: "Continue", action: "done", variant: "default" },
-			{ text: "Back", action: "back", variant: "secondary" },
+			{ textKey: "onboarding.buttons.continue", action: "done", variant: "default" },
+			{ textKey: "onboarding.buttons.back", action: "back", variant: "secondary" },
 		],
 	},
 	2: {
-		title: "Almost there!",
-		description: "Complete account creation in your browser. Then come back here to finish up.",
-		buttons: [{ text: "Back", action: "back", variant: "secondary" }],
+		titleKey: "onboarding.steps.waiting.title",
+		descriptionKey: "onboarding.steps.waiting.description",
+		buttons: [{ textKey: "onboarding.buttons.back", action: "back", variant: "secondary" }],
 	},
 } as const
 
 const CLINE_PASS_USER_TYPE_SELECTION: UserTypeSelection = {
-	title: "ClinePass",
-	description: "Low cost subscription plan for best open weights model.",
+	titleKey: "onboarding.userTypes.clinePass.title",
+	descriptionKey: "onboarding.userTypes.clinePass.description",
 	type: NEW_USER_TYPE.CLINE_PASS,
 	learnMoreUrl: "https://docs.cline.bot/getting-started/clinepass",
 }
 
 const BASE_USER_TYPE_SELECTIONS: UserTypeSelection[] = [
-	{ title: "Absolutely Free", description: "Get started at no cost", type: NEW_USER_TYPE.FREE },
-	{ title: "Frontier Model", description: "Claude, GPT Codex, Gemini, etc.", type: NEW_USER_TYPE.POWER },
-	{ title: "Run local model", description: "Free and private, with Ollama or LM Studio", type: NEW_USER_TYPE.LOCAL },
-	{ title: "Bring my own API key", description: "Use Cline with your provider of choice", type: NEW_USER_TYPE.BYOK },
+	{
+		titleKey: "onboarding.userTypes.free.title",
+		descriptionKey: "onboarding.userTypes.free.description",
+		type: NEW_USER_TYPE.FREE,
+	},
+	{
+		titleKey: "onboarding.userTypes.frontier.title",
+		descriptionKey: "onboarding.userTypes.frontier.description",
+		type: NEW_USER_TYPE.POWER,
+	},
+	{
+		titleKey: "onboarding.userTypes.local.title",
+		descriptionKey: "onboarding.userTypes.local.description",
+		type: NEW_USER_TYPE.LOCAL,
+	},
+	{
+		titleKey: "onboarding.userTypes.byok.title",
+		descriptionKey: "onboarding.userTypes.byok.description",
+		type: NEW_USER_TYPE.BYOK,
+	},
 ]
 
 /** Free leads (and is the default); ClinePass is inserted second when its models are available. */

@@ -1517,6 +1517,7 @@ function ProjectSection({
 	onNewChat?: () => void;
 	children: ReactNode;
 }) {
+	const { t } = useTranslation();
 	return (
 		<div className="mb-1 min-w-0">
 			<div className="flex items-center gap-0.5">
@@ -1537,10 +1538,10 @@ function ProjectSection({
 				</button>
 				{onNewChat ? (
 					<button
-						aria-label={`New chat in ${label}`}
+						aria-label={t("sidebar.newChatIn", { label })}
 						className="flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-surface-hover-lighter hover:text-sidebar-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
 						onClick={onNewChat}
-						title={`New chat in ${label}`}
+						title={t("sidebar.newChatIn", { label })}
 						type="button"
 					>
 						<Plus className="size-3.5" />

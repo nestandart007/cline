@@ -3,6 +3,7 @@ import { EmptyRequest } from "@shared/proto/cline/common"
 import deepEqual from "fast-deep-equal"
 import type React from "react"
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react"
+import i18n from "@/i18n"
 import { AccountServiceClient } from "@/services/grpc-client"
 
 // Define User type (you may need to adjust this based on your actual User type)
@@ -201,18 +202,18 @@ export const useClineSignIn = () => {
 
 			AccountServiceClient.accountLoginClicked(EmptyRequest.create())
 				.then((response) => {
-					setAuthStatusMessage(response.value || "Complete sign-in in your browser.")
+					setAuthStatusMessage(response.value || i18n.t("auth.completeSignIn"))
 				})
 				.catch((err) => {
 					console.error("Failed to start login:", err)
-					setAuthStatusMessage("Unable to start sign-in. Please try again.")
+					setAuthStatusMessage(i18n.t("auth.signInFailed"))
 				})
 				.finally(() => {
 					setIsLoading(false)
 				})
 		} catch (error) {
 			console.error("Error signing in:", error)
-			setAuthStatusMessage("Unable to start sign-in. Please try again.")
+			setAuthStatusMessage(i18n.t("auth.signInFailed"))
 			setIsLoading(false)
 		}
 	}, [])

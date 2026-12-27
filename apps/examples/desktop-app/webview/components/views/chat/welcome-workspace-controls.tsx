@@ -200,7 +200,7 @@ function CloudRepositoryPicker({
 									size="sm"
 									variant="ghost"
 								>
-									Connect GitHub
+									{t("chat.welcomeWorkspaceControls.connectGitHub")}
 								</Button>
 							</PickerStatus>
 						) : filteredRepositories.length === 0 ? (

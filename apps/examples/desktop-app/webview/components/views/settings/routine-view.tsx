@@ -611,7 +611,7 @@ export function RoutineSchedulesContent({
 		scheduleHour: "9",
 		scheduleMinute: "0",
 		scheduleDays: ["MON", "TUE", "WED", "THU", "FRI"],
-		prompt: "Review PRs opened yesterday and summarize issues.",
+		prompt: i18n.t("settings.routine.defaultPrompt"),
 		provider: "cline",
 		model: CLINE_DEFAULT_MODEL_ID,
 		workspaceRoot: "",

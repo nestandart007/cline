@@ -3,6 +3,7 @@ import { CloudTaskTargetChoice, RepositoryBranchesRequest } from "@shared/proto/
 import { EmptyRequest } from "@shared/proto/cline/common"
 import { CloudIcon, GitBranchIcon, MonitorIcon } from "lucide-react"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useTranslation } from "react-i18next"
 import { useClineAuth, useClineSignIn } from "@/context/ClineAuthContext"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 import { useGitHubConnection } from "@/hooks/useGitHubConnection"
@@ -30,6 +31,7 @@ const GITHUB_ICON = (
  */
 export function TaskTargetPanel() {
 	const { cloudTaskTarget, hostName } = useExtensionState()
+	const { t } = useTranslation()
 	const editor = editorName(hostName)
 	const { clineUser } = useClineAuth()
 	const { handleSignIn } = useClineSignIn()
@@ -132,21 +134,23 @@ export function TaskTargetPanel() {
 	return (
 		<div className="mx-4 mb-2 rounded-md border border-border-panel bg-[color-mix(in_srgb,var(--vscode-toolbar-hoverBackground)_40%,transparent)] px-3 py-2">
 			<div className="flex items-center justify-between gap-2">
-				<span className="text-[11px] font-medium uppercase tracking-wide text-description">Run task</span>
+				<span className="text-[11px] font-medium uppercase tracking-wide text-description">
+					{t("cloud.taskTargetPanel.runTask")}
+				</span>
 				<div
-					aria-label="Where to run the task"
+					aria-label={t("cloud.taskTargetPanel.whereAriaLabel")}
 					className="inline-flex rounded-lg border border-input-foreground/20 p-1"
 					role="radiogroup">
 					<TargetButton
 						active={!isCloud}
 						icon={<MonitorIcon className="size-3" />}
-						label="Local"
+						label={t("cloud.taskTargetPanel.local")}
 						onClick={() => isCloud && choose({ target: "local" })}
 					/>
 					<TargetButton
 						active={isCloud}
 						icon={<CloudIcon className="size-3" />}
-						label="Cloud"
+						label={t("cloud.taskTargetPanel.cloud")}
 						onClick={() => !isCloud && choose({ target: "cloud" })}
 					/>
 				</div>
@@ -169,42 +173,43 @@ export function TaskTargetPanel() {
 						<div className="flex flex-col gap-1.5">
 							<div className="flex min-w-0 items-center gap-1.5">
 								<SearchableSelect
-									ariaLabel="Repository"
+									ariaLabel={t("cloud.taskTargetPanel.repositoryAriaLabel")}
 									icon={GITHUB_ICON}
 									loading={loading && repositories.length === 0}
 									onChange={(value) => choose({ repositoryId: Number(value) })}
 									options={repoOptions}
-									placeholder="Choose a repository"
+									placeholder={t("cloud.taskTargetPanel.chooseRepository")}
 									value={selectedRepositoryId === undefined ? undefined : String(selectedRepositoryId)}
 								/>
 								<SearchableSelect
-									ariaLabel="Branch"
+									ariaLabel={t("cloud.taskTargetPanel.branchAriaLabel")}
 									className="max-w-[45%]"
 									disabled={selectedRepositoryId === undefined || (branchesLoading && branches.length === 0)}
-									emptyText="No branches found"
+									emptyText={t("cloud.taskTargetPanel.noBranchesFound")}
 									icon={<GitBranchIcon className="size-3" />}
 									loading={branchesLoading}
 									onChange={(branch) => choose({ branch })}
 									onQueryChange={onBranchQueryChange}
 									options={branchOptions}
-									placeholder="Branch"
+									placeholder={t("cloud.taskTargetPanel.branchPlaceholder")}
 									value={cloudTaskTarget?.branch}
 								/>
 							</div>
 							<p className="m-0 text-[11px] leading-snug text-description">
 								{!workspaceRepoAccessible ? (
 									<>
-										This workspace's repository ({formatRepoLabel(workspaceRepoUrl)}) isn't accessible to the
-										Cline GitHub App.{" "}
+										{t("cloud.taskTargetPanel.workspaceRepoWarning", {
+											repo: formatRepoLabel(workspaceRepoUrl),
+										})}
 										<button
 											className="cursor-pointer border-0 bg-transparent p-0 text-[11px] text-link hover:underline"
 											onClick={connectGitHub}
 											type="button">
-											Manage access
+											{t("cloud.taskTargetPanel.manageAccess")}
 										</button>
 									</>
 								) : (
-									`Runs in an isolated sandbox on the cloud model chosen in Settings. Tools are auto-approved so the task can keep going after you close ${editor}.`
+									t("cloud.taskTargetPanel.runsHint", { editor })
 								)}
 							</p>
 						</div>

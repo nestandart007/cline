@@ -1,6 +1,7 @@
 import { UpdateApiConfigurationRequestNew } from "@shared/proto/index.cline"
 import { Mode } from "@shared/storage/types"
 import { VSCodeDropdown, VSCodeOption } from "@vscode/webview-ui-toolkit/react"
+import { useTranslation } from "react-i18next"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 import { useProviderConfig } from "@/hooks/useProviderConfig"
 import { useStaticProviderSelection } from "@/hooks/useStaticProviderSelection"
@@ -24,6 +25,7 @@ interface MoonshotProviderProps {
  * The Moonshot AI Studio provider configuration component
  */
 export const MoonshotProvider = ({ showModelOptions, isPopup, currentMode }: MoonshotProviderProps) => {
+	const { t } = useTranslation()
 	const { apiConfiguration } = useExtensionState()
 	const { config, write, reasoningEffort } = useProviderConfig("moonshot")
 
@@ -49,7 +51,7 @@ export const MoonshotProvider = ({ showModelOptions, isPopup, currentMode }: Moo
 		<div>
 			<DropdownContainer className="dropdown-container" style={{ position: "inherit" }}>
 				<label htmlFor="moonshot-entrypoint">
-					<span style={{ fontWeight: 500, marginTop: 5 }}>Moonshot Entrypoint</span>
+					<span style={{ fontWeight: 500, marginTop: 5 }}>{t("settings.providers.moonshot.entrypoint")}</span>
 				</label>
 				<VSCodeDropdown
 					id="moonshot-entrypoint"
@@ -66,7 +68,7 @@ export const MoonshotProvider = ({ showModelOptions, isPopup, currentMode }: Moo
 				</VSCodeDropdown>
 			</DropdownContainer>
 			<ApiKeyField
-				helpText="This key is stored locally and only used to make API requests from this extension."
+				helpText={t("settings.providers.storedLocally")}
 				initialValue={apiConfiguration?.moonshotApiKey || ""}
 				onChange={async (value) => {
 					await ModelsServiceClient.updateApiConfiguration(
@@ -91,7 +93,7 @@ export const MoonshotProvider = ({ showModelOptions, isPopup, currentMode }: Moo
 			{showModelOptions && (
 				<>
 					<ModelSelector
-						label="Model"
+						label={t("settings.providers.model")}
 						models={models}
 						onChange={async (e: any) => {
 							const value = e.target.value

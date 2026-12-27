@@ -1,11 +1,6 @@
 import type { OnboardingModel, OnboardingModelGroup } from "@shared/cline/onboarding"
 import { describe, expect, it } from "vitest"
-import {
-	CLINEPASS_GROUP,
-	getClineUIOnboardingGroups,
-	getOnboardingGroupDisplayName,
-	getRecommendedModelsData,
-} from "../data-models"
+import { CLINEPASS_GROUP, getClineUIOnboardingGroups, getOnboardingGroupLabelKey, getRecommendedModelsData } from "../data-models"
 
 function model(id: string, group: string): OnboardingModel {
 	return {
@@ -84,8 +79,9 @@ describe("getRecommendedModelsData", () => {
 })
 
 describe("onboarding display labels", () => {
-	it("renders the canonical ClinePass group as a user-facing product name", () => {
-		expect(getOnboardingGroupDisplayName(CLINEPASS_GROUP)).toBe("ClinePass")
-		expect(getOnboardingGroupDisplayName("frontier")).toBe("frontier")
+	it("keeps the canonical ClinePass group as a brand name and maps other groups to i18n keys", () => {
+		expect(getOnboardingGroupLabelKey(CLINEPASS_GROUP)).toBeNull()
+		expect(getOnboardingGroupLabelKey("frontier")).toBe("onboarding.modelSelection.groups.frontier")
+		expect(getOnboardingGroupLabelKey("open source")).toBe("onboarding.modelSelection.groups.openSource")
 	})
 })

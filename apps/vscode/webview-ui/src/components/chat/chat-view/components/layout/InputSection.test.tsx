@@ -1,3 +1,4 @@
+import "@/i18n"
 import type { TurnState } from "@shared/ExtensionMessage"
 import { fireEvent, render, screen } from "@testing-library/react"
 import React from "react"

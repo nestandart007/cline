@@ -1,6 +1,7 @@
 import { CLINE_PASS_CLOSED } from "@shared/cline-provider-stage"
 import { VSCodeButton } from "@vscode/webview-ui-toolkit/react"
 import React from "react"
+import { useTranslation } from "react-i18next"
 import VSCodeButtonLink from "@/components/common/VSCodeButtonLink"
 import { useClineAuth } from "@/context/ClineAuthContext"
 import { useExtensionState } from "@/context/ExtensionStateContext"
@@ -32,6 +33,7 @@ function buildSubscribeUrl(appBaseUrl?: string): string | undefined {
 }
 
 const EntitlementError: React.FC<EntitlementErrorProps> = ({ message, retryFailedRequest }) => {
+	const { t } = useTranslation()
 	const { clineUser } = useClineAuth()
 	const { navigateToSettings } = useExtensionState()
 	const { canPurchase } = useClineProviderCapabilities()
@@ -42,11 +44,11 @@ const EntitlementError: React.FC<EntitlementErrorProps> = ({ message, retryFaile
 	return (
 		<div className="p-2 border-none rounded-md mb-2 bg-(--vscode-textBlockQuote-background)">
 			<div className="mb-3">
-				<div className="text-error mb-2">{HEADLINE}</div>
+				<div className="text-error mb-2">{t("account.modelRequiresClinePass")}</div>
 				<div className="text-(--vscode-descriptionForeground) text-xs">
 					{canPurchase
-						? "Subscribe to ClinePass to use this model, then retry your request."
-						: `${CLINE_PASS_CLOSED} Choose another provider to continue.`}
+						? t("account.subscribeToUseModel")
+						: `${CLINE_PASS_CLOSED} ${t("account.chooseAnotherProvider")}`}
 				</div>
 				{backendDetail && (
 					<div className="text-(--vscode-descriptionForeground) text-xs mt-1 opacity-80 wrap-anywhere">

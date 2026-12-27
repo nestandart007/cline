@@ -530,6 +530,7 @@
 			"frequencyDaily": "Ежедневно",
 			"frequencyWeekly": "Еженедельно",
 			"frequencyOnce": "Один раз",
+			"defaultPrompt": "Просмотрите PR, открытые вчера, и опишите проблемы.",
 			"templates": {
 				"find-critical-bugs": {
 					"title": "Найти критические ошибки",
@@ -1207,6 +1208,7 @@
 		}
 	},
 	"chat": {
+		"worktreeCreateFailed": "Не удалось создать worktree: {{error}}",
 		"codeDiff": {
 			"noTextualChanges": "Нет текстовых изменений.",
 			"unchangedPrefix": "⋯",
@@ -1431,7 +1433,8 @@
 			"phaseChecking": "Подготовка облачной передачи…",
 			"phaseProvisioning": "Подготовка облачного рабочего пространства...",
 			"phaseComplete": "Облачная передача завершена.",
-			"nonImageAttachment": "Облачная передача поддерживает только вложения-изображения. Удалите {{fileName}} и попробуйте снова."
+			"nonImageAttachment": "Облачная передача поддерживает только вложения-изображения. Удалите {{fileName}} и попробуйте снова.",
+			"networkFailed": "Во время облачной передачи не удалось выполнить сетевой запрос. Ваша локальная переписка останется доступна."
 		},
 		"cloudOnboarding": {
 			"errorTitle": "Не удалось подключиться к Cline Cloud",
@@ -1485,7 +1488,9 @@
 		"environmentSelector": {
 			"cloud": "Облако",
 			"connecting": "Подключение",
+			"defaultHostLabel": "SSH-хост",
 			"environmentAria": "Окружение: {{label}}",
+			"local": "Локально",
 			"remote": "Удалённые",
 			"comingSoon": "Скоро",
 			"addSshHost": "Добавить SSH-хост",
@@ -1647,6 +1652,10 @@
 			"copyFailedDescription": "Не удалось скопировать сообщение в буфер обмена.",
 			"couldNotRestoreCheckpoint": "Не удалось восстановить контрольную точку.",
 			"couldNotRestartFromMessage": "Не удалось перезапустить с этого сообщения.",
+			"noActiveSessionToRestore": "Нет активной сессии для восстановления",
+			"waitBeforeUndo": "Дождитесь завершения текущего хода перед откатом",
+			"noActiveSessionToFork": "Нет активной сессии для разделения.",
+			"waitBeforeFork": "Дождитесь завершения текущего хода перед разделением.",
 			"couldNotForkSession": "Не удалось разделить сессию.",
 			"thinking": "Думаю...",
 			"switchingSession": "Переключение сессии...",
@@ -1938,6 +1947,7 @@
 		"beta": "Бета",
 		"betaTitle": "{{product}} — бета-сборки устанавливаются параллельно со стабильным приложением и обновляются из бета-канала",
 		"expandSidebar": "Развернуть сайдбар",
+		"toggleSidebar": "Переключить сайдбар",
 		"actionsAriaLabel": "Действия сайдбара",
 		"session": "Сессия",
 		"newSessionTitle": "Начать новую сессию",
@@ -2058,6 +2068,7 @@
 			"waitingForBrowser": "Ожидание браузера...",
 			"signIn": "Войти",
 			"cancel": "Отмена",
+			"cancelSignInFailed": "Не удалось отменить вход: {{error}}",
 			"signUp": "Регистрация",
 			"confirmCode": "Подтвердите этот код в браузере: ",
 			"signInFailed": "Не удалось войти: {{error}}",
@@ -2179,6 +2190,14 @@
 		"session": {
 			"openRunFailed": "Не удалось открыть запуск",
 			"renameFailed": "Не удалось переименовать",
+			"renameFailedDescription": "Не удалось обновить название сессии.",
+			"pinFailed": "Не удалось закрепить",
+			"unpinFailed": "Не удалось открепить",
+			"updateFailedDescription": "Не удалось обновить сессию.",
+			"forkFailed": "Не удалось разделить",
+			"forkFailedDescription": "Не удалось разделить сессию.",
+			"loadMoreFailed": "Не удалось загрузить ещё сессии",
+			"loadMoreFailedDescription": "История сессий сейчас недоступна.",
 			"deleteFailed": "Не удалось удалить",
 			"deleteFailedDescription": "Не удалось удалить сессию из локальной истории.",
 			"deleteQuestion": "Удалить сессию?",
@@ -2288,6 +2307,37 @@
 	},
 	"sessionImport": {
 		"summarizingHistory": "Сжимаю импортированную историю {{tool}}..."
+	},
+	"credentialHints": {
+		"missingApiKey": "Отсутствует API-ключ провайдера «{{provider}}». Добавьте учётные данные в настройках или смените провайдера.",
+		"cliReauth": "Войдите заново через CLI «{{command}}» в терминале, затем повторите попытку.",
+		"clineAccount": "Войдите в Cline заново в разделе «Аккаунт» настроек, затем повторите попытку.",
+		"generic": "Войдите заново, используя способ аутентификации вашего провайдера, затем повторите попытку.",
+		"providers": "Проверьте подключение к модели в настройках (раздел «Провайдеры») или войдите через Cline, затем повторите попытку."
+	},
+	"desktopNotifications": {
+		"taskCompletedTitle": "Задача выполнена",
+		"taskCompletedBody": "Cline закончил работу, результат готов.",
+		"taskFailedTitle": "Ошибка задачи",
+		"taskFailedBody": "Cline столкнулся с ошибкой при выполнении этой задачи.",
+		"approvalNeededTitle": "Требуется подтверждение",
+		"approvalNeededBody": "{{tool}} ждёт вашего подтверждения.",
+		"toolFallback": "Инструмент",
+		"questionAskedTitle": "У Cline есть вопрос",
+		"questionAskedBody": "Откройте эту задачу, чтобы ответить на вопрос Cline."
+	},
+	"runErrors": {
+		"failed": "Запуск завершился ошибкой",
+		"failedWithDetail": "Запуск завершился ошибкой: {{detail}}",
+		"failedNoResponse": "Запуск завершился ошибкой до получения ответа."
+	},
+	"backendErrors": {
+		"workspaceRestoreBusy": "Дождитесь завершения всех ходов в этой рабочей области перед восстановлением",
+		"workspaceRestoreSend": "Нельзя отправить промпт, пока рабочая область сессии восстанавливается",
+		"compactWhileRunning": "Нельзя выполнить сжатие, пока идёт ответ. Повторите, когда текущий ход завершится.",
+		"noMessagesToCompact": "Нет сообщений для сжатия.",
+		"compactionInProgress": "Сжатие уже выполняется. Остановите его перед отправкой нового сообщения.",
+		"providerSwitchInProgress": "Переключение провайдера уже выполняется"
 	},
 	"sessionCommandBar": {
 		"dialogDescription": "Поиск сообщений во всех сессиях Cline",

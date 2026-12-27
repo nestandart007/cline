@@ -1,6 +1,7 @@
 import { ApiConfiguration } from "@shared/api"
 import { Mode } from "@shared/storage/types"
 import { getModeSpecificFields } from "@/components/settings/utils/providerUtils"
+import i18n from "@/i18n"
 
 export function validateApiConfiguration(currentMode: Mode, apiConfiguration?: ApiConfiguration): string | undefined {
 	if (apiConfiguration) {
@@ -10,57 +11,57 @@ export function validateApiConfiguration(currentMode: Mode, apiConfiguration?: A
 		switch (apiProvider) {
 			case "anthropic":
 				if (!apiConfiguration.apiKey) {
-					return "You must provide a valid API key or choose a different provider."
+					return i18n.t("settings.validate.apiKeyOrProvider")
 				}
 				break
 			case "bedrock":
 				if (!apiConfiguration.awsRegion) {
-					return "You must choose a region to use with AWS Bedrock."
+					return i18n.t("settings.validate.bedrockRegion")
 				}
 				break
 			case "openrouter":
 				if (!apiConfiguration.openRouterApiKey) {
-					return "You must provide a valid API key or choose a different provider."
+					return i18n.t("settings.validate.apiKeyOrProvider")
 				}
 				break
 			case "vertex":
 				if (!apiConfiguration.vertexProjectId || !apiConfiguration.vertexRegion) {
-					return "You must provide a valid Google Cloud Project ID and Region."
+					return i18n.t("settings.validate.gcp")
 				}
 				break
 			case "gemini":
 				if (!apiConfiguration.geminiApiKey) {
-					return "You must provide a valid API key or choose a different provider."
+					return i18n.t("settings.validate.apiKeyOrProvider")
 				}
 				break
 			case "openai-native":
 				if (!apiConfiguration.openAiNativeApiKey) {
-					return "You must provide a valid API key or choose a different provider."
+					return i18n.t("settings.validate.apiKeyOrProvider")
 				}
 				break
 			case "deepseek":
 				if (!apiConfiguration.deepSeekApiKey) {
-					return "You must provide a valid API key or choose a different provider."
+					return i18n.t("settings.validate.apiKeyOrProvider")
 				}
 				break
 			case "xai":
 				if (!apiConfiguration.xaiApiKey) {
-					return "You must provide a valid API key or choose a different provider."
+					return i18n.t("settings.validate.apiKeyOrProvider")
 				}
 				break
 			case "qwen":
 				if (!apiConfiguration.qwenApiKey) {
-					return "You must provide a valid API key or choose a different provider."
+					return i18n.t("settings.validate.apiKeyOrProvider")
 				}
 				break
 			case "doubao":
 				if (!apiConfiguration.doubaoApiKey) {
-					return "You must provide a valid API key or choose a different provider."
+					return i18n.t("settings.validate.apiKeyOrProvider")
 				}
 				break
 			case "mistral":
 				if (!apiConfiguration.mistralApiKey) {
-					return "You must provide a valid API key or choose a different provider."
+					return i18n.t("settings.validate.apiKeyOrProvider")
 				}
 				break
 			case "cline":
@@ -75,99 +76,99 @@ export function validateApiConfiguration(currentMode: Mode, apiConfiguration?: A
 					(!apiConfiguration.openAiApiKey && !apiConfiguration.azureIdentity) ||
 					!openAiModelId
 				) {
-					return "You must provide a valid base URL, API key, and model ID."
+					return i18n.t("settings.validate.baseModelId")
 				}
 				break
 			case "requesty":
 				if (!apiConfiguration.requestyApiKey) {
-					return "You must provide a valid API key or choose a different provider."
+					return i18n.t("settings.validate.apiKeyOrProvider")
 				}
 				break
 			case "fireworks":
 				if (!apiConfiguration.fireworksApiKey) {
-					return "You must provide a valid API key or choose a different provider."
+					return i18n.t("settings.validate.apiKeyOrProvider")
 				}
 				break
 			case "together":
 				if (!apiConfiguration.togetherApiKey || !togetherModelId) {
-					return "You must provide a valid API key or choose a different provider."
+					return i18n.t("settings.validate.apiKeyOrProvider")
 				}
 				break
 			case "ollama":
 				if (!ollamaModelId) {
-					return "You must provide a valid model ID."
+					return i18n.t("settings.validate.modelId")
 				}
 				break
 			case "lmstudio":
 				if (!lmStudioModelId) {
-					return "You must provide a valid model ID."
+					return i18n.t("settings.validate.modelId")
 				}
 				break
 			case "vscode-lm":
 				if (!vsCodeLmModelSelector) {
-					return "You must provide a valid model selector."
+					return i18n.t("settings.validate.modelSelector")
 				}
 				break
 			case "moonshot":
 				if (!apiConfiguration.moonshotApiKey) {
-					return "You must provide a valid API key or choose a different provider."
+					return i18n.t("settings.validate.apiKeyOrProvider")
 				}
 				break
 			case "nebius":
 				if (!apiConfiguration.nebiusApiKey) {
-					return "You must provide a valid API key or choose a different provider."
+					return i18n.t("settings.validate.apiKeyOrProvider")
 				}
 				break
 			case "asksage":
 				if (!apiConfiguration.asksageApiKey) {
-					return "You must provide a valid API key or choose a different provider."
+					return i18n.t("settings.validate.apiKeyOrProvider")
 				}
 				break
 			case "sambanova":
 				if (!apiConfiguration.sambanovaApiKey) {
-					return "You must provide a valid API key or choose a different provider."
+					return i18n.t("settings.validate.apiKeyOrProvider")
 				}
 				break
 			case "sapaicore":
 				if (!apiConfiguration.sapAiCoreBaseUrl) {
-					return "You must provide a valid Base URL key or choose a different provider."
+					return i18n.t("settings.validate.baseUrlKey")
 				}
 				if (!apiConfiguration.sapAiCoreClientId) {
-					return "You must provide a valid Client Id or choose a different provider."
+					return i18n.t("settings.validate.clientId")
 				}
 				if (!apiConfiguration.sapAiCoreClientSecret) {
-					return "You must provide a valid Client Secret or choose a different provider."
+					return i18n.t("settings.validate.clientSecret")
 				}
 				if (!apiConfiguration.sapAiCoreTokenUrl) {
-					return "You must provide a valid Auth URL or choose a different provider."
+					return i18n.t("settings.validate.authUrl")
 				}
 				break
 			case "zai":
 				if (!apiConfiguration.zaiApiKey) {
-					return "You must provide a valid API key or choose a different provider."
+					return i18n.t("settings.validate.apiKeyOrProvider")
 				}
 				break
 			case "dify":
 				if (!apiConfiguration.difyBaseUrl) {
-					return "You must provide a valid Base URL or choose a different provider."
+					return i18n.t("settings.validate.baseUrl")
 				}
 				if (!apiConfiguration.difyApiKey) {
-					return "You must provide a valid API key or choose a different provider."
+					return i18n.t("settings.validate.apiKeyOrProvider")
 				}
 				break
 			case "minimax":
 				if (!apiConfiguration.minimaxApiKey) {
-					return "You must provide a valid API key or choose a different provider."
+					return i18n.t("settings.validate.apiKeyOrProvider")
 				}
 				break
 			case "hicap":
 				if (!apiConfiguration.hicapApiKey) {
-					return "You must provide a valid API key"
+					return i18n.t("settings.validate.apiKey")
 				}
 				break
 			case "wandb":
 				if (!apiConfiguration.wandbApiKey) {
-					return "You must provide a valid API key or choose a different provider."
+					return i18n.t("settings.validate.apiKeyOrProvider")
 				}
 				break
 		}

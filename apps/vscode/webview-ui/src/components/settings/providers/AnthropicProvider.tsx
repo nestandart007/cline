@@ -1,6 +1,7 @@
 import { openAiModelInfoSafeDefaults } from "@shared/api"
 import type { Mode } from "@shared/storage/types"
 import { isClaudeOpusAdaptiveThinkingModel } from "@shared/utils/reasoning-support"
+import { useTranslation } from "react-i18next"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 import { useProviderConfig } from "@/hooks/useProviderConfig"
 import { useProviderModelSelection } from "@/hooks/useProviderModelSelection"
@@ -29,6 +30,7 @@ interface AnthropicProviderProps {
  * The Anthropic provider configuration component
  */
 export const AnthropicProvider = ({ showModelOptions, isPopup, currentMode }: AnthropicProviderProps) => {
+	const { t } = useTranslation()
 	const { apiConfiguration, remoteConfigSettings } = useExtensionState()
 	const { config, write, commitSelection, reasoningEffort } = useProviderConfig(PROVIDER_ID)
 
@@ -98,10 +100,10 @@ export const AnthropicProvider = ({ showModelOptions, isPopup, currentMode }: An
 				<BaseUrlField
 					disabled={!!remoteConfigSettings?.anthropicBaseUrl}
 					initialValue={config?.baseUrl}
-					label="Use custom base URL"
+					label={t("settings.providers.useCustomBaseUrl")}
 					onChange={handleBaseUrlChange}
 					onClear={handleBaseUrlClear}
-					placeholder="Default: https://api.anthropic.com"
+					placeholder={t("settings.providers.anthropic.defaultUrlPlaceholder")}
 					showLockIcon={!!remoteConfigSettings?.anthropicBaseUrl}
 				/>
 			</RemotelyConfiguredInputWrapper>
@@ -109,7 +111,7 @@ export const AnthropicProvider = ({ showModelOptions, isPopup, currentMode }: An
 			{showModelOptions && (
 				<>
 					<ModelSelector
-						label="Model"
+						label={t("settings.providers.model")}
 						models={models}
 						onChange={(e) => handleModelChange(e.target.value)}
 						selectedModelId={selectedModelId}
@@ -119,15 +121,15 @@ export const AnthropicProvider = ({ showModelOptions, isPopup, currentMode }: An
 						<ReasoningEffortSelector
 							allowedEfforts={["none", "low", "medium", "high", "xhigh"] as const}
 							currentMode={currentMode}
-							description="Use None to disable adaptive thinking. Higher effort increases response detail and token usage."
-							label="Adaptive Thinking"
+							description={t("settings.providers.anthropic.adaptiveThinkingDesc")}
+							label={t("settings.providers.adaptiveThinking")}
 							onEffortChange={handleReasoningEffortChange}
 							value={reasoningEffort}
 						/>
 					) : selectedModelInfo.supportsReasoning === true ? (
 						<ReasoningEffortSelector
 							currentMode={currentMode}
-							description="Use None to disable extended thinking. Higher effort improves depth, but uses more tokens."
+							description={t("settings.providers.extendedThinkingDesc")}
 							onEffortChange={handleReasoningEffortChange}
 							value={reasoningEffort}
 						/>

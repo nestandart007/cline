@@ -1,6 +1,7 @@
 import type { ModelInfo } from "@shared/api"
 import { VSCodeDropdown, VSCodeOption } from "@vscode/webview-ui-toolkit/react"
 import { useState } from "react"
+import { useTranslation } from "react-i18next"
 import styled from "styled-components"
 import { useProviderModels } from "@/hooks/useProviderModels"
 import { ModelDescriptionMarkdown } from "../ModelDescriptionMarkdown"
@@ -96,12 +97,12 @@ const ProviderRoutingLabel = styled.label`
  * Format price for compact display (e.g., "$5/M" for $5 per million tokens)
  * Price is already in per-million format from OpenRouter
  */
-const formatCompactPrice = (price: number | undefined): string => {
+const formatCompactPrice = (price: number | undefined, freeLabel: string): string => {
 	if (price === undefined) {
 		return "N/A"
 	}
 	if (price === 0) {
-		return "Free"
+		return freeLabel
 	}
 	if (price < 0.01) {
 		return `$${price.toFixed(4)}/M`
@@ -131,6 +132,7 @@ const formatCompactContext = (contextWindow: number | undefined): string => {
 const formatTiers = (
 	tiers: ModelInfo["tiers"],
 	priceType: "inputPrice" | "outputPrice" | "cacheReadsPrice" | "cacheWritesPrice",
+	t: (key: string) => string,
 ): JSX.Element[] => {
 	if (!tiers || tiers.length === 0) {
 		return []
@@ -147,7 +149,8 @@ const formatTiers = (
 
 			return (
 				<span key={`tier-${tier.contextWindow}`} style={{ paddingLeft: "15px" }}>
-					{formatPrice(price)}/million tokens (
+					{formatPrice(price)}
+					{t("settings.modelInfoView.perMillionTokens")}
 					{tier.contextWindow === Number.POSITIVE_INFINITY || tier.contextWindow >= Number.MAX_SAFE_INTEGER ? (
 						<span>
 							{">"} {prevLimit.toLocaleString()}
@@ -157,7 +160,7 @@ const formatTiers = (
 							{"<="} {tier.contextWindow?.toLocaleString()}
 						</span>
 					)}
-					{" tokens)"}
+					{t("settings.modelInfoView.tokensSuffix")}
 					{index < arr.length - 1 && <br />}
 				</span>
 			)
@@ -196,6 +199,7 @@ export const ModelInfoView = ({
 	showProviderRouting,
 	hideUsageCost,
 }: ModelInfoViewProps) => {
+	const { t } = useTranslation()
 	const [advancedExpanded, setAdvancedExpanded] = useState(false)
 
 	const { models: geminiModels } = useProviderModels("gemini")
@@ -222,23 +226,23 @@ export const ModelInfoView = ({
 			<InfoRow>
 				{modelInfo.contextWindow !== undefined && modelInfo.contextWindow > 0 && (
 					<InfoItem>
-						<InfoLabel>Context: </InfoLabel>
+						<InfoLabel>{t("settings.modelInfoView.context")}</InfoLabel>
 						<InfoValue>{formatCompactContext(modelInfo.contextWindow)}</InfoValue>
 					</InfoItem>
 				)}
 				{!hideUsageCost && modelInfo.inputPrice !== undefined && (
 					<InfoItem>
-						<InfoLabel>Input: </InfoLabel>
-						<InfoValue>{formatCompactPrice(modelInfo.inputPrice)}</InfoValue>
+						<InfoLabel>{t("settings.modelInfoView.input")}</InfoLabel>
+						<InfoValue>{formatCompactPrice(modelInfo.inputPrice, t("settings.modelInfoView.free"))}</InfoValue>
 					</InfoItem>
 				)}
 				{!hideUsageCost && modelInfo.outputPrice !== undefined && (
 					<InfoItem>
-						<InfoLabel>Output: </InfoLabel>
+						<InfoLabel>{t("settings.modelInfoView.output")}</InfoLabel>
 						<InfoValue>
 							{hasThinkingConfig && modelInfo.thinkingConfig?.outputPrice !== undefined
-								? formatCompactPrice(modelInfo.thinkingConfig.outputPrice)
-								: formatCompactPrice(modelInfo.outputPrice)}
+								? formatCompactPrice(modelInfo.thinkingConfig.outputPrice, t("settings.modelInfoView.free"))
+								: formatCompactPrice(modelInfo.outputPrice, t("settings.modelInfoView.free"))}
 						</InfoValue>
 					</InfoItem>
 				)}
@@ -247,23 +251,29 @@ export const ModelInfoView = ({
 			{/* Collapsible Advanced Section */}
 			<CollapsibleHeader onClick={() => setAdvancedExpanded(!advancedExpanded)}>
 				<CollapsibleArrow $isExpanded={advancedExpanded}>▶</CollapsibleArrow>
-				Advanced
+				{t("settings.modelInfoView.advanced")}
 			</CollapsibleHeader>
 			<CollapsibleContent $isExpanded={advancedExpanded}>
 				<AdvancedSection>
 					{/* Capabilities */}
 					<AdvancedRow>
-						<AdvancedLabel>Images</AdvancedLabel>
-						<AdvancedValue>{hasImages ? "Yes" : "No"}</AdvancedValue>
+						<AdvancedLabel>{t("settings.modelInfoView.images")}</AdvancedLabel>
+						<AdvancedValue>
+							{hasImages ? t("settings.modelInfoView.yes") : t("settings.modelInfoView.no")}
+						</AdvancedValue>
 					</AdvancedRow>
 					<AdvancedRow>
-						<AdvancedLabel>Browser</AdvancedLabel>
-						<AdvancedValue>{hasBrowser ? "Yes" : "No"}</AdvancedValue>
+						<AdvancedLabel>{t("settings.modelInfoView.browser")}</AdvancedLabel>
+						<AdvancedValue>
+							{hasBrowser ? t("settings.modelInfoView.yes") : t("settings.modelInfoView.no")}
+						</AdvancedValue>
 					</AdvancedRow>
 					{!isGemini && (
 						<AdvancedRow>
-							<AdvancedLabel>Prompt Caching</AdvancedLabel>
-							<AdvancedValue>{hasCaching ? "Yes" : "No"}</AdvancedValue>
+							<AdvancedLabel>{t("settings.modelInfoView.promptCaching")}</AdvancedLabel>
+							<AdvancedValue>
+								{hasCaching ? t("settings.modelInfoView.yes") : t("settings.modelInfoView.no")}
+							</AdvancedValue>
 						</AdvancedRow>
 					)}
 
@@ -272,14 +282,18 @@ export const ModelInfoView = ({
 						<>
 							{modelInfo.cacheReadsPrice !== undefined && (
 								<AdvancedRow>
-									<AdvancedLabel>Cache Reads</AdvancedLabel>
-									<AdvancedValue>{formatCompactPrice(modelInfo.cacheReadsPrice)}</AdvancedValue>
+									<AdvancedLabel>{t("settings.modelInfoView.cacheReads")}</AdvancedLabel>
+									<AdvancedValue>
+										{formatCompactPrice(modelInfo.cacheReadsPrice, t("settings.modelInfoView.free"))}
+									</AdvancedValue>
 								</AdvancedRow>
 							)}
 							{modelInfo.cacheWritesPrice !== undefined && (
 								<AdvancedRow>
-									<AdvancedLabel>Cache Writes</AdvancedLabel>
-									<AdvancedValue>{formatCompactPrice(modelInfo.cacheWritesPrice)}</AdvancedValue>
+									<AdvancedLabel>{t("settings.modelInfoView.cacheWrites")}</AdvancedLabel>
+									<AdvancedValue>
+										{formatCompactPrice(modelInfo.cacheWritesPrice, t("settings.modelInfoView.free"))}
+									</AdvancedValue>
 								</AdvancedRow>
 							)}
 						</>
@@ -288,18 +302,18 @@ export const ModelInfoView = ({
 					{/* Tiered Pricing */}
 					{!hideUsageCost && hasTiers && (
 						<div style={{ marginTop: 8 }}>
-							<div style={{ fontWeight: 500, marginBottom: 4 }}>Tiered Pricing:</div>
+							<div style={{ fontWeight: 500, marginBottom: 4 }}>{t("settings.modelInfoView.tieredPricing")}</div>
 							{modelInfo.tiers && (
 								<>
 									<div>
-										<span style={{ fontWeight: 500 }}>Input:</span>
+										<span style={{ fontWeight: 500 }}>{t("settings.modelInfoView.tierInput")}</span>
 										<br />
-										{formatTiers(modelInfo.tiers, "inputPrice")}
+										{formatTiers(modelInfo.tiers, "inputPrice", t)}
 									</div>
 									<div style={{ marginTop: 4 }}>
-										<span style={{ fontWeight: 500 }}>Output:</span>
+										<span style={{ fontWeight: 500 }}>{t("settings.modelInfoView.tierOutput")}</span>
 										<br />
-										{formatTiers(modelInfo.tiers, "outputPrice")}
+										{formatTiers(modelInfo.tiers, "outputPrice", t)}
 									</div>
 								</>
 							)}
@@ -309,15 +323,15 @@ export const ModelInfoView = ({
 					{/* Provider Routing */}
 					{showProviderRouting && onProviderSortingChange && (
 						<ProviderRoutingContainer>
-							<ProviderRoutingLabel>Provider Routing</ProviderRoutingLabel>
+							<ProviderRoutingLabel>{t("settings.modelInfoView.providerRouting")}</ProviderRoutingLabel>
 							<VSCodeDropdown
 								onChange={(e: any) => onProviderSortingChange(e.target.value)}
 								style={{ width: "100%" }}
 								value={providerSorting || ""}>
-								<VSCodeOption value="">Default</VSCodeOption>
-								<VSCodeOption value="price">Price</VSCodeOption>
-								<VSCodeOption value="throughput">Throughput</VSCodeOption>
-								<VSCodeOption value="latency">Latency</VSCodeOption>
+								<VSCodeOption value="">{t("settings.modelInfoView.routingDefault")}</VSCodeOption>
+								<VSCodeOption value="price">{t("settings.modelInfoView.routingPrice")}</VSCodeOption>
+								<VSCodeOption value="throughput">{t("settings.modelInfoView.routingThroughput")}</VSCodeOption>
+								<VSCodeOption value="latency">{t("settings.modelInfoView.routingLatency")}</VSCodeOption>
 							</VSCodeDropdown>
 							<p
 								style={{
@@ -326,12 +340,10 @@ export const ModelInfoView = ({
 									marginBottom: 0,
 									color: "var(--vscode-descriptionForeground)",
 								}}>
-								{!providerSorting &&
-									"Load balance across providers (AWS, Google Vertex, etc.), prioritizing price while considering uptime"}
-								{providerSorting === "price" && "Sort by price, prioritizing the lowest cost provider"}
-								{providerSorting === "throughput" &&
-									"Sort by throughput, prioritizing highest throughput (may increase cost)"}
-								{providerSorting === "latency" && "Sort by response time, prioritizing lowest latency"}
+								{!providerSorting && t("settings.modelInfoView.routingDefaultHint")}
+								{providerSorting === "price" && t("settings.modelInfoView.routingPriceHint")}
+								{providerSorting === "throughput" && t("settings.modelInfoView.routingThroughputHint")}
+								{providerSorting === "latency" && t("settings.modelInfoView.routingLatencyHint")}
 							</p>
 						</ProviderRoutingContainer>
 					)}

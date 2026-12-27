@@ -4,6 +4,7 @@ import { Mode } from "@shared/storage/types"
 import { VSCodeCheckbox } from "@vscode/webview-ui-toolkit/react"
 import { CloudIcon, MonitorIcon, Sparkles } from "lucide-react"
 import { useEffect, useState } from "react"
+import { useTranslation } from "react-i18next"
 import { useClineAuth } from "@/context/ClineAuthContext"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 import { useClinePassPromo } from "@/hooks/useClinePassPromo"
@@ -22,6 +23,7 @@ interface ApiConfigurationSectionProps {
 }
 
 const ApiConfigurationSection = ({ renderSectionHeader, initialModelTab }: ApiConfigurationSectionProps) => {
+	const { t } = useTranslation()
 	const { cloudSessionsEnabled, cloudTaskTarget, currentCloudTask, clineMessages, mode } = useExtensionState()
 	const showCloud = !!cloudSessionsEnabled || !!currentCloudTask
 	// Open on the settings for where the chat view is about to run (or is running) a task.
@@ -40,19 +42,19 @@ const ApiConfigurationSection = ({ renderSectionHeader, initialModelTab }: ApiCo
 			<Section>
 				{showCloud && (
 					<div
-						aria-label="Model settings for"
+						aria-label={t("settings.apiConfig.modelSettingsAria")}
 						className="inline-flex self-start rounded-lg border border-input-foreground/20 p-1 mb-1"
 						role="radiogroup">
 						<TargetButton
 							active={!isCloud}
 							icon={<MonitorIcon className="size-3" />}
-							label="Local"
+							label={t("settings.apiConfig.local")}
 							onClick={() => setTarget("local")}
 						/>
 						<TargetButton
 							active={isCloud}
 							icon={<CloudIcon className="size-3" />}
-							label="Cloud"
+							label={t("settings.apiConfig.cloud")}
 							onClick={() => setTarget("cloud")}
 						/>
 					</div>
@@ -72,6 +74,7 @@ const LocalModelSettings = ({
 	currentTab,
 	setCurrentTab,
 }: Pick<ApiConfigurationSectionProps, "initialModelTab"> & { currentTab: Mode; setCurrentTab: (tab: Mode) => void }) => {
+	const { t } = useTranslation()
 	const { planActSeparateModelsSetting, mode, apiConfiguration } = useExtensionState()
 	const { handleFieldsChange } = useApiConfigurationHandlers()
 	return (
@@ -88,7 +91,7 @@ const LocalModelSettings = ({
 								opacity: 1,
 								cursor: "pointer",
 							}}>
-							Plan Mode
+							{t("settings.apiConfig.planMode")}
 						</TabButton>
 						<TabButton
 							disabled={currentTab === "act"}
@@ -98,7 +101,7 @@ const LocalModelSettings = ({
 								opacity: 1,
 								cursor: "pointer",
 							}}>
-							Act Mode
+							{t("settings.apiConfig.actMode")}
 						</TabButton>
 					</div>
 
@@ -131,11 +134,10 @@ const LocalModelSettings = ({
 							console.error("Failed to update separate models setting:", error)
 						}
 					}}>
-					Use different models for Plan and Act modes
+					{t("settings.apiConfig.separateModels")}
 				</VSCodeCheckbox>
 				<p className="text-xs mt-[5px] text-(--vscode-descriptionForeground)">
-					Switching between Plan and Act mode will persist the API and model used in the previous mode. This may be
-					helpful e.g. when using a strong reasoning model to architect a plan for a cheaper coding model to act on.
+					{t("settings.apiConfig.separateModelsHint")}
 				</p>
 			</div>
 		</>
@@ -143,6 +145,7 @@ const LocalModelSettings = ({
 }
 
 const CloudModelSettings = () => {
+	const { t } = useTranslation()
 	const { nextCloudModelId, cloudModelId, currentCloudTask, clinePassSubscribed } = useExtensionState()
 	const { activeOrganization } = useClineAuth()
 	const { isClinePassEnabled, openSubscribePage } = useClinePassPromo()
@@ -161,13 +164,14 @@ const CloudModelSettings = () => {
 	return (
 		<>
 			<p className="text-xs m-0 text-(--vscode-descriptionForeground)">
-				Cloud tasks run in an isolated sandbox on a Cline model. Usage-Billing models use Cline credits
-				{includeClinePass ? ", ClinePass models use your subscription," : ""} and ClineFree models are free with limited
-				usage. This model is separate from your local Plan and Act models.
+				{t("settings.apiConfig.cloudIntro", {
+					clinePassClause: includeClinePass ? t("settings.apiConfig.cloudIntroClinePassClause") : "",
+				})}
 			</p>
 			{runningModelId && (
 				<p className="text-xs m-0 text-(--vscode-descriptionForeground)">
-					The current cloud task runs on <code>{runningModelId}</code>. A model change applies to the next cloud task.
+					{t("settings.apiConfig.runningModelPrefix")} <code>{runningModelId}</code>
+					{t("settings.apiConfig.runningModelSuffix")}
 				</p>
 			)}
 			<ClineModelPicker
@@ -177,13 +181,14 @@ const CloudModelSettings = () => {
 						<div className="flex items-start gap-2 rounded-sm bg-[var(--vscode-textBlockQuote-background)] px-2.5 py-2 mb-1.5">
 							<Sparkles className="size-3.5 shrink-0 mt-0.5 text-[var(--vscode-charts-yellow)]" />
 							<div className="grow text-xs text-description">
-								These models need a <span className="font-semibold text-foreground">ClinePass</span> subscription,
-								a low-cost monthly plan for the latest open-weights models.{" "}
+								{t("settings.apiConfig.clinePassNoticeBefore")}{" "}
+								<span className="font-semibold text-foreground">ClinePass</span>{" "}
+								{t("settings.apiConfig.clinePassNoticeAfter")}{" "}
 								<button
 									className="cursor-pointer border-0 bg-transparent p-0 text-xs text-[var(--vscode-textLink-foreground)] underline hover:text-[var(--vscode-textLink-activeForeground,var(--vscode-textLink-foreground))]"
 									onClick={openSubscribePage}
 									type="button">
-									Subscribe
+									{t("settings.apiConfig.subscribe")}
 								</button>
 							</div>
 						</div>

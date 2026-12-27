@@ -1,6 +1,7 @@
 import { StringRequest } from "@shared/proto/cline/common"
 import { VSCodeButton } from "@vscode/webview-ui-toolkit/react"
 import { useEffect, useState } from "react"
+import { useTranslation } from "react-i18next"
 import { ClineAuthStatus } from "@/components/account/ClineAuthStatus"
 import { useClineAuth, useClineSignIn } from "@/context/ClineAuthContext"
 import { useExtensionState } from "@/context/ExtensionStateContext"
@@ -8,6 +9,7 @@ import { useClineProviderCapabilities } from "@/hooks/useClineProviderCapabiliti
 import { UiServiceClient } from "@/services/grpc-client"
 
 export const ClineAccountInfoCard = ({ usageLink }: { usageLink?: string }) => {
+	const { t } = useTranslation()
 	const { clineUser } = useClineAuth()
 	const { navigateToAccount } = useExtensionState()
 	const { canSignUp } = useClineProviderCapabilities()
@@ -41,12 +43,12 @@ export const ClineAccountInfoCard = ({ usageLink }: { usageLink?: string }) => {
 		<div className="max-w-[600px]">
 			{user ? (
 				<VSCodeButton appearance="secondary" onClick={handleShowAccount}>
-					View Billing & Usage
+					{t("settings.accountInfo.viewBillingUsage")}
 				</VSCodeButton>
 			) : (
 				<div className="flex flex-col gap-3">
 					<VSCodeButton className="mt-0" disabled={isLoginLoading} onClick={handleLogin}>
-						{canSignUp ? "Sign Up with Cline" : "Sign in to Cline"}
+						{canSignUp ? t("account.welcome.signUp") : t("account.welcome.signIn")}
 						{isLoginLoading && (
 							<span className="ml-1 animate-spin">
 								<span className="codicon codicon-refresh" />

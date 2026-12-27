@@ -6,6 +6,7 @@ import { EmptyRequest } from "@shared/proto/cline/common"
 import { VSCodeButton, VSCodeDivider, VSCodeDropdown, VSCodeOption, VSCodeTag } from "@vscode/webview-ui-toolkit/react"
 import { LoaderCircleIcon } from "lucide-react"
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useTranslation } from "react-i18next"
 import { useInterval } from "react-use"
 import { CloudGitHubCard } from "@/components/cloud/CloudGitHubCard"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
@@ -47,10 +48,11 @@ const ClineEnvOptions = ["Production", "Staging", "Local"] as const
 
 const AccountView = ({ onDone, clineUser, organizations, activeOrganization }: AccountViewProps) => {
 	const { environment } = useExtensionState()
+	const { t } = useTranslation()
 
 	return (
 		<div className="fixed inset-0 flex flex-col overflow-hidden">
-			<ViewHeader environment={environment} onDone={onDone} showEnvironmentSuffix title="Account" />
+			<ViewHeader environment={environment} onDone={onDone} showEnvironmentSuffix title={t("account.title")} />
 			<div className="grow flex flex-col px-5 overflow-y-auto">
 				{clineUser?.uid ? (
 					<ClineAccountView
@@ -71,6 +73,7 @@ const AccountView = ({ onDone, clineUser, organizations, activeOrganization }: A
 const ClineAccountView = ({ clineUser, userOrganizations, activeOrganization, clineEnv }: ClineAccountViewProps) => {
 	const { email, displayName, appBaseUrl, uid } = clineUser
 	const { remoteConfigSettings, environment, cloudSessionsEnabled } = useExtensionState()
+	const { t } = useTranslation()
 
 	// Determine if dropdown should be locked by remote config
 	const isLockedByRemoteConfig = Object.keys(remoteConfigSettings || {}).length > 0
@@ -164,7 +167,7 @@ const ClineAccountView = ({ clineUser, userOrganizations, activeOrganization, cl
 											disabled={!!accountSwitch || isLockedByRemoteConfig}
 											onChange={handleOrganizationChange}>
 											<VSCodeOption key="personal" value={uid}>
-												Personal
+												{t("account.personal")}
 											</VSCodeOption>
 											{userOrganizations?.map((org: UserOrganization) => (
 												<VSCodeOption key={org.organizationId} value={org.organizationId}>
@@ -174,30 +177,30 @@ const ClineAccountView = ({ clineUser, userOrganizations, activeOrganization, cl
 										</VSCodeDropdown>
 									</TooltipTrigger>
 									<TooltipContent hidden={!isLockedByRemoteConfig}>
-										This cannot be changed while your organization has remote configuration enabled.
+										{t("account.remoteConfigLockedTooltip")}
 									</TooltipContent>
 								</Tooltip>
 								{accountSwitch ? (
 									<LoaderCircleIcon
-										aria-label="Switching account"
+										aria-label={t("account.switchingAccount")}
 										className="size-4 shrink-0 animate-spin text-description"
 									/>
 								) : (
 									activeOrganization && (
-										<VSCodeTag className="text-xs p-2" title="Role">
-											{getMainRole(activeOrganization.roles)}
+										<VSCodeTag className="text-xs p-2" title={t("account.role")}>
+											{t(getMainRole(activeOrganization.roles) ?? "account.roles.member")}
 										</VSCodeTag>
 									)
 								)}
 							</div>
 							{accountSwitchError && (
 								<div className="mt-1 text-xs text-error" role="alert">
-									Could not confirm account switch: {accountSwitchError}
+									{t("account.switchFailed", { error: accountSwitchError })}
 								</div>
 							)}
 							{accountSwitch?.slow && (
 								<div className="mt-1 text-xs text-description" role="status">
-									Account switch is still pending. You can navigate while it finishes.
+									{t("account.switchPending")}
 								</div>
 							)}
 						</div>
@@ -210,16 +213,16 @@ const ClineAccountView = ({ clineUser, userOrganizations, activeOrganization, cl
 				<div className="w-full flex gap-2 flex-col min-[225px]:flex-row">
 					<div className="w-full min-[225px]:w-1/2">
 						<VSCodeButtonLink appearance="primary" className="w-full" href={getClineUris(clineUrl, "dashboard").href}>
-							Dashboard
+							{t("account.dashboard")}
 						</VSCodeButtonLink>
 					</div>
 					<VSCodeButton appearance="secondary" className="w-full min-[225px]:w-1/2" onClick={() => handleSignOut()}>
-						Log out
+						{t("account.logOut")}
 					</VSCodeButton>
 				</div>
 				{privacySettingsUrl && (
 					<VSCodeButtonLink appearance="secondary" className="w-full mt-2" href={privacySettingsUrl}>
-						Privacy settings
+						{t("account.privacySettings")}
 					</VSCodeButtonLink>
 				)}
 
@@ -256,7 +259,7 @@ const ClineAccountView = ({ clineUser, userOrganizations, activeOrganization, cl
 				{isClineTester && environment !== "selfHosted" && (
 					<div className="w-full gap-1 items-end">
 						<VSCodeDivider className="w-full my-3" />
-						<div className="text-sm font-semibold">Cline Environment</div>
+						<div className="text-sm font-semibold">{t("account.clineEnvironment")}</div>
 						<VSCodeDropdown
 							className="w-full mt-1"
 							currentValue={clineEnv}

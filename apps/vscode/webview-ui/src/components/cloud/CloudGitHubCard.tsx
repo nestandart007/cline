@@ -2,6 +2,7 @@ import { EmptyRequest } from "@shared/proto/cline/common"
 import { VSCodeButton } from "@vscode/webview-ui-toolkit/react"
 import { CheckCircle2Icon, CloudIcon, LoaderCircleIcon, RefreshCcwIcon } from "lucide-react"
 import { useEffect, useState } from "react"
+import { useTranslation } from "react-i18next"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 import { useGitHubConnection } from "@/hooks/useGitHubConnection"
 import { cn } from "@/lib/utils"
@@ -16,6 +17,7 @@ import { editorName } from "@/utils/editorName"
 export function CloudGitHubCard() {
 	const { hostName } = useExtensionState()
 	const { connection, loading, refresh } = useGitHubConnection(true)
+	const { t } = useTranslation()
 	const [waiting, setWaiting] = useState(false)
 
 	const connect = () => {
@@ -37,9 +39,9 @@ export function CloudGitHubCard() {
 		<div className="flex flex-col gap-2 rounded-md border border-border-panel px-3 py-2.5">
 			<div className="flex items-center gap-2">
 				<CloudIcon className="size-4 text-description" />
-				<span className="text-sm font-medium">Cline Cloud</span>
+				<span className="text-sm font-medium">{t("cloud.githubCard.title")}</span>
 				<button
-					aria-label="Refresh GitHub connection"
+					aria-label={t("cloud.githubCard.refreshAriaLabel")}
 					className="ml-auto cursor-pointer border-0 bg-transparent p-0 text-description hover:text-foreground"
 					onClick={() => void refresh()}
 					type="button">
@@ -48,36 +50,35 @@ export function CloudGitHubCard() {
 			</div>
 			<div className="flex items-start gap-2 text-xs">
 				{connection?.error ? (
-					<span className="text-error">Could not check GitHub: {connection.error}</span>
+					<span className="text-error">{t("cloud.githubCard.checkError", { error: connection.error })}</span>
 				) : !connection ? (
 					<span className="inline-flex items-center gap-1 text-description">
-						<LoaderCircleIcon className="size-3 animate-spin" /> Checking GitHub connection…
+						<LoaderCircleIcon className="size-3 animate-spin" /> {t("cloud.githubCard.checking")}
 					</span>
 				) : connected ? (
 					<span className="inline-flex items-center gap-1.5 text-description">
 						<CheckCircle2Icon className="size-3.5 text-[var(--vscode-charts-green)]" />
 						<span>
-							<span className="text-foreground">GitHub connected</span>
+							<span className="text-foreground">{t("cloud.githubCard.connected")}</span>
 							{" · "}
 							{repoCount === 0
-								? "no repositories accessible yet"
-								: `${repoCount} ${repoCount === 1 ? "repository" : "repositories"} accessible`}
+								? t("cloud.githubCard.noRepositories")
+								: t("cloud.githubCard.repoCount", { count: repoCount })}
 						</span>
 					</span>
 				) : (
 					<span className="text-description">
-						Connect GitHub to run tasks in isolated cloud sandboxes that keep working after you close{" "}
-						{editorName(hostName)}.
+						{t("cloud.githubCard.connectHint", { editor: editorName(hostName) })}
 					</span>
 				)}
 			</div>
 			<div className="flex items-center gap-2">
 				<VSCodeButton appearance={connected ? "secondary" : "primary"} onClick={connect}>
-					{connected ? "Manage repository access" : "Connect GitHub"}
+					{connected ? t("cloud.githubCard.manageAccess") : t("cloud.githubCard.connect")}
 				</VSCodeButton>
 				{waiting && !(connected && repoCount > 0) && (
 					<span className="inline-flex items-center gap-1 text-xs text-description">
-						<LoaderCircleIcon className="size-3 animate-spin" /> Waiting for GitHub…
+						<LoaderCircleIcon className="size-3 animate-spin" /> {t("cloud.githubCard.waiting")}
 					</span>
 				)}
 			</div>

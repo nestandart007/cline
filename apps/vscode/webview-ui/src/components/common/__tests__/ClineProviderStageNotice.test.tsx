@@ -1,6 +1,7 @@
 import type { ApiConfiguration } from "@shared/api"
 import { type ClineProviderStage, clineProviderStageNotice } from "@shared/cline-provider-stage"
 import { fireEvent, render, screen } from "@testing-library/react"
+import "@/i18n"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 import { StateServiceClient } from "@/services/grpc-client"

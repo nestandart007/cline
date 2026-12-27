@@ -36,7 +36,7 @@ describe("providerSettingsRegistry", () => {
 		).toEqual({
 			allowsCustomIds: false,
 			baseUrlField: {
-				label: "Use custom base URL",
+				label: "settings.providers.useCustomBaseUrl",
 				placeholder: "Default: https://generativelanguage.googleapis.com",
 			},
 			providerId: "gemini",
@@ -106,7 +106,7 @@ describe("providerSettingsRegistry", () => {
 		).toEqual({
 			allowsCustomIds: false,
 			baseUrlField: {
-				label: "Base URL",
+				label: "settings.providers.baseUrl",
 				placeholder: "https://api.minimax.io/anthropic",
 			},
 			providerId: "minimax",
@@ -121,7 +121,7 @@ describe("providerSettingsRegistry", () => {
 		).toEqual({
 			allowsCustomIds: true,
 			baseUrlField: {
-				label: "Base URL",
+				label: "settings.providers.baseUrl",
 				placeholder: "https://api.together.xyz/v1",
 			},
 			providerId: "together",
@@ -168,7 +168,7 @@ describe("providerSettingsRegistry", () => {
 		expect(getFallbackGenericProviderSettings("gemini")).toEqual({
 			allowsCustomIds: false,
 			baseUrlField: {
-				label: "Use custom base URL",
+				label: "settings.providers.useCustomBaseUrl",
 				placeholder: "Default: https://generativelanguage.googleapis.com",
 			},
 			providerId: "gemini",
@@ -178,7 +178,7 @@ describe("providerSettingsRegistry", () => {
 		expect(getFallbackGenericProviderSettings("minimax")).toEqual({
 			allowsCustomIds: false,
 			baseUrlField: {
-				label: "Base URL",
+				label: "settings.providers.baseUrl",
 				placeholder: "https://api.minimax.io/anthropic",
 			},
 			providerId: "minimax",
@@ -188,7 +188,7 @@ describe("providerSettingsRegistry", () => {
 		expect(getFallbackGenericProviderSettings("together")).toEqual({
 			allowsCustomIds: true,
 			baseUrlField: {
-				label: "Base URL",
+				label: "settings.providers.baseUrl",
 				placeholder: "https://api.together.xyz/v1",
 			},
 			providerId: "together",
@@ -198,7 +198,7 @@ describe("providerSettingsRegistry", () => {
 		expect(getFallbackGenericProviderSettings("gemini")).toEqual({
 			allowsCustomIds: false,
 			baseUrlField: {
-				label: "Use custom base URL",
+				label: "settings.providers.useCustomBaseUrl",
 				placeholder: "Default: https://generativelanguage.googleapis.com",
 			},
 			providerId: "gemini",

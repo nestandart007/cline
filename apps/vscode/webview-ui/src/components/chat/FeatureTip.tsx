@@ -1,5 +1,6 @@
 import { LightbulbIcon } from "lucide-react"
 import { memo, useCallback, useEffect, useRef, useState } from "react"
+import { useTranslation } from "react-i18next"
 import { cn } from "@/lib/utils"
 
 interface FeatureTipItem {
@@ -8,34 +9,34 @@ interface FeatureTipItem {
 
 const FEATURE_TIPS: FeatureTipItem[] = [
 	{
-		text: "Add a .clinerules file to your project root to give Cline project-specific instructions.",
+		text: "chat.featureTip.tip1",
 	},
 	{
-		text: "Switch to Plan Mode to discuss and plan an approach before Cline takes action.",
+		text: "chat.featureTip.tip2",
 	},
 	{
-		text: "Use @ in the chat input to add files, folders, or URLs as context for your task.",
+		text: "chat.featureTip.tip3",
 	},
 	{
-		text: "Set up MCP Servers to give Cline access to external tools and APIs.",
+		text: "chat.featureTip.tip4",
 	},
 	{
-		text: "Cline creates checkpoints after changes — you can always restore to a previous state.",
+		text: "chat.featureTip.tip5",
 	},
 	{
-		text: "Use /compact to condense long conversations and free up context window space.",
+		text: "chat.featureTip.tip6",
 	},
 	{
-		text: "Enable auto-approve for read-only tools like file reads to speed up exploration.",
+		text: "chat.featureTip.tip7",
 	},
 	{
-		text: "Use the quote button to select text from Cline's response and reference it in your reply.",
+		text: "chat.featureTip.tip8",
 	},
 	{
-		text: "You can drag and drop images into the chat to share screenshots with Cline.",
+		text: "chat.featureTip.tip9",
 	},
 	{
-		text: 'You can disable these tips in Settings → Features → "Feature Tips".',
+		text: "chat.featureTip.tip10",
 	},
 ]
 
@@ -48,6 +49,7 @@ const FADE_DURATION_MS = 300
  * Appears after a brief delay and cycles through tips while Cline is thinking.
  */
 export const FeatureTip = memo(() => {
+	const { t } = useTranslation()
 	const [isVisible, setIsVisible] = useState(false)
 	const [hasFadedIn, setHasFadedIn] = useState(false)
 	const [isFading, setIsFading] = useState(false)
@@ -99,7 +101,7 @@ export const FeatureTip = memo(() => {
 			)}>
 			<LightbulbIcon className="size-3 text-description shrink-0 mt-[1px]" />
 			<span className="text-xs text-description leading-relaxed">
-				<span className="font-medium">Tip:</span> {currentTip.text}
+				<span className="font-medium">{t("chat.featureTip.tipLabel")}</span> {t(currentTip.text)}
 			</span>
 		</div>
 	)

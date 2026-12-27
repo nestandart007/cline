@@ -1,3 +1,4 @@
+import "@/i18n"
 import type { ProviderConfigResponse } from "@shared/proto/cline/models"
 import { ApiFormat } from "@shared/proto/cline/models"
 import { fireEvent, render, screen, waitFor } from "@testing-library/react"
@@ -444,7 +445,7 @@ describe("GenericProviderSettings", () => {
 			<GenericProviderSettings
 				allowsCustomIds={false}
 				baseUrlField={{
-					label: "Use custom base URL",
+					label: "settings.providers.useCustomBaseUrl",
 					placeholder: "Default: https://generativelanguage.googleapis.com",
 				}}
 				currentMode="act"

@@ -2,6 +2,7 @@ import { McpTool } from "@shared/mcp"
 import { ToggleToolAutoApproveRequest } from "@shared/proto/cline/mcp"
 import { convertProtoMcpServersToMcpServers } from "@shared/proto-conversions/mcp/mcp-server-conversion"
 import { VSCodeCheckbox } from "@vscode/webview-ui-toolkit/react"
+import { useTranslation } from "react-i18next"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 import { McpServiceClient } from "@/services/grpc-client"
 
@@ -26,6 +27,7 @@ export const SHOW_MCP_PER_TOOL_AUTO_APPROVE = false
 // read-write, which is wrong for an old server's getters, or needs a noisy
 // third "unknown" label. Rows without a badge say nothing either way.
 const ToolHintBadge = ({ tool }: { tool: McpTool }) => {
+	const { t } = useTranslation()
 	if (tool.annotations?.readOnlyHint !== true) {
 		return null
 	}
@@ -33,13 +35,14 @@ const ToolHintBadge = ({ tool }: { tool: McpTool }) => {
 		<span
 			className="text-description border border-description/40 rounded-sm px-1.5 py-px text-[10px] uppercase tracking-wide shrink-0"
 			data-testid="tool-hint-badge"
-			title="The server declares this tool read-only (readOnlyHint). A hint from the server, not a guarantee.">
-			read-only
+			title={t("mcp.serverRow.readOnlyTooltip")}>
+			{t("mcp.serverRow.readOnly")}
 		</span>
 	)
 }
 
 const McpToolRow = ({ tool, serverName }: McpToolRowProps) => {
+	const { t } = useTranslation()
 	const { autoApprovalSettings } = useExtensionState()
 
 	const { setMcpServers } = useExtensionState()
@@ -88,7 +91,7 @@ const McpToolRow = ({ tool, serverName }: McpToolRowProps) => {
 						data-tool={tool.name}
 						onChange={handleAutoApproveChange}
 						style={{ fontSize: "11px" }}>
-						Auto-approve
+						{t("mcp.serverRow.autoApprove")}
 					</VSCodeCheckbox>
 				)}
 			</div>
@@ -121,7 +124,7 @@ const McpToolRow = ({ tool, serverName }: McpToolRowProps) => {
 								fontSize: "11px",
 								textTransform: "uppercase",
 							}}>
-							Parameters
+							{t("mcp.serverRow.parameters")}
 						</div>
 						{Object.entries(tool.inputSchema.properties as Record<string, any>).map(([paramName, schema]) => {
 							const isRequired =
@@ -159,7 +162,7 @@ const McpToolRow = ({ tool, serverName }: McpToolRowProps) => {
 											overflowWrap: "break-word",
 											wordBreak: "break-word",
 										}}>
-										{schema.description || "No description"}
+										{schema.description || t("mcp.serverRow.noDescription")}
 									</span>
 								</div>
 							)

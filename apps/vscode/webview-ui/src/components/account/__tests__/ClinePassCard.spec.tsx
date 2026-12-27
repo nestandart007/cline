@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { useClinePassPromo } from "@/hooks/useClinePassPromo"
+import "../../../i18n"
 import { ClinePassCard, ClinePassWelcomeCallout } from "../ClinePassCard"
 
 vi.mock("@/hooks/useClinePassPromo", async (importOriginal) => {

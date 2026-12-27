@@ -522,6 +522,7 @@
 			"frequencyDaily": "Daily",
 			"frequencyWeekly": "Weekly",
 			"frequencyOnce": "Once",
+			"defaultPrompt": "Review PRs opened yesterday and summarize issues.",
 			"templates": {
 				"find-critical-bugs": {
 					"title": "Find critical bugs",
@@ -1187,6 +1188,7 @@
 		}
 	},
 	"chat": {
+		"worktreeCreateFailed": "Couldn't create a worktree: {{error}}",
 		"codeDiff": {
 			"noTextualChanges": "No textual changes.",
 			"unchangedPrefix": "⋯",
@@ -1397,7 +1399,8 @@
 			"phaseChecking": "Preparing cloud handoff…",
 			"phaseProvisioning": "Preparing the cloud workspace...",
 			"phaseComplete": "Cloud handoff complete.",
-			"nonImageAttachment": "Cloud handoff only supports image attachments. Remove {{fileName}} and try again."
+			"nonImageAttachment": "Cloud handoff only supports image attachments. Remove {{fileName}} and try again.",
+			"networkFailed": "A network request failed during cloud handoff. Your local conversation is still available."
 		},
 		"cloudOnboarding": {
 			"errorTitle": "Could not reach Cline Cloud",
@@ -1451,7 +1454,9 @@
 		"environmentSelector": {
 			"cloud": "Cloud",
 			"connecting": "Connecting",
+			"defaultHostLabel": "SSH host",
 			"environmentAria": "Environment: {{label}}",
+			"local": "Local",
 			"remote": "Remote",
 			"comingSoon": "Coming soon",
 			"addSshHost": "Add SSH Host",
@@ -1609,6 +1614,10 @@
 			"copyFailedDescription": "The message could not be copied to the clipboard.",
 			"couldNotRestoreCheckpoint": "Could not restore checkpoint.",
 			"couldNotRestartFromMessage": "Could not restart from this message.",
+			"noActiveSessionToRestore": "No active session to restore",
+			"waitBeforeUndo": "Wait for the current turn to finish before undoing",
+			"noActiveSessionToFork": "No active session to fork.",
+			"waitBeforeFork": "Wait for the current turn to finish before forking.",
 			"couldNotForkSession": "Could not fork session.",
 			"thinking": "Thinking...",
 			"switchingSession": "Switching session...",
@@ -1865,6 +1874,7 @@
 		"beta": "Beta",
 		"betaTitle": "{{product}} — beta builds install side by side with the stable app and update from the beta channel",
 		"expandSidebar": "Expand sidebar",
+		"toggleSidebar": "Toggle Sidebar",
 		"actionsAriaLabel": "Sidebar actions",
 		"session": "Session",
 		"newSessionTitle": "Start a new session",
@@ -1983,6 +1993,7 @@
 			"waitingForBrowser": "Waiting for browser...",
 			"signIn": "Sign in",
 			"cancel": "Cancel",
+			"cancelSignInFailed": "Could not cancel sign-in: {{error}}",
 			"signUp": "Sign up",
 			"confirmCode": "Confirm this code in your browser: ",
 			"signInFailed": "Sign in failed: {{error}}",
@@ -2102,6 +2113,14 @@
 		"session": {
 			"openRunFailed": "Unable to open run",
 			"renameFailed": "Rename failed",
+			"renameFailedDescription": "The session title could not be updated.",
+			"pinFailed": "Pin failed",
+			"unpinFailed": "Unpin failed",
+			"updateFailedDescription": "The session could not be updated.",
+			"forkFailed": "Fork failed",
+			"forkFailedDescription": "The session could not be forked.",
+			"loadMoreFailed": "Could not load more sessions",
+			"loadMoreFailedDescription": "Session history is unavailable right now.",
 			"deleteFailed": "Delete failed",
 			"deleteFailedDescription": "The session could not be removed from local history.",
 			"deleteQuestion": "Delete Session?",
@@ -2209,6 +2228,37 @@
 	},
 	"sessionImport": {
 		"summarizingHistory": "Summarizing the imported {{tool}} history..."
+	},
+	"credentialHints": {
+		"missingApiKey": "Missing API key for provider \"{{provider}}\". Add credentials in Settings, or switch providers.",
+		"cliReauth": "Sign in again with the `{{command}}` CLI in a terminal, then try again.",
+		"clineAccount": "Sign in to Cline again in Settings → Account, then try again.",
+		"generic": "Sign in again using your provider's authentication method, then try again.",
+		"providers": "Check your model connection in Settings → Providers (or sign in with Cline), then try again."
+	},
+	"desktopNotifications": {
+		"taskCompletedTitle": "Task completed",
+		"taskCompletedBody": "Cline finished working and the result is ready.",
+		"taskFailedTitle": "Task failed",
+		"taskFailedBody": "Cline encountered an error while running this task.",
+		"approvalNeededTitle": "Approval needed",
+		"approvalNeededBody": "{{tool}} is waiting for your approval.",
+		"toolFallback": "A tool",
+		"questionAskedTitle": "Cline has a question",
+		"questionAskedBody": "Open this task to answer Cline's question."
+	},
+	"runErrors": {
+		"failed": "The run failed",
+		"failedWithDetail": "The run failed: {{detail}}",
+		"failedNoResponse": "The run failed before a response was produced."
+	},
+	"backendErrors": {
+		"workspaceRestoreBusy": "Wait for all turns in this workspace to finish before restoring it",
+		"workspaceRestoreSend": "Cannot send a prompt while the session workspace is being restored",
+		"compactWhileRunning": "Cannot compact while a response is in progress. Try again once the current turn finishes.",
+		"noMessagesToCompact": "No messages to compact.",
+		"compactionInProgress": "Compaction is in progress. Stop it before sending another message.",
+		"providerSwitchInProgress": "A provider switch is already in progress"
 	},
 	"sessionCommandBar": {
 		"dialogDescription": "Search messages across all Cline sessions",

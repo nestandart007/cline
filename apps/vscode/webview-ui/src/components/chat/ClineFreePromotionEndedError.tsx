@@ -1,4 +1,5 @@
 import { VSCodeButton } from "@vscode/webview-ui-toolkit/react"
+import { useTranslation } from "react-i18next"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 
 // Shown when a request targets a retired cline-free/ model: once its free
@@ -7,21 +8,22 @@ import { useExtensionState } from "@/context/ExtensionStateContext"
 // with the CLI's "/model" hint replaced by a button into the model picker.
 const ClineFreePromotionEndedError = () => {
 	const { navigateToSettingsModelPicker } = useExtensionState()
+	const { t } = useTranslation()
 
 	return (
 		<div
 			className="p-2 border-none rounded-md mb-2 bg-(--vscode-textBlockQuote-background)"
 			data-testid="cline-free-promotion-ended-error">
-			<div className="text-error mb-2">Free model promotion ended</div>
+			<div className="text-error mb-2">{t("chat.errors.freePromotionEnded")}</div>
 			<div className="text-(--vscode-descriptionForeground) text-xs wrap-anywhere">
-				The free promotion for this model has ended and it is no longer available.
+				{t("chat.errors.freePromotionEndedDesc")}
 			</div>
-			<div className="text-(--vscode-descriptionForeground) text-xs mt-2">Select another model to continue.</div>
+			<div className="text-(--vscode-descriptionForeground) text-xs mt-2">{t("chat.errors.selectAnotherModel")}</div>
 			<VSCodeButton
 				appearance="primary"
 				className="w-full mt-3"
 				onClick={() => navigateToSettingsModelPicker({ targetSection: "api-config" })}>
-				Select a Model
+				{t("chat.errors.selectAModel")}
 			</VSCodeButton>
 		</div>
 	)

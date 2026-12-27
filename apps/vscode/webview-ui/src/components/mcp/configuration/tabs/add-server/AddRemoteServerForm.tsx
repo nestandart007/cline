@@ -3,6 +3,7 @@ import { AddRemoteMcpServerRequest, McpServers } from "@shared/proto/cline/mcp"
 import { convertProtoMcpServersToMcpServers } from "@shared/proto-conversions/mcp/mcp-server-conversion"
 import { VSCodeButton, VSCodeLink, VSCodeRadio, VSCodeRadioGroup, VSCodeTextField } from "@vscode/webview-ui-toolkit/react"
 import { useState } from "react"
+import { useTranslation } from "react-i18next"
 import { LINKS } from "@/constants"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 import { McpServiceClient } from "@/services/grpc-client"
@@ -16,6 +17,7 @@ type AddRemoteServerFormProps = {
 }
 
 const AddRemoteServerForm = ({ onCancel, onServerAdded, showEditConfiguration = true }: AddRemoteServerFormProps) => {
+	const { t } = useTranslation()
 	const [serverName, setServerName] = useState("")
 	const [serverUrl, setServerUrl] = useState("")
 	const [transportType, setTransportType] = useState<TransportType>("streamableHttp")
@@ -27,19 +29,19 @@ const AddRemoteServerForm = ({ onCancel, onServerAdded, showEditConfiguration = 
 		e.preventDefault()
 
 		if (!serverName.trim()) {
-			setError("Server name is required")
+			setError(t("mcp.addRemoteServer.errorNameRequired"))
 			return
 		}
 
 		if (!serverUrl.trim()) {
-			setError("Server URL is required")
+			setError(t("mcp.addRemoteServer.errorUrlRequired"))
 			return
 		}
 
 		try {
 			new URL(serverUrl)
 		} catch (_err) {
-			setError("Invalid URL format")
+			setError(t("mcp.addRemoteServer.errorInvalidUrl"))
 			return
 		}
 
@@ -65,16 +67,16 @@ const AddRemoteServerForm = ({ onCancel, onServerAdded, showEditConfiguration = 
 			onServerAdded()
 		} catch (error) {
 			setIsSubmitting(false)
-			setError(error instanceof Error ? error.message : "Failed to add server")
+			setError(error instanceof Error ? error.message : t("mcp.addRemoteServer.errorFailedToAdd"))
 		}
 	}
 
 	return (
 		<div className="p-4 px-5">
 			<div className="text-(--vscode-foreground) mb-2">
-				Add a remote MCP server by providing a name and its URL endpoint. Learn more{" "}
+				{t("mcp.addRemoteServer.descriptionStart")}
 				<VSCodeLink href={LINKS.DOCUMENTATION.REMOTE_MCP_SERVER_DOCS} style={{ display: "inline" }}>
-					here.
+					{t("mcp.addRemoteServer.descriptionLink")}
 				</VSCodeLink>
 			</div>
 
@@ -89,7 +91,7 @@ const AddRemoteServerForm = ({ onCancel, onServerAdded, showEditConfiguration = 
 						}}
 						placeholder="mcp-server"
 						value={serverName}>
-						Server Name
+						{t("mcp.addRemoteServer.serverName")}
 					</VSCodeTextField>
 				</div>
 
@@ -103,12 +105,14 @@ const AddRemoteServerForm = ({ onCancel, onServerAdded, showEditConfiguration = 
 						}}
 						placeholder="https://example.com/mcp-server"
 						value={serverUrl}>
-						Server URL
+						{t("mcp.addRemoteServer.serverUrl")}
 					</VSCodeTextField>
 				</div>
 
 				<div className="mb-3">
-					<label className={`block text-sm font-medium mb-2 ${isSubmitting ? "opacity-50" : ""}`}>Transport Type</label>
+					<label className={`block text-sm font-medium mb-2 ${isSubmitting ? "opacity-50" : ""}`}>
+						{t("mcp.addRemoteServer.transportType")}
+					</label>
 					<VSCodeRadioGroup
 						disabled={isSubmitting}
 						onChange={(e) => {
@@ -117,10 +121,10 @@ const AddRemoteServerForm = ({ onCancel, onServerAdded, showEditConfiguration = 
 						}}
 						value={transportType}>
 						<VSCodeRadio checked={transportType === "streamableHttp"} value="streamableHttp">
-							Streamable HTTP
+							{t("mcp.addRemoteServer.streamableHttp")}
 						</VSCodeRadio>
 						<VSCodeRadio checked={transportType === "sse"} value="sse">
-							SSE (Legacy)
+							{t("mcp.addRemoteServer.sseLegacy")}
 						</VSCodeRadio>
 					</VSCodeRadioGroup>
 				</div>
@@ -128,7 +132,7 @@ const AddRemoteServerForm = ({ onCancel, onServerAdded, showEditConfiguration = 
 				{error && <div className="mb-3 text-(--vscode-errorForeground)">{error}</div>}
 
 				<VSCodeButton className="w-full" disabled={isSubmitting} type="submit">
-					{isSubmitting ? "Connecting..." : "Add Server"}
+					{isSubmitting ? t("mcp.addRemoteServer.connecting") : t("mcp.addRemoteServer.addServer")}
 				</VSCodeButton>
 
 				{onCancel && (
@@ -139,7 +143,7 @@ const AddRemoteServerForm = ({ onCancel, onServerAdded, showEditConfiguration = 
 						onClick={onCancel}
 						style={{ marginTop: "8px" }}
 						type="button">
-						Cancel
+						{t("mcp.addRemoteServer.cancel")}
 					</VSCodeButton>
 				)}
 
@@ -152,7 +156,7 @@ const AddRemoteServerForm = ({ onCancel, onServerAdded, showEditConfiguration = 
 							})
 						}}
 						style={{ width: "100%", marginBottom: "5px", marginTop: 15 }}>
-						Edit Configuration
+						{t("marketplace.editConfiguration")}
 					</VSCodeButton>
 				)}
 			</form>

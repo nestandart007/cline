@@ -6,6 +6,7 @@ import { normalizeTitle } from "@/components/utils";
 import { toast } from "@/hooks/use-toast";
 import { humanizeCloudSessionError } from "@/lib/cloud-session-error";
 import { desktopClient } from "@/lib/desktop-client";
+import i18n from "@/lib/i18n";
 import type {
 	SessionHistoryItem,
 	SessionHistoryStatus,
@@ -1577,12 +1578,12 @@ export function useSessionHistory({
 			} catch (error) {
 				toast({
 					variant: "destructive",
-					title: "Rename failed",
+					title: i18n.t("page.session.renameFailed"),
 					// Cloud failures arrive as a machine envelope; never show it raw.
 					description: humanizeCloudSessionError(
 						error instanceof Error
 							? error.message
-							: "The session title could not be updated.",
+							: i18n.t("page.session.renameFailedDescription"),
 					),
 				});
 				return false;
@@ -1638,11 +1639,13 @@ export function useSessionHistory({
 				applyPinned(!pinned);
 				toast({
 					variant: "destructive",
-					title: pinned ? "Pin failed" : "Unpin failed",
+					title: pinned
+						? i18n.t("page.session.pinFailed")
+						: i18n.t("page.session.unpinFailed"),
 					description:
 						error instanceof Error
 							? error.message
-							: "The session could not be updated.",
+							: i18n.t("page.session.updateFailedDescription"),
 				});
 				return false;
 			}
@@ -1706,11 +1709,11 @@ export function useSessionHistory({
 			} catch (error) {
 				toast({
 					variant: "destructive",
-					title: "Fork failed",
+					title: i18n.t("page.session.forkFailed"),
 					description:
 						error instanceof Error
 							? error.message
-							: "The session could not be forked.",
+							: i18n.t("page.session.forkFailedDescription"),
 				});
 				return false;
 			} finally {
@@ -1755,11 +1758,11 @@ export function useSessionHistory({
 			} catch (error) {
 				toast({
 					variant: "destructive",
-					title: "Delete failed",
+					title: i18n.t("page.session.deleteFailed"),
 					description: humanizeCloudSessionError(
 						error instanceof Error
 							? error.message
-							: "The session could not be removed from local history.",
+							: i18n.t("page.session.deleteFailedDescription"),
 					),
 				});
 				return false;
@@ -1791,8 +1794,8 @@ export function useSessionHistory({
 				if (!loaded) {
 					toast({
 						variant: "destructive",
-						title: "Could not load more sessions",
-						description: "Session history is unavailable right now.",
+						title: i18n.t("page.session.loadMoreFailed"),
+						description: i18n.t("page.session.loadMoreFailedDescription"),
 					});
 				}
 				return loaded;

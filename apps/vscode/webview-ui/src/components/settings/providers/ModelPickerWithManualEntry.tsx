@@ -1,6 +1,7 @@
 import { type ModelInfo, openAiModelInfoSafeDefaults } from "@shared/api"
 import { VSCodeButton, VSCodeDropdown, VSCodeOption, VSCodeTextField } from "@vscode/webview-ui-toolkit/react"
 import { useEffect, useState } from "react"
+import { useTranslation } from "react-i18next"
 import type { ProviderId } from "@/context/ExtensionStateContext"
 import { DropdownContainer } from "../common/ModelSelector"
 
@@ -36,6 +37,7 @@ export function ModelPickerWithManualEntry({
 	selectedModel,
 	onSelect,
 }: ModelPickerWithManualEntryProps) {
+	const { t } = useTranslation()
 	const [isManualEntryVisible, setIsManualEntryVisible] = useState(false)
 	const [customModelId, setCustomModelId] = useState(() => (selectedModel.modelId in models ? "" : selectedModel.modelId))
 	const modelIds = Object.keys(models).sort((a, b) => a.localeCompare(b))
@@ -74,11 +76,11 @@ export function ModelPickerWithManualEntry({
 	return (
 		<div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
 			<label htmlFor="provider-model-picker">
-				<span className="font-medium">Model</span>
+				<span className="font-medium">{t("settings.providers.model")}</span>
 			</label>
 
-			{isStale && <div role="status">Model list may be stale for the current provider configuration.</div>}
-			{isLoading && <div role="status">Loading models…</div>}
+			{isStale && <div role="status">{t("settings.providers.modelListStale")}</div>}
+			{isLoading && <div role="status">{t("settings.providers.loadingModels")}</div>}
 			{error && (
 				<div role="alert" style={{ color: "var(--vscode-errorForeground)", fontSize: "12px" }}>
 					{error}
@@ -88,7 +90,7 @@ export function ModelPickerWithManualEntry({
 			{hasModels && (
 				<DropdownContainer className="dropdown-container">
 					<VSCodeDropdown
-						aria-label="Model"
+						aria-label={t("settings.providers.model")}
 						className="w-full"
 						id="provider-model-picker"
 						key={dropdownKey}
@@ -106,20 +108,26 @@ export function ModelPickerWithManualEntry({
 						}}
 						value={selectedModelInList ? selectedModel.modelId : ""}>
 						{!selectedModelInList && allowsCustomIds && selectedModel.modelId && (
-							<VSCodeOption value="">{selectedModel.modelId} (not in current list)</VSCodeOption>
+							<VSCodeOption value="">
+								{selectedModel.modelId} {t("settings.providers.modelPicker.notInList")}
+							</VSCodeOption>
 						)}
 						{modelIds.map((modelId) => (
 							<VSCodeOption className="break-words whitespace-normal max-w-full" key={modelId} value={modelId}>
 								{modelId}
 							</VSCodeOption>
 						))}
-						{allowsCustomIds && <VSCodeOption value="__custom__">Use custom model ID…</VSCodeOption>}
+						{allowsCustomIds && (
+							<VSCodeOption value="__custom__">{t("settings.providers.useCustomModelId")}</VSCodeOption>
+						)}
 					</VSCodeDropdown>
 				</DropdownContainer>
 			)}
 
 			{!selectedModelInList && selectedModel.modelId && hasModels && (
-				<div role="status">Selected model “{selectedModel.modelId}” is not in the current list.</div>
+				<div role="status">
+					{t("settings.providers.modelPicker.selectedNotInList", { modelId: selectedModel.modelId })}
+				</div>
 			)}
 
 			{showManualEntry && (
@@ -134,13 +142,13 @@ export function ModelPickerWithManualEntry({
 								commitCustomModel(customModelId)
 							}
 						}}
-						placeholder="Enter custom model ID"
+						placeholder={t("settings.providers.modelPicker.enterCustomModelId")}
 						style={{ flexGrow: 1 }}
 						value={customModelId}>
-						<span className="font-medium">Custom model ID</span>
+						<span className="font-medium">{t("settings.providers.modelPicker.customModelIdLabel")}</span>
 					</VSCodeTextField>
 					<VSCodeButton appearance="secondary" onClick={() => commitCustomModel(customModelId)}>
-						Use custom model
+						{t("settings.providers.modelPicker.useCustomModel")}
 					</VSCodeButton>
 				</div>
 			)}
