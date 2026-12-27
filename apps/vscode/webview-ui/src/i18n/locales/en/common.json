@@ -870,6 +870,14 @@
 			"issuesBody": "Since you're experiencing repeated shell integration issues, we recommend switching to Background Terminal mode for better reliability.",
 			"bgEnabled": "Background Terminal Enabled",
 			"bgEnable": "Enable Background Terminal (Recommended)"
+		},
+		"input": {
+			"placeholderMessage": "Type a message...",
+			"placeholderTask": "Type your task here..."
+		},
+		"browserSession": {
+			"consoleLogs": "Console Logs",
+			"noNewLogs": "(No new logs)"
 		}
 	},
 	"history": {
