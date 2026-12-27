@@ -1,5 +1,6 @@
 import { isCloudTargetReady } from "@shared/cloud/cloud-sessions"
 import React from "react"
+import { useTranslation } from "react-i18next"
 import ChatTextArea from "@/components/chat/ChatTextArea"
 import QuotedMessagePreview from "@/components/chat/QuotedMessagePreview"
 import { useExtensionState } from "@/context/ExtensionStateContext"
@@ -25,6 +26,7 @@ export const InputSection: React.FC<InputSectionProps> = ({
 	shouldDisableFilesAndImages,
 	selectFilesAndImages,
 }) => {
+	const { t } = useTranslation()
 	const {
 		activeQuote,
 		setActiveQuote,
@@ -69,8 +71,7 @@ export const InputSection: React.FC<InputSectionProps> = ({
 		<>
 			{cloudFilesUnsupported && (
 				<p className="mx-[15px] mt-[10px] mb-0 text-[11px] leading-snug text-description" role="status">
-					Attached files can't be sent to a cloud sandbox. Remove them, or mention them in the prompt and let the agent
-					read them from the repository.
+					{t("chat.inputSection.cloudFilesUnsupported")}
 				</p>
 			)}
 			{activeQuote && (

@@ -400,7 +400,7 @@ const BrowserSessionRow = memo((props: BrowserSessionRowProps) => {
 					}}>
 					{displayState.screenshot ? (
 						<img
-							alt="Browser screenshot"
+							alt={t("chat.browserSession.screenshotAlt")}
 							onClick={() =>
 								FileServiceClient.openImage(StringRequest.create({ value: displayState.screenshot })).catch(
 									(err) => console.error("Failed to open image:", err),
@@ -578,17 +578,17 @@ const BrowserActionBox = ({ action, coordinate, text }: { action: BrowserAction;
 	const getBrowserActionText = (action: BrowserAction, coordinate?: string, text?: string) => {
 		switch (action) {
 			case "launch":
-				return `Launch browser at ${text}`
+				return t("chat.browserSession.launchBrowserAt", { text })
 			case "click":
-				return `Click (${coordinate?.replace(",", ", ")})`
+				return t("chat.browserSession.clickAt", { coordinate: coordinate?.replace(",", ", ") })
 			case "type":
-				return `Type "${text}"`
+				return t("chat.browserSession.typeText", { text })
 			case "scroll_down":
-				return "Scroll down"
+				return t("chat.browserSession.scrollDown")
 			case "scroll_up":
-				return "Scroll up"
+				return t("chat.browserSession.scrollUp")
 			case "close":
-				return "Close browser"
+				return t("chat.browserSession.closeBrowser")
 			default:
 				return action
 		}
@@ -614,7 +614,7 @@ const BrowserCursor: React.FC<{ style?: CSSProperties }> = ({ style }) => {
 
 	return (
 		<img
-			alt="cursor"
+			alt={t("chat.browserSession.cursorAlt")}
 			src={cursorBase64}
 			style={{
 				width: "17px",

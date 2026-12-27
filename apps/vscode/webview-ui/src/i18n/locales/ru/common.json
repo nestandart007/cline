@@ -912,7 +912,15 @@
 			"consoleLogs": "Логи консоли",
 			"noNewLogs": "(Новых логов нет)",
 			"sessionStarted": "Сессия браузера начата",
-			"browseAction": "Действие в браузере: "
+			"browseAction": "Действие в браузере: ",
+			"launchBrowserAt": "Открыть браузер: {{text}}",
+			"clickAt": "Клик ({{coordinate}})",
+			"typeText": "Ввести «{{text}}»",
+			"scrollDown": "Прокрутить вниз",
+			"scrollUp": "Прокрутить вверх",
+			"closeBrowser": "Закрыть браузер",
+			"screenshotAlt": "Скриншот браузера",
+			"cursorAlt": "курсор"
 		},
 		"rowHeaders": {
 			"error": "Ошибка",
@@ -945,7 +953,9 @@
 			"openApiSettings": "Открыть настройки API"
 		},
 		"commandOutput": {
-			"approvalWarning": "Модель определила, что эта команда требует явного одобрения."
+			"approvalWarning": "Модель определила, что эта команда требует явного одобрения.",
+			"clickToOpen": "Нажмите, чтобы открыть: {{path}}",
+			"loggedTo": "📋 Вывод записывается в:"
 		},
 		"slashCommand": {
 			"noMatching": "Подходящие команды не найдены",
@@ -1003,7 +1013,10 @@
 			"searchRetry": "Модель использовала шаблоны поиска, которые ничего не нашли в файле. Повторяю попытку...",
 			"clineignorePart1": "Cline пытался получить доступ к",
 			"clineignorePart2": "который заблокирован",
-			"clineignoreFilePart": "файлом."
+			"clineignoreFilePart": "файлом.",
+			"modelOrEndpointNotFound": "Модель или эндпоинт не найдены. {{guidance}}",
+			"loggedOut": "Похоже, вы вышли из системы – нажмите ниже, чтобы войти",
+			"signInToCline": "Войти в Cline"
 		},
 		"quoteButton": {
 			"quoteSelection": "Цитировать выделение",
@@ -1119,6 +1132,13 @@
 		"markdown": {
 			"toggleToActMode": "Нажмите, чтобы переключить в режим Act",
 			"alreadyActMode": "Уже в режиме Act"
+		},
+		"taskWorkingDirectory": {
+			"tooltip": "Рабочая директория этой задачи — {{cwd}}, она вне текущего рабочего пространства. Cline читает и редактирует файлы и выполняет команды там.",
+			"ariaLabel": "Рабочая директория задачи {{cwd}} вне текущего рабочего пространства"
+		},
+		"inputSection": {
+			"cloudFilesUnsupported": "Прикреплённые файлы нельзя отправить в облачную песочницу. Удалите их или упомяните их в промпте, чтобы агент прочитал их из репозитория."
 		}
 	},
 	"history": {

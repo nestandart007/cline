@@ -130,7 +130,7 @@ const ErrorRow = memo((props: ErrorRowProps) => {
 					// when the status alone carried the verdict.
 					const notFoundGuidance =
 						clineError?.isErrorType(ClineErrorType.NotFound) && !errorMessage.includes(MODEL_NOT_FOUND_GUIDANCE)
-							? `The model or endpoint was not found. ${MODEL_NOT_FOUND_GUIDANCE}`
+							? t("chat.error.modelOrEndpointNotFound", { guidance: MODEL_NOT_FOUND_GUIDANCE })
 							: undefined
 
 					if (clineError?.isErrorType(ClineErrorType.Auth) && isClineUsageBillingProvider) {
@@ -138,10 +138,10 @@ const ErrorRow = memo((props: ErrorRowProps) => {
 							// User is using Cline provider and is not logged in
 							<div className="flex flex-col gap-3">
 								<div className="flex items-center justify-center rounded border border-neutral-500/30 bg-vscode-editor-background p-6 text-center text-vscode-foreground">
-									Whoops looks like you're logged out – click below to sign in
+									{t("chat.error.loggedOut")}
 								</div>
 								<Button className="w-full" disabled={isLoginLoading} onClick={handleSignIn}>
-									Sign in to Cline
+									{t("chat.error.signInToCline")}
 									{isLoginLoading && (
 										<span className="ml-1 animate-spin">
 											<span className="codicon codicon-refresh" />

@@ -912,7 +912,15 @@
 			"consoleLogs": "Console Logs",
 			"noNewLogs": "(No new logs)",
 			"sessionStarted": "Browser Session Started",
-			"browseAction": "Browse Action: "
+			"browseAction": "Browse Action: ",
+			"launchBrowserAt": "Launch browser at {{text}}",
+			"clickAt": "Click ({{coordinate}})",
+			"typeText": "Type \"{{text}}\"",
+			"scrollDown": "Scroll down",
+			"scrollUp": "Scroll up",
+			"closeBrowser": "Close browser",
+			"screenshotAlt": "Browser screenshot",
+			"cursorAlt": "cursor"
 		},
 		"rowHeaders": {
 			"error": "Error",
@@ -945,7 +953,9 @@
 			"openApiSettings": "Open API Settings"
 		},
 		"commandOutput": {
-			"approvalWarning": "The model has determined this command requires explicit approval."
+			"approvalWarning": "The model has determined this command requires explicit approval.",
+			"clickToOpen": "Click to open: {{path}}",
+			"loggedTo": "📋 Output is being logged to:"
 		},
 		"slashCommand": {
 			"noMatching": "No matching commands found",
@@ -1003,7 +1013,10 @@
 			"searchRetry": "The model used search patterns that don't match anything in the file. Retrying...",
 			"clineignorePart1": "Cline tried to access",
 			"clineignorePart2": "which is blocked by the",
-			"clineignoreFilePart": "file."
+			"clineignoreFilePart": "file.",
+			"modelOrEndpointNotFound": "The model or endpoint was not found. {{guidance}}",
+			"loggedOut": "Whoops looks like you're logged out – click below to sign in",
+			"signInToCline": "Sign in to Cline"
 		},
 		"quoteButton": {
 			"quoteSelection": "Quote selection",
@@ -1105,6 +1118,13 @@
 		"markdown": {
 			"toggleToActMode": "Click to toggle to Act Mode",
 			"alreadyActMode": "Already in Act Mode"
+		},
+		"taskWorkingDirectory": {
+			"tooltip": "This task's working directory is {{cwd}}, which is outside the current workspace. Cline reads and edits files and runs commands there.",
+			"ariaLabel": "Task working directory {{cwd}} is outside the current workspace"
+		},
+		"inputSection": {
+			"cloudFilesUnsupported": "Attached files can't be sent to a cloud sandbox. Remove them, or mention them in the prompt and let the agent read them from the repository."
 		}
 	},
 	"history": {

@@ -83,8 +83,8 @@ export const CommandOutputContent = memo(
 								console.error("Failed to open log file:", err),
 							)
 						}}
-						title={`Click to open: ${logFilePath}`}>
-						<span className="shrink-0">📋 Output is being logged to:</span>
+						title={t("chat.commandOutput.clickToOpen", { path: logFilePath })}>
+						<span className="shrink-0">{t("chat.commandOutput.loggedTo")}</span>
 						<span className="text-vscode-textLink-foreground underline break-all">{fileName}</span>
 					</div>
 					{afterLogPath && <CodeBlock forceWrap={true} source={`${"```"}shell\n${afterLogPath}\n${"```"}`} />}

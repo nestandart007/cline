@@ -1,3 +1,4 @@
+import "@/i18n"
 import type { WorkspaceRoot } from "@shared/multi-root/types"
 import { render, screen } from "@testing-library/react"
 import type { PropsWithChildren } from "react"
