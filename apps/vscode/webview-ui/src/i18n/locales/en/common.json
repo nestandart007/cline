@@ -131,6 +131,12 @@
 			"richDisplay": "Rich Display",
 			"markdown": "Markdown"
 		},
+		"apiKeyField": {
+			"enterApiKey": "Enter API Key...",
+			"apiKeyLabel": "{{provider}} API Key",
+			"helpText": "This key is stored locally and only used to make API requests from this extension.",
+			"signupLine": "You can get an API key for {{providerName}} by signing up here."
+		},
 		"apiOptions": {
 			"apiProvider": "API Provider",
 			"remoteManagedTooltip": "Provider options are managed by your organization's remote configuration",

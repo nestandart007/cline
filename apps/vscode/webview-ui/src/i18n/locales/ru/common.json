@@ -131,6 +131,12 @@
 			"richDisplay": "Богатое отображение",
 			"markdown": "Markdown"
 		},
+		"apiKeyField": {
+			"enterApiKey": "Введите API-ключ...",
+			"apiKeyLabel": "API-ключ {{provider}}",
+			"helpText": "Этот ключ хранится локально и используется только для отправки API-запросов из этого расширения.",
+			"signupLine": "Вы можете получить API-ключ для {{providerName}}, зарегистрировавшись здесь."
+		},
 		"apiOptions": {
 			"apiProvider": "Провайдер API",
 			"remoteManagedTooltip": "Варианты провайдеров управляются удалённой конфигурацией вашей организации",
