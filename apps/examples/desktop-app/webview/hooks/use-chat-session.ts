@@ -3049,7 +3049,9 @@ export function useChatSession(environmentId: string) {
 									})
 									.catch((err) => {
 										throw new Error(
-											`Couldn't create a worktree: ${errorMessage(err)}`,
+											i18n.t("chat.worktreeCreateFailed", {
+												error: errorMessage(err),
+											}),
 										);
 									})
 									.then(async (worktree) => {

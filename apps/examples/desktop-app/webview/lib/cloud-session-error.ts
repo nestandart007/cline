@@ -1,4 +1,5 @@
 import { CLINE_ENVIRONMENTS } from "@cline/shared/browser";
+import i18n from "@/lib/i18n";
 
 const CLOUD_SESSION_ERROR_PREFIX = "CLOUD_SESSION_ERROR:";
 
@@ -78,7 +79,7 @@ export function humanizeCloudHandoffError(value: string): string {
 		normalized === "network request failed" ||
 		normalized === "load failed"
 	) {
-		return "A network request failed during cloud handoff. Your local conversation is still available.";
+		return i18n.t("chat.cloudHandoff.networkFailed");
 	}
 	return message;
 }

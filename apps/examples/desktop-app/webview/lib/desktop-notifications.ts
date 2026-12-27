@@ -5,6 +5,7 @@ import {
 	requestPermission,
 } from "@tauri-apps/plugin-notification";
 import { desktopClient, isTauriAvailable } from "@/lib/desktop-client";
+import i18n from "@/lib/i18n";
 import { eventEnvironmentId, sessionKey } from "./session-identity";
 
 const DESKTOP_NOTIFICATION_SETTINGS_STORAGE_KEY =
@@ -330,16 +331,16 @@ export function watchDesktopNotifications(): () => void {
 			void notify({
 				eventType: "taskCompletion",
 				sessionId,
-				title: "Task completed",
-				body: "Cline finished working and the result is ready.",
+				title: i18n.t("desktopNotifications.taskCompletedTitle"),
+				body: i18n.t("desktopNotifications.taskCompletedBody"),
 			});
 			return;
 		}
 		void notify({
 			eventType: "sessionError",
 			sessionId,
-			title: "Task failed",
-			body: detail || "Cline encountered an error while running this task.",
+			title: i18n.t("desktopNotifications.taskFailedTitle"),
+			body: detail || i18n.t("desktopNotifications.taskFailedBody"),
 		});
 	};
 
@@ -420,12 +421,16 @@ export function watchDesktopNotifications(): () => void {
 				) {
 					continue;
 				}
-				const toolName = asNonEmptyString(item.toolName) || "A tool";
+				const toolName =
+					asNonEmptyString(item.toolName) ||
+					i18n.t("desktopNotifications.toolFallback");
 				void notify({
 					eventType: "approvalNeeded",
 					sessionId,
-					title: "Approval needed",
-					body: `${toolName} is waiting for your approval.`,
+					title: i18n.t("desktopNotifications.approvalNeededTitle"),
+					body: i18n.t("desktopNotifications.approvalNeededBody", {
+						tool: toolName,
+					}),
 				});
 			}
 		}),
@@ -450,10 +455,10 @@ export function watchDesktopNotifications(): () => void {
 			void notify({
 				eventType: "questionAsked",
 				sessionId,
-				title: "Cline has a question",
+				title: i18n.t("desktopNotifications.questionAskedTitle"),
 				body:
 					asNonEmptyString(item.question) ||
-					"Open this task to answer Cline's question.",
+					i18n.t("desktopNotifications.questionAskedBody"),
 			});
 		}),
 	];

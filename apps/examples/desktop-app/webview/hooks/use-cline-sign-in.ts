@@ -3,6 +3,7 @@ import {
 	cancelClineOAuthLogin,
 	runProviderOAuthLogin,
 } from "@/lib/provider-connection";
+import i18n from "@/lib/i18n";
 
 export function useClineSignIn({
 	onSuccess,
@@ -47,7 +48,9 @@ export function useClineSignIn({
 			await cancelClineOAuthLogin();
 		} catch (error) {
 			setError(
-				`Could not cancel sign-in: ${error instanceof Error ? error.message : String(error)}`,
+				i18n.t("connect.cancelSignInFailed", {
+					error: error instanceof Error ? error.message : String(error),
+				}),
 			);
 		} finally {
 			setCancelling(false);

@@ -10,6 +10,7 @@ import type {
 	ChatSessionStatus,
 } from "@/lib/chat-schema";
 import { isGitHubRepositoryUrl } from "@/lib/cloud-repositories";
+import i18n from "@/lib/i18n";
 import { normalizeProviderId } from "@/lib/provider-id";
 import type { SessionHistoryStatus } from "@/lib/session-history";
 import { OAUTH_MANAGED_PROVIDERS } from "./constants";
@@ -262,7 +263,9 @@ export function resolveCredentialError(
 	if (config.apiKey.trim().length > 0) {
 		return null;
 	}
-	return `Missing API key for provider "${config.provider}". Add credentials in Settings, or switch providers.`;
+	return i18n.t("credentialHints.missingApiKey", {
+		provider: config.provider,
+	});
 }
 
 /**
@@ -279,15 +282,15 @@ export function resolveCredentialFailureHint(
 	const providerAuth = matchingProviderAuth(providerId, auth);
 	const cli = providerAuth?.localCli;
 	if (cli) {
-		return `Sign in again with the \`${cli.command}\` CLI in a terminal, then try again.`;
+		return i18n.t("credentialHints.cliReauth", { command: cli.command });
 	}
 	if (normalizeProviderId(providerId) === "cline") {
-		return "Sign in to Cline again in Settings → Account, then try again.";
+		return i18n.t("credentialHints.clineAccount");
 	}
 	if (!providerAuth) {
-		return "Sign in again using your provider's authentication method, then try again.";
+		return i18n.t("credentialHints.generic");
 	}
-	return "Check your model connection in Settings → Providers (or sign in with Cline), then try again.";
+	return i18n.t("credentialHints.providers");
 }
 
 /**

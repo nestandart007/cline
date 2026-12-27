@@ -13,6 +13,7 @@ import {
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useFeatureFlags } from "@/hooks/use-feature-flags";
+import i18n from "@/lib/i18n";
 import type { RemoteEnvironmentProfile } from "@/lib/remote-environments";
 import { LOCAL_WORKSPACE_ENVIRONMENT_ID } from "@/lib/workspace-paths";
 
@@ -53,7 +54,10 @@ export function buildEnvironmentSelectorModel(
 		const selected = id === activeEnvironmentId;
 		remoteById.set(id, {
 			id,
-			label: profile.name.trim() || profile.host.trim() || "SSH host",
+			label:
+				profile.name.trim() ||
+				profile.host.trim() ||
+				i18n.t("chat.environmentSelector.defaultHostLabel"),
 			kind: "remote",
 			selected,
 		});
@@ -67,10 +71,14 @@ export function buildEnvironmentSelectorModel(
 
 	return {
 		activeKind: localSelected ? "local" : "remote",
-		activeLabel: activeRemote?.label ?? (localSelected ? "Local" : "Remote"),
+		activeLabel:
+			activeRemote?.label ??
+			(localSelected
+				? i18n.t("chat.environmentSelector.local")
+				: i18n.t("chat.environmentSelector.remote")),
 		local: {
 			id: LOCAL_WORKSPACE_ENVIRONMENT_ID,
-			label: "Local",
+			label: i18n.t("chat.environmentSelector.local"),
 			kind: "local",
 			selected: localSelected,
 		},
@@ -89,10 +97,11 @@ export function EnvironmentSelector({
 	onSelectEnvironment,
 	onAddSshHost,
 }: EnvironmentSelectorProps) {
-	const { t } = useTranslation();
+	const { t, i18n: i18nInstance } = useTranslation();
 	const model = useMemo(
 		() => buildEnvironmentSelectorModel(activeEnvironmentId, profiles),
-		[activeEnvironmentId, profiles],
+		// Rebuild on language change so fallback labels are translated.
+		[activeEnvironmentId, profiles, i18nInstance.language],
 	);
 	const [internalSwitchingId, setInternalSwitchingId] = useState<string | null>(
 		null,

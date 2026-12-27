@@ -12,6 +12,8 @@ import {
 	CLINE_PROVIDER_REMOVED_GUIDANCE,
 	isClineManagedProvider,
 } from "@/lib/cline-provider-stage";
+import i18n from "@/lib/i18n";
+import { DEFAULT_UI_LANGUAGE } from "@/lib/i18n/languages";
 
 /** Error-role notice that is not a failure and is shown verbatim. */
 export const HUB_INTERRUPTED_MESSAGE_KIND = "hub_interrupted";
@@ -64,11 +66,18 @@ export function formatRunError(
 		isClineManagedProvider(providerId) &&
 		/insufficient_credits|not enough credits/i.test(description) &&
 		!description.includes(CLINE_CREDIT_PURCHASES_ENDED_HINT);
+	// The prefix is display text: match it in the current and default language so
+	// transcripts formatted before a language switch still avoid double prefixes.
+	const failurePrefix = i18n.t("runErrors.failed");
+	const defaultFailurePrefix = i18n.t("runErrors.failed", {
+		lng: DEFAULT_UI_LANGUAGE,
+	});
 	const failure = description
-		? description.startsWith("The run failed")
+		? description.startsWith(failurePrefix) ||
+		  description.startsWith(defaultFailurePrefix)
 			? description
-			: `The run failed: ${description}`
-		: "The run failed before a response was produced.";
+			: i18n.t("runErrors.failedWithDetail", { detail: description })
+		: i18n.t("runErrors.failedNoResponse");
 	return [
 		// End the API's sentence before the hint that follows it.
 		outOfCredits && !/[.!?]$/.test(failure) ? `${failure}.` : failure,
