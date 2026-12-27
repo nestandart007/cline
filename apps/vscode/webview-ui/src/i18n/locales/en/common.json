@@ -1004,6 +1004,15 @@
 			"nSteeringMessages_one": "{{count}} steering message",
 			"nSteeringMessages_other": "{{count}} steering messages",
 			"queuedSteeringMixed": "{{queued}} queued, {{steering}} steering"
+		},
+		"completionOutput": {
+			"copyResponse": "Copy response"
+		},
+		"diffEdit": {
+			"openInEditor": "Open file in editor"
+		},
+		"planOutput": {
+			"copyPlanResponse": "Copy plan response"
 		}
 	},
 	"history": {
@@ -1437,6 +1446,10 @@
 			"source": "Source:",
 			"alt": "Alt:",
 			"loadImage": "Load image"
+		},
+		"copyCodeLower": "Copy code",
+		"thumbnails": {
+			"imageUnsupported": "The selected model doesn't support images, so this image will be ignored."
 		}
 	}
 }

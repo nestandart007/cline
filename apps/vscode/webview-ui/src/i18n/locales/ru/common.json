@@ -1010,6 +1010,15 @@
 			"nSteeringMessages_many": "{{count}} управляющих сообщений",
 			"nSteeringMessages_other": "{{count}} управляющих сообщения",
 			"queuedSteeringMixed": "{{queued}} в очереди, {{steering}} управления"
+		},
+		"completionOutput": {
+			"copyResponse": "Копировать ответ"
+		},
+		"diffEdit": {
+			"openInEditor": "Открыть файл в редакторе"
+		},
+		"planOutput": {
+			"copyPlanResponse": "Копировать ответ плана"
 		}
 	},
 	"history": {
@@ -1447,6 +1456,10 @@
 			"source": "Источник:",
 			"alt": "Альт:",
 			"loadImage": "Загрузить изображение"
+		},
+		"copyCodeLower": "Копировать код",
+		"thumbnails": {
+			"imageUnsupported": "Выбранная модель не поддерживает изображения, поэтому это изображение будет проигнорировано."
 		}
 	}
 }
