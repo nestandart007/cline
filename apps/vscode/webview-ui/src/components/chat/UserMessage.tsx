@@ -152,7 +152,7 @@ const UserMessage: React.FC<UserMessageProps> = ({ text, images, files, messageT
 			{workspaceRestorePending && (
 				<i aria-hidden="true" className="codicon codicon-loading codicon-modifier-spin text-xs" />
 			)}
-			{savingMode === "workspace" ? "Restoring..." : "Reset Code"}
+			{savingMode === "workspace" ? t("chat.userMessage.restoring") : t("chat.userMessage.resetCode")}
 		</button>
 	) : null
 

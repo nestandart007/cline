@@ -74,7 +74,7 @@ const CodeAccordian = ({
 						<div className="flex items-center">
 							<span className={`mr-1.5 codicon codicon-${isFeedback ? "feedback" : "output"}`} />
 							<span className="whitespace-nowrap overflow-hidden text-ellipsis mr-2">
-								{isFeedback ? "User Edits" : "Console Logs"}
+								{isFeedback ? t("chat.codeBlock.userEdits") : t("chat.codeBlock.consoleLogs")}
 							</span>
 						</div>
 					) : (

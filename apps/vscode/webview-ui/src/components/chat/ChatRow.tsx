@@ -417,9 +417,7 @@ export const ChatRowContent = memo(
 				case "editedExistingFile":
 					const content = tool?.content || ""
 					const isApplyingPatch = content?.startsWith("%%bash") && !content.endsWith("*** End Patch\nEOF")
-					const editToolTitle = isApplyingPatch
-						? "Cline is creating patches to edit this file:"
-						: "Cline wants to edit this file:"
+					const editToolTitle = isApplyingPatch ? t("chat.rowHeaders.editingPatches") : t("chat.rowHeaders.editFile")
 					return (
 						<div>
 							<div className={HEADER_CLASSNAMES}>
@@ -538,11 +536,11 @@ export const ChatRowContent = memo(
 							<div className={HEADER_CLASSNAMES}>
 								{toolIcon("folder-opened")}
 								{tool.operationIsLocatedInWorkspace === false &&
-									toolIcon("sign-out", "yellow", -90, "This is outside of your workspace")}
+									toolIcon("sign-out", "yellow", -90, t("chat.rowHeaders.outsideWorkspaceGeneric"))}
 								<span style={{ fontWeight: "bold" }}>
 									{message.type === "ask"
-										? "Cline wants to view the top level files in this directory:"
-										: "Cline viewed the top level files in this directory:"}
+										? t("chat.rowHeaders.listTopLevelRequest")
+										: t("chat.rowHeaders.listTopLevelDone")}
 								</span>
 							</div>
 							<CodeAccordian
@@ -560,11 +558,11 @@ export const ChatRowContent = memo(
 							<div className={HEADER_CLASSNAMES}>
 								{toolIcon("folder-opened")}
 								{tool.operationIsLocatedInWorkspace === false &&
-									toolIcon("sign-out", "yellow", -90, "This is outside of your workspace")}
+									toolIcon("sign-out", "yellow", -90, t("chat.rowHeaders.outsideWorkspaceGeneric"))}
 								<span style={{ fontWeight: "bold" }}>
 									{message.type === "ask"
-										? "Cline wants to recursively view all files in this directory:"
-										: "Cline recursively viewed all files in this directory:"}
+										? t("chat.rowHeaders.listRecursiveRequest")
+										: t("chat.rowHeaders.listRecursiveDone")}
 								</span>
 							</div>
 							<CodeAccordian
@@ -585,8 +583,8 @@ export const ChatRowContent = memo(
 									toolIcon("sign-out", "yellow", -90, t("chat.rowHeaders.outsideWorkspace"))}
 								<span style={{ fontWeight: "bold" }}>
 									{message.type === "ask"
-										? "Cline wants to view source code definition names used in this directory:"
-										: "Cline viewed source code definition names used in this directory:"}
+										? t("chat.rowHeaders.definitionsRequest")
+										: t("chat.rowHeaders.definitionsDone")}
 								</span>
 							</div>
 							<CodeAccordian
@@ -603,7 +601,7 @@ export const ChatRowContent = memo(
 							<div className={HEADER_CLASSNAMES}>
 								{toolIcon("search")}
 								{tool.operationIsLocatedInWorkspace === false &&
-									toolIcon("sign-out", "yellow", -90, "This is outside of your workspace")}
+									toolIcon("sign-out", "yellow", -90, t("chat.rowHeaders.outsideWorkspaceGeneric"))}
 								<span className="font-bold">
 									Cline wants to search this directory for <code className="break-all">{tool.regex}</code>:
 								</span>
@@ -665,11 +663,11 @@ export const ChatRowContent = memo(
 							<div className={HEADER_CLASSNAMES}>
 								<Link2Icon className="size-2" />
 								{tool.operationIsLocatedInWorkspace === false &&
-									toolIcon("sign-out", "yellow", -90, "This URL is external")}
+									toolIcon("sign-out", "yellow", -90, t("chat.rowHeaders.externalUrl"))}
 								<span className="font-bold">
 									{message.type === "ask"
-										? "Cline wants to fetch content from this URL:"
-										: "Cline fetched content from this URL:"}
+										? t("chat.rowHeaders.fetchUrlRequest")
+										: t("chat.rowHeaders.fetchUrlDone")}
 								</span>
 							</div>
 							<div
@@ -694,11 +692,11 @@ export const ChatRowContent = memo(
 							<div className={HEADER_CLASSNAMES}>
 								<SearchIcon className="size-2 rotate-90" />
 								{tool.operationIsLocatedInWorkspace === false &&
-									toolIcon("sign-out", "yellow", -90, "This search is external")}
+									toolIcon("sign-out", "yellow", -90, t("chat.rowHeaders.externalSearch"))}
 								<span className="font-bold">
 									{message.type === "ask"
-										? "Cline wants to search the web for:"
-										: "Cline searched the web for:"}
+										? t("chat.rowHeaders.searchWebRequest")
+										: t("chat.rowHeaders.searchWebDone")}
 								</span>
 							</div>
 							<div className="bg-code border border-editor-group-border overflow-hidden rounded-xs select-text py-[9px] px-2.5">

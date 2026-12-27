@@ -777,7 +777,10 @@
 			"totalCost": "Общая стоимость",
 			"credits": "Кредиты",
 			"noPaymentHistory": "Истории платежей нет"
-		}
+		},
+		"modelRequiresClinePass": "Эта модель требует подписки ClinePass.",
+		"subscribeToUseModel": "Оформите подписку ClinePass, чтобы использовать эту модель, и повторите запрос.",
+		"chooseAnotherProvider": "Выберите другого провайдера, чтобы продолжить."
 	},
 	"chat": {
 		"taskHeader": {
@@ -882,7 +885,9 @@
 			"editRegenerate": "Редактировать и сгенерировать заново отсюда",
 			"rewindKeepEdits": "Откатить диалог, сохранив текущие правки кода",
 			"editRegenerateAria": "Редактировать и перегенерировать из этого сообщения",
-			"editFailed": "Не удалось изменить сообщение и сгенерировать новый ответ"
+			"editFailed": "Не удалось изменить сообщение и сгенерировать новый ответ",
+			"restoring": "Восстановление...",
+			"resetCode": "Сбросить код"
 		},
 		"welcome": {
 			"tryClinePass": "Попробуйте ClinePass",
@@ -920,7 +925,9 @@
 			"scrollUp": "Прокрутить вверх",
 			"closeBrowser": "Закрыть браузер",
 			"screenshotAlt": "Скриншот браузера",
-			"cursorAlt": "курсор"
+			"cursorAlt": "курсор",
+			"usingBrowser": "Cline использует браузер:",
+			"wantsToUseBrowser": "Cline хочет использовать браузер:"
 		},
 		"rowHeaders": {
 			"error": "Ошибка",
@@ -942,7 +949,22 @@
 			"mcpNotification": "Уведомление MCP: ",
 			"newTask": "Cline хочет начать новую задачу:",
 			"condenseConversation": "Cline хочет сжать ваш диалог:",
-			"githubIssue": "Cline хочет создать issue на Github:"
+			"githubIssue": "Cline хочет создать issue на Github:",
+			"editingPatches": "Cline создаёт патчи для редактирования этого файла:",
+			"editFile": "Cline хочет отредактировать этот файл:",
+			"listTopLevelRequest": "Cline хочет просмотреть файлы верхнего уровня в этом каталоге:",
+			"listTopLevelDone": "Cline просмотрел файлы верхнего уровня в этом каталоге:",
+			"listRecursiveRequest": "Cline хочет рекурсивно просмотреть все файлы в этом каталоге:",
+			"listRecursiveDone": "Cline рекурсивно просмотрел все файлы в этом каталоге:",
+			"definitionsRequest": "Cline хочет просмотреть имена определений исходного кода в этом каталоге:",
+			"definitionsDone": "Cline просмотрел имена определений исходного кода в этом каталоге:",
+			"fetchUrlRequest": "Cline хочет загрузить содержимое по этому URL:",
+			"fetchUrlDone": "Cline загрузил содержимое по этому URL:",
+			"searchWebRequest": "Cline хочет выполнить поиск в интернете:",
+			"searchWebDone": "Cline выполнил поиск в интернете:",
+			"outsideWorkspaceGeneric": "Это вне вашего рабочего пространства",
+			"externalUrl": "Этот URL внешний",
+			"externalSearch": "Этот поиск внешний"
 		},
 		"chatTextArea": {
 			"dimensionError": "Размеры изображения превышают 7500px",
@@ -950,7 +972,21 @@
 			"addContext": "Добавить контекст",
 			"addFilesImages": "Добавить файлы и изображения",
 			"openLocalModels": "Открыть локальные модели",
-			"openApiSettings": "Открыть настройки API"
+			"openApiSettings": "Открыть настройки API",
+			"placeholderCloudAct": "Введите / для слэш-команд и воркфлоу, удерживайте shift для перетаскивания изображений",
+			"placeholderLocal": "Введите @ для контекста, / для слэш-команд и воркфлоу, удерживайте shift для перетаскивания файлов и изображений",
+			"imagesUnsupportedNotice_one": "{{model}} не поддерживает изображения, поэтому прикреплённое изображение будет проигнорировано. ",
+			"imagesUnsupportedNotice_few": "{{model}} не поддерживает изображения, поэтому {{count}} прикреплённых изображения будет проигнорировано. ",
+			"imagesUnsupportedNotice_many": "{{model}} не поддерживает изображения, поэтому {{count}} прикреплённых изображений будет проигнорировано. ",
+			"imagesUnsupportedNotice_other": "{{model}} не поддерживает изображения, поэтому {{count}} прикреплённых изображения будет проигнорировано. ",
+			"chooseImageCapableModel": "Выберите модель с поддержкой изображений",
+			"imagesRemoveSuffix_one": "или удалите его.",
+			"imagesRemoveSuffix_few": "или удалите их.",
+			"imagesRemoveSuffix_many": "или удалите их.",
+			"imagesRemoveSuffix_other": "или удалите их.",
+			"modeActTooltip": "В режиме Act Cline сразу выполнит задачу",
+			"modePlanTooltip": "В режиме Plan Cline соберёт информацию, чтобы построить план",
+			"toggleWith": "Переключение:"
 		},
 		"commandOutput": {
 			"approvalWarning": "Модель определила, что эта команда требует явного одобрения.",
@@ -1127,7 +1163,9 @@
 		},
 		"codeBlock": {
 			"collapse": "Свернуть блок кода",
-			"expand": "Развернуть блок кода"
+			"expand": "Развернуть блок кода",
+			"userEdits": "Правки пользователя",
+			"consoleLogs": "Логи консоли"
 		},
 		"markdown": {
 			"toggleToActMode": "Нажмите, чтобы переключить в режим Act",

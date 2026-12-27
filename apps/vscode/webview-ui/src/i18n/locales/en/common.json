@@ -777,7 +777,10 @@
 			"totalCost": "Total Cost",
 			"credits": "Credits",
 			"noPaymentHistory": "No payment history"
-		}
+		},
+		"modelRequiresClinePass": "This model requires a ClinePass subscription.",
+		"subscribeToUseModel": "Subscribe to ClinePass to use this model, then retry your request.",
+		"chooseAnotherProvider": "Choose another provider to continue."
 	},
 	"chat": {
 		"taskHeader": {
@@ -882,7 +885,9 @@
 			"editRegenerate": "Edit and regenerate from here",
 			"rewindKeepEdits": "Rewind conversation, keep current code edits",
 			"editRegenerateAria": "Edit and regenerate from this message",
-			"editFailed": "Failed to edit and regenerate message"
+			"editFailed": "Failed to edit and regenerate message",
+			"restoring": "Restoring...",
+			"resetCode": "Reset Code"
 		},
 		"welcome": {
 			"tryClinePass": "Try ClinePass",
@@ -920,7 +925,9 @@
 			"scrollUp": "Scroll up",
 			"closeBrowser": "Close browser",
 			"screenshotAlt": "Browser screenshot",
-			"cursorAlt": "cursor"
+			"cursorAlt": "cursor",
+			"usingBrowser": "Cline is using the browser:",
+			"wantsToUseBrowser": "Cline wants to use the browser:"
 		},
 		"rowHeaders": {
 			"error": "Error",
@@ -942,7 +949,22 @@
 			"mcpNotification": "MCP Notification: ",
 			"newTask": "Cline wants to start a new task:",
 			"condenseConversation": "Cline wants to condense your conversation:",
-			"githubIssue": "Cline wants to create a Github issue:"
+			"githubIssue": "Cline wants to create a Github issue:",
+			"editingPatches": "Cline is creating patches to edit this file:",
+			"editFile": "Cline wants to edit this file:",
+			"listTopLevelRequest": "Cline wants to view the top level files in this directory:",
+			"listTopLevelDone": "Cline viewed the top level files in this directory:",
+			"listRecursiveRequest": "Cline wants to recursively view all files in this directory:",
+			"listRecursiveDone": "Cline recursively viewed all files in this directory:",
+			"definitionsRequest": "Cline wants to view source code definition names used in this directory:",
+			"definitionsDone": "Cline viewed source code definition names used in this directory:",
+			"fetchUrlRequest": "Cline wants to fetch content from this URL:",
+			"fetchUrlDone": "Cline fetched content from this URL:",
+			"searchWebRequest": "Cline wants to search the web for:",
+			"searchWebDone": "Cline searched the web for:",
+			"outsideWorkspaceGeneric": "This is outside of your workspace",
+			"externalUrl": "This URL is external",
+			"externalSearch": "This search is external"
 		},
 		"chatTextArea": {
 			"dimensionError": "Image dimensions exceed 7500px",
@@ -950,7 +972,17 @@
 			"addContext": "Add Context",
 			"addFilesImages": "Add Files & Images",
 			"openLocalModels": "Open Local Models",
-			"openApiSettings": "Open API Settings"
+			"openApiSettings": "Open API Settings",
+			"placeholderCloudAct": "Type / for slash commands & workflows, hold shift to drag in images",
+			"placeholderLocal": "Type @ for context, / for slash commands & workflows, hold shift to drag in files/images",
+			"imagesUnsupportedNotice_one": "{{model}} doesn't support images, so the attached image will be ignored. ",
+			"imagesUnsupportedNotice_other": "{{model}} doesn't support images, so the {{count}} attached images will be ignored. ",
+			"chooseImageCapableModel": "Choose an image-capable model",
+			"imagesRemoveSuffix_one": "or remove it.",
+			"imagesRemoveSuffix_other": "or remove them.",
+			"modeActTooltip": "In Act mode, Cline will complete the task immediately",
+			"modePlanTooltip": "In Plan mode, Cline will gather information to architect a plan",
+			"toggleWith": "Toggle w/"
 		},
 		"commandOutput": {
 			"approvalWarning": "The model has determined this command requires explicit approval.",
@@ -1113,7 +1145,9 @@
 		},
 		"codeBlock": {
 			"collapse": "Collapse code block",
-			"expand": "Expand code block"
+			"expand": "Expand code block",
+			"userEdits": "User Edits",
+			"consoleLogs": "Console Logs"
 		},
 		"markdown": {
 			"toggleToActMode": "Click to toggle to Act Mode",

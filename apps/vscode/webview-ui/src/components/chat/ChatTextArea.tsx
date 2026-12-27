@@ -1588,9 +1588,7 @@ const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 					/>
 					{!inputValue && selectedImages.length === 0 && selectedFiles.length === 0 && (
 						<div className="text-xs absolute bottom-5 left-6.5 right-16 text-(--vscode-input-placeholderForeground)/50 whitespace-nowrap overflow-hidden text-ellipsis pointer-events-none z-1">
-							{cloudActOnly
-								? "Type / for slash commands & workflows, hold shift to drag in images"
-								: "Type @ for context, / for slash commands & workflows, hold shift to drag in files/images"}
+							{cloudActOnly ? t("chat.chatTextArea.placeholderCloudAct") : t("chat.chatTextArea.placeholderLocal")}
 						</div>
 					)}
 					{(selectedImages.length > 0 || selectedFiles.length > 0) && (
@@ -1635,17 +1633,18 @@ const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 						style={{ color: "var(--vscode-editorWarning-foreground)" }}>
 						<TriangleAlertIcon className="shrink-0" size={12} />
 						<span className="min-w-0">
-							{selectedModelId} doesn't support images, so{" "}
-							{selectedImages.length === 1 ? "the attached image" : `the ${selectedImages.length} attached images`}{" "}
-							will be ignored.{" "}
+							{t("chat.chatTextArea.imagesUnsupportedNotice", {
+								model: selectedModelId,
+								count: selectedImages.length,
+							})}
 							<button
 								className="underline cursor-pointer bg-transparent border-0 p-0 m-0 text-[var(--vscode-textLink-foreground)] hover:text-[var(--vscode-textLink-activeForeground)]"
 								data-testid="images-unsupported-choose-model"
 								onClick={handleModelButtonClick}
 								type="button">
-								Choose an image-capable model
+								{t("chat.chatTextArea.chooseImageCapableModel")}
 							</button>{" "}
-							or remove {selectedImages.length === 1 ? "it" : "them"}.
+							{t("chat.chatTextArea.imagesRemoveSuffix", { count: selectedImages.length })}
 						</span>
 					</div>
 				)}
@@ -1725,9 +1724,14 @@ const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 								className="text-xs px-2 flex flex-col gap-1"
 								hidden={shownTooltipMode === null}
 								side="top">
-								{`In ${shownTooltipMode === "act" ? "Act" : "Plan"}  mode, Cline will ${shownTooltipMode === "act" ? "complete the task immediately" : "gather information to architect a plan"}`}
+								{t(
+									shownTooltipMode === "act"
+										? "chat.chatTextArea.modeActTooltip"
+										: "chat.chatTextArea.modePlanTooltip",
+								)}
 								<p className="text-description/80 text-xs mb-0">
-									Toggle w/ <kbd className="text-muted-foreground mx-1">{togglePlanActKeys}</kbd>
+									{t("chat.chatTextArea.toggleWith")}{" "}
+									<kbd className="text-muted-foreground mx-1">{togglePlanActKeys}</kbd>
 								</p>
 							</TooltipContent>
 							<TooltipTrigger>

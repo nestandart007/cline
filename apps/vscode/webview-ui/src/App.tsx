@@ -1,5 +1,6 @@
 import type { Boolean, EmptyRequest } from "@shared/proto/cline/common"
 import { useCallback, useEffect } from "react"
+import { useTranslation } from "react-i18next"
 import AccountView from "./components/account/AccountView"
 import ChatView from "./components/chat/ChatView"
 import HistoryView from "./components/history/HistoryView"
@@ -18,6 +19,7 @@ import { Providers } from "./Providers"
 import { UiServiceClient } from "./services/grpc-client"
 
 const AppContent = () => {
+	const { t } = useTranslation()
 	const {
 		didHydrateState,
 		showWelcome,
@@ -91,9 +93,9 @@ const AppContent = () => {
 				<div className="z-50 bg-editor-background p-2 text-xs" role="status">
 					{accountSwitch
 						? accountSwitch.slow
-							? "Account switch is still pending. You can navigate while it finishes."
-							: "Switching account…"
-						: `Could not confirm account switch: ${accountSwitchError}`}
+							? t("account.switchPending")
+							: `${t("account.switchingAccount")}…`
+						: t("account.switchFailed", { error: accountSwitchError })}
 				</div>
 			)}
 			{showSettings && <SettingsView navigationRequest={settingsNavigationRequest} onDone={hideSettings} />}
