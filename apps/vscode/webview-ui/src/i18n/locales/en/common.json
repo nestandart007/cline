@@ -1006,13 +1006,24 @@
 			"queuedSteeringMixed": "{{queued}} queued, {{steering}} steering"
 		},
 		"completionOutput": {
-			"copyResponse": "Copy response"
+			"copyResponse": "Copy response",
+			"completed": "Completed"
 		},
 		"diffEdit": {
 			"openInEditor": "Open file in editor"
 		},
 		"planOutput": {
-			"copyPlanResponse": "Copy plan response"
+			"copyPlanResponse": "Copy plan response",
+			"plan": "Plan"
+		},
+		"newTaskPreview": {
+			"task": "Task"
+		},
+		"autoApproveBar": {
+			"none": "None"
+		},
+		"mcpToolCall": {
+			"arguments": "Arguments"
 		}
 	},
 	"history": {

@@ -72,7 +72,9 @@ export const CompletionOutputRow = memo(
 		return (
 			<div className="rounded-sm border border-success/20 overflow-visible bg-success/10">
 				<div className="flex items-center justify-between gap-2 pl-2 pr-1 pt-1 -mb-1.5">
-					<span className="text-xs font-medium uppercase tracking-wider text-success/70">Completed</span>
+					<span className="text-xs font-medium uppercase tracking-wider text-success/70">
+						{t("chat.completionOutput.completed")}
+					</span>
 					<CopyButton
 						ariaLabel={t("chat.completionOutput.copyResponse")}
 						className="text-success/70"

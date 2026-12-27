@@ -20,7 +20,7 @@ const PlanCompletionOutputRow = memo(({ text }: PlanCompletionOutputProps) => {
 	return (
 		<div className="rounded-sm border border-warning/20 overflow-visible bg-warning/10">
 			<div className="flex items-center justify-between gap-2 pl-2 pr-1 pt-1 -mb-1.5">
-				<span className="text-xs font-medium uppercase tracking-wider text-warning/70">Plan</span>
+				<span className="text-xs font-medium uppercase tracking-wider text-warning/70">{t("chat.planOutput.plan")}</span>
 				<CopyButton ariaLabel={t("chat.planOutput.copyPlanResponse")} className="text-warning/70" textToCopy={text} />
 			</div>
 			<div className="plan-completion-content p-2 w-full [&_hr]:opacity-20 [&_p:last-child]:mb-0">

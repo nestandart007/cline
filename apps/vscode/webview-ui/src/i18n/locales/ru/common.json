@@ -1012,13 +1012,24 @@
 			"queuedSteeringMixed": "{{queued}} в очереди, {{steering}} управления"
 		},
 		"completionOutput": {
-			"copyResponse": "Копировать ответ"
+			"copyResponse": "Копировать ответ",
+			"completed": "Выполнено"
 		},
 		"diffEdit": {
 			"openInEditor": "Открыть файл в редакторе"
 		},
 		"planOutput": {
-			"copyPlanResponse": "Копировать ответ плана"
+			"copyPlanResponse": "Копировать ответ плана",
+			"plan": "План"
+		},
+		"newTaskPreview": {
+			"task": "Задача"
+		},
+		"autoApproveBar": {
+			"none": "Нет"
+		},
+		"mcpToolCall": {
+			"arguments": "Аргументы"
 		}
 	},
 	"history": {

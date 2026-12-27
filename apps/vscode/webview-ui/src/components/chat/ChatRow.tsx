@@ -817,7 +817,7 @@ export const ChatRowContent = memo(
 								</div>
 								{useMcpServer.arguments && useMcpServer.arguments !== "{}" && (
 									<div className="mt-2">
-										<div className="mb-1 opacity-80 uppercase">Arguments</div>
+										<div className="mb-1 opacity-80 uppercase">{t("chat.mcpToolCall.arguments")}</div>
 										<CodeAccordian
 											code={useMcpServer.arguments}
 											isExpanded={true}
