@@ -68,7 +68,7 @@ const GENERIC_PROVIDER_PRESENTATION_OVERRIDES: Record<string, GenericProviderPre
 		fallbackName: "Gemini",
 		signupUrl: "https://aistudio.google.com/apikey",
 		baseUrlField: {
-			label: "Use custom base URL",
+			label: "settings.providers.useCustomBaseUrl",
 			placeholder: "Default: https://generativelanguage.googleapis.com",
 		},
 	},
@@ -84,7 +84,7 @@ const GENERIC_PROVIDER_PRESENTATION_OVERRIDES: Record<string, GenericProviderPre
 		fallbackName: "MiniMax",
 		signupUrl: "https://www.minimax.io/platform/user-center/basic-information/interface-key",
 		baseUrlField: {
-			label: "Base URL",
+			label: "settings.providers.baseUrl",
 			placeholder: "https://api.minimax.io/anthropic",
 		},
 	},
@@ -108,7 +108,7 @@ const GENERIC_PROVIDER_PRESENTATION_OVERRIDES: Record<string, GenericProviderPre
 		fallbackName: "Together",
 		signupUrl: "https://api.together.ai/settings/api-keys",
 		baseUrlField: {
-			label: "Base URL",
+			label: "settings.providers.baseUrl",
 			placeholder: "https://api.together.xyz/v1",
 		},
 	},

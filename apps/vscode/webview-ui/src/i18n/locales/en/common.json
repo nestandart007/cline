@@ -1035,7 +1035,10 @@
 			"task": "Task"
 		},
 		"autoApproveBar": {
-			"none": "None"
+			"none": "None",
+			"prefix": "Auto-approve:",
+			"close": "Close auto-approve settings",
+			"open": "Open auto-approve settings"
 		},
 		"mcpToolCall": {
 			"arguments": "Arguments"
@@ -1052,6 +1055,34 @@
 			"tip9": "You can drag and drop images into the chat to share screenshots with Cline.",
 			"tip10": "You can disable these tips in Settings → Features → \"Feature Tips\".",
 			"tipLabel": "Tip:"
+		},
+		"autoApproveMenu": {
+			"readFiles": "Read files",
+			"editFiles": "Edit files",
+			"executeCommands": "Execute commands",
+			"fetchWebContent": "Fetch web content",
+			"useMcpServers": "Use MCP servers",
+			"shortRead": "Read",
+			"shortEdit": "Edit",
+			"shortCommands": "Commands",
+			"shortWebFetch": "Web Fetch",
+			"shortMcp": "MCP",
+			"modalHint": "Let Cline take these actions without asking for approval.",
+			"docs": "Docs"
+		},
+		"toolGroup": {
+			"context": "Context",
+			"summary": "Cline {{parts}}",
+			"summaryWithVerb": "Cline {{verb}} {{parts}}",
+			"readVerb": "read",
+			"nFiles_one": "{{count}} file",
+			"nFiles_other": "{{count}} files",
+			"nFolders_one": "{{count}} folder",
+			"nFolders_other": "{{count}} folders",
+			"nDefinitions_one": "{{count}} definition",
+			"nDefinitions_other": "{{count}} definitions",
+			"nSearches_one": "performed {{count}} search",
+			"nSearches_other": "performed {{count}} searches"
 		}
 	},
 	"history": {

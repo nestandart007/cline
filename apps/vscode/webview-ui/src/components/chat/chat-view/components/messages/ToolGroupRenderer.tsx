@@ -4,6 +4,7 @@ import { memo, useCallback, useMemo, useState } from "react"
 import { TypewriterText } from "@/components/chat/TypewriterText"
 import { cleanPathPrefix } from "@/components/common/CodeAccordian"
 import { Button } from "@/components/ui/button"
+import i18n from "@/i18n"
 import { cn } from "@/lib/utils"
 import { FileServiceClient } from "@/services/grpc-client"
 import { getIconByToolName, getToolsNotInCurrentActivities, isLowStakesTool } from "../../utils/messageUtils"
@@ -379,20 +380,28 @@ export function getToolGroupSummaryFromParsedTools(tools: ClineSayTool[]): strin
 	}
 
 	const parts: string[] = []
-	const action = counts.read > 0 || counts.list > 0 ? " read " : " "
+	const hasReadOrList = counts.read > 0 || counts.list > 0
 
 	if (counts.read > 0) {
-		parts.push(`${counts.read} file${counts.read > 1 ? "s" : ""}`)
+		parts.push(i18n.t("chat.toolGroup.nFiles", { count: counts.read }))
 	}
 	if (counts.list > 0) {
-		parts.push(`${counts.list} folder${counts.list > 1 ? "s" : ""}`)
+		parts.push(i18n.t("chat.toolGroup.nFolders", { count: counts.list }))
 	}
 	if (counts.def > 0) {
-		parts.push(`${counts.def} definition${counts.def > 1 ? "s" : ""}`)
+		parts.push(i18n.t("chat.toolGroup.nDefinitions", { count: counts.def }))
 	}
 	if (counts.search > 0) {
-		parts.push(`performed ${counts.search} search${counts.search > 1 ? "es" : ""}`)
+		parts.push(i18n.t("chat.toolGroup.nSearches", { count: counts.search }))
 	}
 
-	return parts.length === 0 ? "Context" : "Cline" + action + parts.join(", ")
+	if (parts.length === 0) {
+		return i18n.t("chat.toolGroup.context")
+	}
+
+	const joinedParts = parts.join(", ")
+
+	return hasReadOrList
+		? i18n.t("chat.toolGroup.summaryWithVerb", { verb: i18n.t("chat.toolGroup.readVerb"), parts: joinedParts })
+		: i18n.t("chat.toolGroup.summary", { parts: joinedParts })
 }

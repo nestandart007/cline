@@ -445,7 +445,7 @@ describe("GenericProviderSettings", () => {
 			<GenericProviderSettings
 				allowsCustomIds={false}
 				baseUrlField={{
-					label: "Use custom base URL",
+					label: "settings.providers.useCustomBaseUrl",
 					placeholder: "Default: https://generativelanguage.googleapis.com",
 				}}
 				currentMode="act"

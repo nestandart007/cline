@@ -50,7 +50,7 @@ const AutoApproveBar = ({ style }: AutoApproveBarProps) => {
 			<span className={baseClasses}>
 				{actionsToShow.map((action, index) => (
 					<span key={action?.id}>
-						{action?.shortName}
+						{action ? t(action.shortName) : ""}
 						{index < actionsToShow.length - 1 && ", "}
 					</span>
 				))}
@@ -93,7 +93,7 @@ const AutoApproveBar = ({ style }: AutoApproveBarProps) => {
 			/>
 
 			<div
-				aria-label={isModalVisible ? "Close auto-approve settings" : "Open auto-approve settings"}
+				aria-label={isModalVisible ? t("chat.autoApproveBar.close") : t("chat.autoApproveBar.open")}
 				className="group cursor-pointer pt-3 pb-3.5 pr-2 px-3.5 flex items-center justify-between gap-0"
 				onClick={() => {
 					setIsModalVisible((prev) => !prev)
@@ -108,7 +108,7 @@ const AutoApproveBar = ({ style }: AutoApproveBarProps) => {
 				ref={buttonRef}
 				tabIndex={0}>
 				<div className="flex flex-nowrap items-center gap-1 min-w-0 flex-1">
-					<span className="whitespace-nowrap">Auto-approve:</span>
+					<span className="whitespace-nowrap">{t("chat.autoApproveBar.prefix")}</span>
 					{getEnabledActionsText()}
 				</div>
 				{isModalVisible ? <ChevronDownIcon size={16} /> : <ChevronRightIcon size={16} />}

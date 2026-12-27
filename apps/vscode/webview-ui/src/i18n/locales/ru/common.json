@@ -1041,7 +1041,10 @@
 			"task": "Задача"
 		},
 		"autoApproveBar": {
-			"none": "Нет"
+			"none": "Нет",
+			"prefix": "Автоодобрение:",
+			"close": "Закрыть настройки автоодобрения",
+			"open": "Открыть настройки автоодобрения"
 		},
 		"mcpToolCall": {
 			"arguments": "Аргументы"
@@ -1058,6 +1061,42 @@
 			"tip9": "Вы можете перетаскивать изображения в чат, чтобы делиться скриншотами с Cline.",
 			"tip10": "Вы можете отключить эти советы в настройках: Features → «Feature Tips».",
 			"tipLabel": "Совет:"
+		},
+		"autoApproveMenu": {
+			"readFiles": "Чтение файлов",
+			"editFiles": "Редактирование файлов",
+			"executeCommands": "Выполнение команд",
+			"fetchWebContent": "Загрузка веб-контента",
+			"useMcpServers": "Использование MCP-серверов",
+			"shortRead": "Чтение",
+			"shortEdit": "Правка",
+			"shortCommands": "Команды",
+			"shortWebFetch": "Веб-загрузка",
+			"shortMcp": "MCP",
+			"modalHint": "Позволить Cline выполнять эти действия без запроса подтверждения.",
+			"docs": "Документация"
+		},
+		"toolGroup": {
+			"context": "Контекст",
+			"summary": "Cline {{parts}}",
+			"summaryWithVerb": "Cline {{verb}} {{parts}}",
+			"readVerb": "прочитал",
+			"nFiles_one": "{{count}} файл",
+			"nFiles_few": "{{count}} файла",
+			"nFiles_many": "{{count}} файлов",
+			"nFiles_other": "{{count}} файла",
+			"nFolders_one": "{{count}} папка",
+			"nFolders_few": "{{count}} папки",
+			"nFolders_many": "{{count}} папок",
+			"nFolders_other": "{{count}} папки",
+			"nDefinitions_one": "{{count}} определение",
+			"nDefinitions_few": "{{count}} определения",
+			"nDefinitions_many": "{{count}} определений",
+			"nDefinitions_other": "{{count}} определения",
+			"nSearches_one": "выполнено {{count}} поиск",
+			"nSearches_few": "выполнено {{count}} поиска",
+			"nSearches_many": "выполнено {{count}} поисков",
+			"nSearches_other": "выполнено {{count}} поиска"
 		}
 	},
 	"history": {
