@@ -1,5 +1,6 @@
 import { StringRequest } from "@shared/proto/cline/common"
 import { memo, useMemo } from "react"
+import { useTranslation } from "react-i18next"
 import { CloudStatusPill } from "@/components/cloud/CloudStatusPill"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 import { useResolvedCloudStatuses } from "@/hooks/useResolvedCloudStatuses"
@@ -12,6 +13,7 @@ type HistoryPreviewProps = {
 
 const HistoryPreview = ({ showHistoryView }: HistoryPreviewProps) => {
 	const { taskHistory } = useExtensionState()
+	const { t } = useTranslation()
 	const previewItems = useMemo(() => taskHistory.filter((item) => item.ts && item.task).slice(0, 3), [taskHistory])
 	const resolvedCloudStatuses = useResolvedCloudStatuses(previewItems)
 	const isCostVisible = useUsageCostVisibility()
@@ -132,16 +134,16 @@ const HistoryPreview = ({ showHistoryView }: HistoryPreviewProps) => {
 							fontSize: "0.85em",
 							textTransform: "uppercase",
 						}}>
-						Recent
+						{t("history.recent")}
 					</span>
 				</div>
 				{taskHistory.filter((item) => item.ts && item.task).length > 0 && (
 					<button
-						aria-label="View all history"
+						aria-label={t("history.viewAllAria")}
 						className="history-view-all-btn"
 						onClick={() => showHistoryView()}
 						type="button">
-						View All
+						{t("history.viewAll")}
 						<span className="codicon codicon-chevron-right" />
 					</button>
 				)}
@@ -155,7 +157,7 @@ const HistoryPreview = ({ showHistoryView }: HistoryPreviewProps) => {
 								<div className="history-task-content">
 									{item.isFavorited && (
 										<span
-											aria-label="Favorited"
+											aria-label={t("history.favorited")}
 											className="codicon codicon-star-full"
 											style={{
 												color: "var(--vscode-button-background)",
@@ -164,7 +166,7 @@ const HistoryPreview = ({ showHistoryView }: HistoryPreviewProps) => {
 										/>
 									)}
 									<div className="history-task-description ph-no-capture">{item.task}</div>
-									{item.isLegacy && <span className="history-cost-chip">Legacy</span>}
+									{item.isLegacy && <span className="history-cost-chip">{t("history.legacy")}</span>}
 									{item.executionTarget === "cloud" && (
 										<CloudStatusPill status={resolvedCloudStatuses.get(item.id) ?? item.cloudStatus} />
 									)}
@@ -187,7 +189,7 @@ const HistoryPreview = ({ showHistoryView }: HistoryPreviewProps) => {
 								fontSize: "var(--vscode-font-size)",
 								padding: "10px 0",
 							}}>
-							No recent tasks
+							{t("history.noRecentTasks")}
 						</div>
 					)}
 				</div>

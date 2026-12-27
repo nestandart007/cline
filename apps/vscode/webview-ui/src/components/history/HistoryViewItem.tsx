@@ -15,6 +15,7 @@ import {
 	TrashIcon,
 } from "lucide-react"
 import { memo, useCallback, useMemo, useState } from "react"
+import { useTranslation } from "react-i18next"
 import { CloudStatusPill } from "@/components/cloud/CloudStatusPill"
 import { Button } from "@/components/ui/button"
 import { useUsageCostVisibility } from "@/hooks/useUsageCostVisibility"
@@ -41,6 +42,7 @@ const HistoryViewItem = ({
 	selectedItems,
 }: HistoryViewItemProps) => {
 	const [expanded, setExpanded] = useState(false)
+	const { t } = useTranslation()
 	const isCostVisible = useUsageCostVisibility()
 
 	const isFavoritedItem = useMemo(
@@ -107,13 +109,13 @@ const HistoryViewItem = ({
 					</div>
 					{item.isLegacy && (
 						<span className="text-xs uppercase rounded px-1.5 py-0.5 bg-accent/20 text-description flex-shrink-0">
-							Legacy
+							{t("history.legacy")}
 						</span>
 					)}
 					{isCloud && <CloudStatusPill status={item.cloudStatus} />}
 					<div className="flex gap-2 flex-shrink-0">
 						<Button
-							aria-label="Delete"
+							aria-label={t("history.delete")}
 							className="p-0 opacity-0 group-hover:opacity-100 transition-opacity"
 							disabled={isFavoritedItem}
 							onClick={(e) => {
@@ -126,7 +128,7 @@ const HistoryViewItem = ({
 							</span>
 						</Button>
 						<Button
-							aria-label={isFavoritedItem ? "Remove from favorites" : "Add to favorites"}
+							aria-label={isFavoritedItem ? t("history.removeFromFavorites") : t("history.addToFavorites")}
 							className={cn("p-0", { invisible: isCloud })}
 							disabled={isCloud || pendingFavoriteToggles[item.id] !== undefined}
 							onClick={(e) => {
@@ -176,9 +178,9 @@ const HistoryViewItem = ({
 							<div className="flex items-center justify-between w-full">
 								<div className="flex items-center gap-1 flex-wrap w-full">
 									<div className="flex justify-between items-center w-full gap-1 text-xs">
-										<span className="font-medium text-description">Tokens:</span>
+										<span className="font-medium text-description">{t("history.tokens")}</span>
 										{isCloud && !item.cloudUsageAvailable ? (
-											<span className="text-description">Not available</span>
+											<span className="text-description">{t("history.notAvailable")}</span>
 										) : (
 											<div className="flex items-center gap-1 text-description text-xs">
 												<span className="flex items-center gap-1 text-description">
@@ -211,14 +213,14 @@ const HistoryViewItem = ({
 
 									{item.modelId && (
 										<div className="flex justify-between items-center w-full gap-1 text-xs">
-											<span className="font-medium text-description">Model:</span>
+											<span className="font-medium text-description">{t("history.model")}</span>
 											<span className="text-description">{item.modelId}</span>
 										</div>
 									)}
 
 									{isCloud && item.cloudRepoUrl && (
 										<div className="flex justify-between items-center w-full gap-1 text-xs">
-											<span className="font-medium text-description">Repository:</span>
+											<span className="font-medium text-description">{t("history.repository")}</span>
 											<span className="text-description truncate">
 												{formatRepoLabel(item.cloudRepoUrl)}
 												{item.cloudBranch ? ` @ ${item.cloudBranch}` : ""}
@@ -228,11 +230,11 @@ const HistoryViewItem = ({
 
 									{!isCloud && (
 										<div className="flex justify-between items-center w-full gap-1 text-xs">
-											<span className="font-medium text-description">Size:</span>
+											<span className="font-medium text-description">{t("history.size")}</span>
 											<span className="items-center gap-2 flex text-description">
 												{formatSize(item.size)}
 												<Button
-													aria-label="Export"
+													aria-label={t("history.export")}
 													className="m-0 p-0"
 													onClick={(e) => {
 														e.stopPropagation()

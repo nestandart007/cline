@@ -231,5 +231,46 @@
 			"credits": "Credits",
 			"noPaymentHistory": "No payment history"
 		}
+	},
+	"history": {
+		"recent": "Recent",
+		"viewAll": "View All",
+		"viewAllAria": "View all history",
+		"favorited": "Favorited",
+		"legacy": "Legacy",
+		"noRecentTasks": "No recent tasks",
+		"filters": {
+			"newest": "Newest",
+			"oldest": "Oldest",
+			"mostExpensive": "Most Expensive",
+			"mostTokens": "Most Tokens",
+			"mostRelevant": "Most Relevant",
+			"workspaceOnly": "Workspace Only",
+			"favoritesOnly": "Favorites Only",
+			"cloudOnly": "Cloud Only"
+		},
+		"searchPlaceholder": "Fuzzy search history...",
+		"clearSearch": "Clear search",
+		"groups": {
+			"today": "Today",
+			"older": "Older"
+		},
+		"loading": "Loading...",
+		"selectAll": "Select All",
+		"selectNone": "Select None",
+		"deleteSelectedAria": "Delete selected items",
+		"deleteSelected_one": "Delete Selected",
+		"deleteSelected_other": "Delete {{count}} Selected",
+		"deleteAllAria": "Delete all history",
+		"deleteAll": "Delete All History",
+		"delete": "Delete",
+		"removeFromFavorites": "Remove from favorites",
+		"addToFavorites": "Add to favorites",
+		"tokens": "Tokens:",
+		"notAvailable": "Not available",
+		"model": "Model:",
+		"repository": "Repository:",
+		"size": "Size:",
+		"export": "Export"
 	}
 }

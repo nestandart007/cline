@@ -231,5 +231,48 @@
 			"credits": "Кредиты",
 			"noPaymentHistory": "Истории платежей нет"
 		}
+	},
+	"history": {
+		"recent": "Недавние",
+		"viewAll": "Показать все",
+		"viewAllAria": "Показать всю историю",
+		"favorited": "В избранном",
+		"legacy": "Устаревшая",
+		"noRecentTasks": "Недавних задач нет",
+		"filters": {
+			"newest": "Сначала новые",
+			"oldest": "Сначала старые",
+			"mostExpensive": "Самые дорогие",
+			"mostTokens": "Больше всего токенов",
+			"mostRelevant": "Наиболее релевантные",
+			"workspaceOnly": "Только текущая рабочая область",
+			"favoritesOnly": "Только избранное",
+			"cloudOnly": "Только облако"
+		},
+		"searchPlaceholder": "Нечёткий поиск по истории...",
+		"clearSearch": "Очистить поиск",
+		"groups": {
+			"today": "Сегодня",
+			"older": "Раньше"
+		},
+		"loading": "Загрузка...",
+		"selectAll": "Выбрать все",
+		"selectNone": "Снять выбор",
+		"deleteSelectedAria": "Удалить выбранные элементы",
+		"deleteSelected_one": "Удалить выбранное",
+		"deleteSelected_few": "Удалить {{count}} выбранных",
+		"deleteSelected_many": "Удалить {{count}} выбранных",
+		"deleteSelected_other": "Удалить {{count}} выбранных",
+		"deleteAllAria": "Удалить всю историю",
+		"deleteAll": "Удалить всю историю",
+		"delete": "Удалить",
+		"removeFromFavorites": "Убрать из избранного",
+		"addToFavorites": "Добавить в избранное",
+		"tokens": "Токены:",
+		"notAvailable": "Недоступно",
+		"model": "Модель:",
+		"repository": "Репозиторий:",
+		"size": "Размер:",
+		"export": "Экспорт"
 	}
 }
