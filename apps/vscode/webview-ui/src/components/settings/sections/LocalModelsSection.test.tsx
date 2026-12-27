@@ -1,3 +1,4 @@
+import "@/i18n"
 import type { LocalModelsStatus } from "@cline/shared/browser"
 import { LocalModelAction } from "@shared/proto/cline/models"
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"

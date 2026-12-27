@@ -29,6 +29,7 @@ import {
 import { VSCodeLink } from "@vscode/webview-ui-toolkit/react"
 import { Check, ChevronDown, ChevronRight, Download, Laptop, RefreshCw, X } from "lucide-react"
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react"
+import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Progress } from "@/components/ui/progress"
@@ -45,9 +46,9 @@ import { useProviderApiKeyField } from "../utils/useProviderApiKeyField"
 type Busy = "using" | "loading" | "unloading" | "deleting" | "starting"
 
 const FIT_LABELS: Record<LocalModelFit, { text: string; className: string }> = {
-	great: { text: "Runs well on this machine", className: "text-success" },
-	slow: { text: "Will run slowly on this machine", className: "text-warning" },
-	"too-large": { text: "Too large for this machine", className: "text-error" },
+	great: { text: "settings.localModels.runsWell", className: "text-success" },
+	slow: { text: "settings.localModels.runsSlowly", className: "text-warning" },
+	"too-large": { text: "settings.localModels.tooLarge", className: "text-error" },
 }
 
 const CARD = "rounded-md border border-editor-widget-border/50"
@@ -74,6 +75,7 @@ function ServerSettings({
 	/** Runs the write. The models on screen belong to the server being replaced. */
 	onSave: (write: () => Promise<unknown>) => Promise<void>
 }) {
+	const { t } = useTranslation()
 	const { config, write } = useProviderConfig(runtime)
 	const name = LOCAL_RUNTIMES[runtime].name
 	const save = useCallback((patch: { baseUrl?: string; apiKey?: string }) => onSave(() => write(patch)), [write, onSave])
@@ -86,18 +88,18 @@ function ServerSettings({
 		<div className={cn(CARD, "flex flex-col gap-2 px-3 py-2.5")}>
 			<BaseUrlField
 				initialValue={config?.baseUrl}
-				label={`Use ${name} on another address`}
+				label={t("settings.localModels.useOnAnotherAddress", { name })}
 				onChange={(baseUrl) =>
 					void save({ baseUrl }).catch((error) => console.error(`Failed to update ${name} server URL:`, error))
 				}
 				onClear={() => save({ baseUrl: "" })}
-				placeholder={`Default: ${LOCAL_RUNTIMES[runtime].defaultBaseUrl}`}
+				placeholder={t("settings.localModels.defaultUrl", { url: LOCAL_RUNTIMES[runtime].defaultBaseUrl })}
 			/>
 			<ApiKeyField
-				helpText="Only needed if the server requires a key. Stored locally."
+				helpText={t("settings.localModels.apiKeyHelp")}
 				initialValue={savedApiKeyMask}
 				onChange={handleApiKeyChange}
-				placeholder="Enter API key (optional)..."
+				placeholder={t("settings.localModels.apiKeyPlaceholder")}
 				providerName={name}
 			/>
 		</div>
@@ -109,6 +111,7 @@ interface LocalModelsSectionProps {
 }
 
 const LocalModelsSection = ({ renderSectionHeader }: LocalModelsSectionProps) => {
+	const { t } = useTranslation()
 	const { apiConfiguration, mode, planActSeparateModelsSetting } = useExtensionState()
 	const { apiProvider, ollamaModelId, lmStudioModelId } = getModeSpecificFields(apiConfiguration, mode)
 	const inUse = { provider: apiProvider ?? "", model: apiProvider === "lmstudio" ? lmStudioModelId : ollamaModelId }
@@ -302,9 +305,17 @@ const LocalModelsSection = ({ renderSectionHeader }: LocalModelsSectionProps) =>
 		const percent = pull.total > 0 ? (pull.completed / pull.total) * 100 : 0
 		return (
 			<div className="flex flex-col gap-1">
-				<Progress aria-label={`Downloading ${pull.model}`} className="h-1" value={percent} />
+				<Progress
+					aria-label={t("settings.localModels.downloadingAria", { model: pull.model })}
+					className="h-1"
+					value={percent}
+				/>
 				<div className="flex justify-between gap-2 text-xs text-description">
-					<span className="truncate">{pull.total > 0 ? `Downloading ${Math.floor(percent)}%` : pull.status}</span>
+					<span className="truncate">
+						{pull.total > 0
+							? t("settings.localModels.downloadingPercent", { percent: Math.floor(percent) })
+							: pull.status}
+					</span>
 				</div>
 			</div>
 		)
@@ -319,7 +330,7 @@ const LocalModelsSection = ({ renderSectionHeader }: LocalModelsSectionProps) =>
 				type="button"
 				variant="ghost">
 				<X />
-				Cancel
+				{t("settings.localModels.cancel")}
 			</Button>
 		) : null
 
@@ -343,11 +354,11 @@ const LocalModelsSection = ({ renderSectionHeader }: LocalModelsSectionProps) =>
 					{row.inUse ? (
 						<Chip className="inline-flex items-center gap-1 border border-success/50 bg-transparent text-success">
 							<Check className="size-3" />
-							In use
+							{t("settings.localModels.inUse")}
 						</Chip>
 					) : null}
-					{row.loaded ? <Chip>Loaded</Chip> : null}
-					{row.recommended && !row.installed ? <Chip>Recommended for you</Chip> : null}
+					{row.loaded ? <Chip>{t("settings.localModels.loaded")}</Chip> : null}
+					{row.recommended && !row.installed ? <Chip>{t("settings.localModels.recommendedForYou")}</Chip> : null}
 					{row.installed ? null : entry?.tags.map((tag) => <Chip key={tag}>{tag}</Chip>)}
 				</div>
 				{row.installed || !entry ? null : <div className="text-xs text-description">{entry.description}</div>}
@@ -360,21 +371,21 @@ const LocalModelsSection = ({ renderSectionHeader }: LocalModelsSectionProps) =>
 					]
 						.filter(Boolean)
 						.join(" · ")}
-					{row.fit ? <span className={FIT_LABELS[row.fit].className}> · {FIT_LABELS[row.fit].text}</span> : null}
+					{row.fit ? <span className={FIT_LABELS[row.fit].className}> · {t(FIT_LABELS[row.fit].text)}</span> : null}
 					{entry ? (
 						<>
 							{" · "}
 							<VSCodeLink className="inline" href={getLocalModelPageUrl(shownRuntime, entry.ids[shownRuntime])}>
-								Model page
+								{t("settings.localModels.modelPage")}
 							</VSCodeLink>
 						</>
 					) : null}
 				</div>
 				{row.installed ? (
 					<label className="flex items-center gap-2 text-xs text-description">
-						<span className="shrink-0">Context length</span>
+						<span className="shrink-0">{t("settings.localModels.contextLength")}</span>
 						<input
-							aria-label={`Context length for ${row.model}`}
+							aria-label={t("settings.localModels.contextLengthAria", { model: row.model })}
 							className="min-w-0 max-w-44 flex-1 accent-[var(--vscode-button-background)]"
 							max={contextOptions.length - 1}
 							min={0}
@@ -383,7 +394,7 @@ const LocalModelsSection = ({ renderSectionHeader }: LocalModelsSectionProps) =>
 								setContextChoices((prev) => ({ ...prev, [row.model]: next }))
 							}}
 							step={1}
-							title="Larger context lengths use more memory"
+							title={t("settings.localModels.largerContextTooltip")}
 							type="range"
 							value={Math.max(
 								0,
@@ -397,7 +408,11 @@ const LocalModelsSection = ({ renderSectionHeader }: LocalModelsSectionProps) =>
 				<div className="flex flex-wrap items-center gap-2">
 					{row.installed && (!row.inUse || contextWindow !== row.contextWindow) ? (
 						<Button disabled={!!action} onClick={() => void switchToModel(row)} size="sm" type="button">
-							{action === "using" ? "Switching…" : row.inUse ? "Apply context length" : "Use with Cline"}
+							{action === "using"
+								? t("settings.localModels.switching")
+								: row.inUse
+									? t("settings.localModels.applyContextLength")
+									: t("settings.localModels.useWithCline")}
 						</Button>
 					) : null}
 					{row.installed ? (
@@ -415,12 +430,12 @@ const LocalModelsSection = ({ renderSectionHeader }: LocalModelsSectionProps) =>
 							type="button"
 							variant="ghost">
 							{action === "loading"
-								? "Loading…"
+								? t("settings.localModels.loading")
 								: action === "unloading"
-									? "Unloading…"
+									? t("settings.localModels.unloading")
 									: row.loaded
-										? "Unload"
-										: "Load"}
+										? t("settings.localModels.unload")
+										: t("settings.localModels.load")}
 						</Button>
 					) : null}
 					{row.installed && row.deletable ? (
@@ -442,7 +457,11 @@ const LocalModelsSection = ({ renderSectionHeader }: LocalModelsSectionProps) =>
 							size="sm"
 							type="button"
 							variant="ghost">
-							{action === "deleting" ? "Deleting…" : confirmingDelete === row.model ? "Confirm delete" : "Delete"}
+							{action === "deleting"
+								? t("settings.localModels.deleting")
+								: confirmingDelete === row.model
+									? t("settings.localModels.confirmDelete")
+									: t("settings.localModels.delete")}
 						</Button>
 					) : null}
 					{!row.installed && !pull ? (
@@ -454,11 +473,11 @@ const LocalModelsSection = ({ renderSectionHeader }: LocalModelsSectionProps) =>
 							type="button"
 							variant={row.fit === "too-large" ? "ghost" : "default"}>
 							<Download />
-							Download ({row.size})
+							{t("settings.localModels.downloadSize", { size: row.size })}
 						</Button>
 					) : null}
 					{!row.installed && !pull && notEnoughDisk ? (
-						<span className="text-xs text-error">Not enough disk space</span>
+						<span className="text-xs text-error">{t("settings.localModels.notEnoughDiskSpace")}</span>
 					) : null}
 					{pull ? renderCancel(pull) : null}
 				</div>
@@ -477,9 +496,9 @@ const LocalModelsSection = ({ renderSectionHeader }: LocalModelsSectionProps) =>
 			{renderSectionHeader("local-models")}
 			<Section className="gap-3.5 pb-5">
 				<div className="text-xs text-description">
-					Run models on your own machine with Ollama or LM Studio. Download one, then choose{" "}
-					<span className="font-medium text-foreground">Use with Cline</span> to switch Cline to it with the right
-					settings.
+					{t("settings.localModels.introBefore")}
+					<span className="font-medium text-foreground">{t("settings.localModels.introUseWithCline")}</span>
+					{t("settings.localModels.introAfter")}
 				</div>
 
 				{status ? (
@@ -494,9 +513,11 @@ const LocalModelsSection = ({ renderSectionHeader }: LocalModelsSectionProps) =>
 
 				<div>
 					<div className="mb-1.5 flex items-center justify-between gap-3">
-						<div className="text-xs font-medium uppercase tracking-wider text-foreground/80">Run models with</div>
+						<div className="text-xs font-medium uppercase tracking-wider text-foreground/80">
+							{t("settings.localModels.runModelsWith")}
+						</div>
 						<Button
-							aria-label="Refresh"
+							aria-label={t("settings.localModels.refreshAria")}
 							disabled={refreshing}
 							onClick={() => void refresh()}
 							size="icon"
@@ -535,11 +556,11 @@ const LocalModelsSection = ({ renderSectionHeader }: LocalModelsSectionProps) =>
 										/>
 										{summary
 											? summary.reachable
-												? "Running"
+												? t("settings.localModels.running")
 												: summary.installed
-													? "Not running"
-													: "Not installed"
-											: "Checking…"}
+													? t("settings.localModels.notRunning")
+													: t("settings.localModels.notInstalled")
+											: t("settings.localModels.checking")}
 									</span>
 								</button>
 							)
@@ -551,7 +572,9 @@ const LocalModelsSection = ({ renderSectionHeader }: LocalModelsSectionProps) =>
 						onClick={() => setShowServerSettings((shown) => !shown)}
 						type="button">
 						{showServerSettings ? <ChevronDown className="size-3" /> : <ChevronRight className="size-3" />}
-						Server: {status?.baseUrl || LOCAL_RUNTIMES[shownRuntime].defaultBaseUrl}
+						{t("settings.localModels.serverLabel", {
+							url: status?.baseUrl || LOCAL_RUNTIMES[shownRuntime].defaultBaseUrl,
+						})}
 					</button>
 				</div>
 
@@ -563,7 +586,7 @@ const LocalModelsSection = ({ renderSectionHeader }: LocalModelsSectionProps) =>
 					<div className={cn(CARD, "flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 text-sm")}>
 						{status.install?.installed && status.install.localServer ? (
 							<>
-								<span>{runtimeName} isn't running.</span>
+								<span>{t("settings.localModels.runtimeNotRunning", { name: runtimeName })}</span>
 								<Button
 									disabled={!!busy[shownRuntime]}
 									onClick={() =>
@@ -571,20 +594,25 @@ const LocalModelsSection = ({ renderSectionHeader }: LocalModelsSectionProps) =>
 									}
 									size="sm"
 									type="button">
-									{busy[shownRuntime] ? "Starting…" : `Start ${runtimeName}`}
+									{busy[shownRuntime]
+										? t("settings.localModels.starting")
+										: t("settings.localModels.startRuntime", { name: runtimeName })}
 								</Button>
 							</>
 						) : status.install?.installed ? (
 							<span>
-								{runtimeName} isn't responding at {status.baseUrl || LOCAL_RUNTIMES[shownRuntime].defaultBaseUrl}.
+								{t("settings.localModels.runtimeNotResponding", {
+									name: runtimeName,
+									url: status.baseUrl || LOCAL_RUNTIMES[shownRuntime].defaultBaseUrl,
+								})}
 							</span>
 						) : (
 							<span>
-								{runtimeName} isn't installed.{" "}
+								{t("settings.localModels.runtimeNotInstalled", { name: runtimeName })}{" "}
 								<VSCodeLink className="inline" href={LOCAL_RUNTIMES[shownRuntime].downloadUrl}>
-									Download {runtimeName}
+									{t("settings.localModels.downloadRuntime", { name: runtimeName })}
 								</VSCodeLink>
-								, then refresh.
+								{t("settings.localModels.thenRefresh")}
 							</span>
 						)}
 					</div>
@@ -599,7 +627,7 @@ const LocalModelsSection = ({ renderSectionHeader }: LocalModelsSectionProps) =>
 				{downloaded.length > 0 ? (
 					<div>
 						<div className="mb-1.5 text-xs font-medium uppercase tracking-wider text-foreground/80">
-							Downloaded models
+							{t("settings.localModels.downloadedModels")}
 						</div>
 						<div className={CARD}>{downloaded.map(renderRow)}</div>
 					</div>
@@ -608,7 +636,7 @@ const LocalModelsSection = ({ renderSectionHeader }: LocalModelsSectionProps) =>
 				{recommended.length > 0 ? (
 					<div>
 						<div className="mb-1.5 text-xs font-medium uppercase tracking-wider text-foreground/80">
-							Recommended models
+							{t("settings.localModels.recommendedModels")}
 						</div>
 						<div className={CARD}>{recommended.map(renderRow)}</div>
 					</div>
@@ -617,7 +645,7 @@ const LocalModelsSection = ({ renderSectionHeader }: LocalModelsSectionProps) =>
 				{status?.reachable ? (
 					<div>
 						<div className="mb-1.5 text-xs font-medium uppercase tracking-wider text-foreground/80">
-							Download another model
+							{t("settings.localModels.downloadAnotherModel")}
 						</div>
 						<form
 							className="flex items-center gap-2"
@@ -629,15 +657,15 @@ const LocalModelsSection = ({ renderSectionHeader }: LocalModelsSectionProps) =>
 								}
 							}}>
 							<Input
-								aria-label="Model name or Hugging Face link"
+								aria-label={t("settings.localModels.modelNameOrLink")}
 								className="h-7 min-w-0 flex-1 px-2 py-1 text-sm"
 								onChange={(event) => setCustomModel(event.target.value)}
-								placeholder="Model name or Hugging Face link"
+								placeholder={t("settings.localModels.modelNameOrLink")}
 								value={customModel}
 							/>
 							<Button disabled={!customModelName || !!pulls[customModelName]} size="sm" type="submit">
 								<Download />
-								Download
+								{t("settings.localModels.download")}
 							</Button>
 						</form>
 						{otherPulls.map((pull) => (
@@ -650,7 +678,7 @@ const LocalModelsSection = ({ renderSectionHeader }: LocalModelsSectionProps) =>
 					</div>
 				) : null}
 
-				<div className="text-xs text-description">Models loaded here stay in memory until you unload them.</div>
+				<div className="text-xs text-description">{t("settings.localModels.memoryNote")}</div>
 			</Section>
 		</div>
 	)
