@@ -346,5 +346,81 @@
 			"delete": "Delete",
 			"deleteFailed": "Failed to delete worktree"
 		}
+	},
+	"cloud": {
+		"githubCard": {
+			"title": "Cline Cloud",
+			"refreshAriaLabel": "Refresh GitHub connection",
+			"checkError": "Could not check GitHub: {{error}}",
+			"checking": "Checking GitHub connection…",
+			"connected": "GitHub connected",
+			"noRepositories": "no repositories accessible yet",
+			"repoCount_one": "{{count}} repository accessible",
+			"repoCount_other": "{{count}} repositories accessible",
+			"connectHint": "Connect GitHub to run tasks in isolated cloud sandboxes that keep working after you close {{editor}}.",
+			"manageAccess": "Manage repository access",
+			"connect": "Connect GitHub",
+			"waiting": "Waiting for GitHub…"
+		},
+		"onboarding": {
+			"errorTitle": "Could not reach Cline Cloud",
+			"errorFallback": "Check your connection and try again.",
+			"retry": "Retry",
+			"headingSignedOut": "Run Cline in the cloud",
+			"headingNoRepositories": "Give Cline access to a repository",
+			"headingConnect": "Connect GitHub to get started",
+			"description": "Cloud sessions run in an isolated sandbox on Cline's infrastructure. Cline clones your repository, works on a branch, and keeps going after you close {{editor}}.",
+			"stepSignIn": "Sign in to Cline",
+			"stepConnect": "Connect GitHub",
+			"stepChooseRepos": "Choose the repositories Cline may access",
+			"stepStart": "Pick a repo and branch, then start a task",
+			"signInButton": "Sign in to Cline",
+			"manageAccess": "Manage repository access",
+			"connect": "Connect GitHub",
+			"waitingRepositories": "Waiting for repository access…",
+			"waitingGitHub": "Waiting for GitHub…",
+			"checkAgain": "I've done this, check again"
+		},
+		"statusPill": {
+			"provisioning": "Starting",
+			"running": "Running",
+			"idle": "Cloud",
+			"completed": "Done",
+			"failed": "Failed",
+			"cancelled": "Cancelled",
+			"unknown": "Unconfirmed",
+			"expired": "Archived",
+			"titleUnknown": "Cloud session: status could not be confirmed",
+			"titleExpired": "Cloud session: the sandbox was retired after 24 hours without activity; open it to see whether a conversation was saved",
+			"titleDefault": "Cloud session: {{status}}"
+		},
+		"taskBadge": {
+			"cloud": "Cloud",
+			"unconfirmed": "Cline Cloud status could not be confirmed",
+			"runningInCloud": "Running in Cline Cloud",
+			"where": " on {{value}}",
+			"openHint": " Click to open in the dashboard.",
+			"provisioningHint": " The dashboard link will be available when provisioning finishes."
+		},
+		"taskTargetPanel": {
+			"runTask": "Run task",
+			"whereAriaLabel": "Where to run the task",
+			"local": "Local",
+			"cloud": "Cloud",
+			"repositoryAriaLabel": "Repository",
+			"chooseRepository": "Choose a repository",
+			"branchAriaLabel": "Branch",
+			"branchPlaceholder": "Branch",
+			"noBranchesFound": "No branches found",
+			"workspaceRepoWarning": "This workspace's repository ({{repo}}) isn't accessible to the Cline GitHub App. ",
+			"manageAccess": "Manage access",
+			"runsHint": "Runs in an isolated sandbox on the cloud model chosen in Settings. Tools are auto-approved so the task can keep going after you close {{editor}}."
+		},
+		"runningCloudTasks": {
+			"heading": "Running in the cloud",
+			"statusUnknown": "Status unconfirmed",
+			"statusProvisioning": "Starting sandbox",
+			"statusWorking": "Working"
+		}
 	}
 }

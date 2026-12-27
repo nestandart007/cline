@@ -348,5 +348,83 @@
 			"delete": "Удалить",
 			"deleteFailed": "Не удалось удалить worktree"
 		}
+	},
+	"cloud": {
+		"githubCard": {
+			"title": "Cline Cloud",
+			"refreshAriaLabel": "Обновить подключение GitHub",
+			"checkError": "Не удалось проверить GitHub: {{error}}",
+			"checking": "Проверяем подключение к GitHub…",
+			"connected": "GitHub подключён",
+			"noRepositories": "пока нет доступных репозиториев",
+			"repoCount_one": "{{count}} репозиторий доступен",
+			"repoCount_few": "{{count}} репозитория доступно",
+			"repoCount_many": "{{count}} репозиториев доступно",
+			"repoCount_other": "{{count}} репозитория доступно",
+			"connectHint": "Подключите GitHub, чтобы запускать задачи в изолированных облачных песочницах, которые продолжают работать после закрытия {{editor}}.",
+			"manageAccess": "Управлять доступом к репозиториям",
+			"connect": "Подключить GitHub",
+			"waiting": "Ожидание GitHub…"
+		},
+		"onboarding": {
+			"errorTitle": "Не удалось связаться с Cline Cloud",
+			"errorFallback": "Проверьте подключение и повторите попытку.",
+			"retry": "Повторить",
+			"headingSignedOut": "Запускайте Cline в облаке",
+			"headingNoRepositories": "Предоставьте Cline доступ к репозиторию",
+			"headingConnect": "Подключите GitHub, чтобы начать",
+			"description": "Облачные сессии выполняются в изолированной песочнице на инфраструктуре Cline. Cline клонирует ваш репозиторий, работает в ветке и продолжает после закрытия {{editor}}.",
+			"stepSignIn": "Войдите в Cline",
+			"stepConnect": "Подключите GitHub",
+			"stepChooseRepos": "Выберите репозитории, к которым может получать доступ Cline",
+			"stepStart": "Выберите репозиторий и ветку, затем запустите задачу",
+			"signInButton": "Войдите в Cline",
+			"manageAccess": "Управлять доступом к репозиториям",
+			"connect": "Подключить GitHub",
+			"waitingRepositories": "Ожидание доступа к репозиторию…",
+			"waitingGitHub": "Ожидание GitHub…",
+			"checkAgain": "Я выполнил это, проверить снова"
+		},
+		"statusPill": {
+			"provisioning": "Запуск",
+			"running": "Работает",
+			"idle": "Облако",
+			"completed": "Готово",
+			"failed": "Ошибка",
+			"cancelled": "Отменено",
+			"unknown": "Не подтверждено",
+			"expired": "В архиве",
+			"titleUnknown": "Облачная сессия: статус не удалось подтвердить",
+			"titleExpired": "Облачная сессия: песочница была удалена после 24 часов без активности; откройте её, чтобы узнать, сохранился ли диалог",
+			"titleDefault": "Облачная сессия: {{status}}"
+		},
+		"taskBadge": {
+			"cloud": "Облако",
+			"unconfirmed": "Статус Cline Cloud не удалось подтвердить",
+			"runningInCloud": "Работает в Cline Cloud",
+			"where": " в {{value}}",
+			"openHint": " Нажмите, чтобы открыть в панели управления.",
+			"provisioningHint": " Ссылка на панель управления будет доступна после завершения подготовки."
+		},
+		"taskTargetPanel": {
+			"runTask": "Запуск задачи",
+			"whereAriaLabel": "Где запускать задачу",
+			"local": "Локально",
+			"cloud": "Облако",
+			"repositoryAriaLabel": "Репозиторий",
+			"chooseRepository": "Выберите репозиторий",
+			"branchAriaLabel": "Ветка",
+			"branchPlaceholder": "Ветка",
+			"noBranchesFound": "Ветки не найдены",
+			"workspaceRepoWarning": "Репозиторий этого рабочего пространства ({{repo}}) недоступен GitHub-приложению Cline. ",
+			"manageAccess": "Управлять доступом",
+			"runsHint": "Задача выполняется в изолированной песочнице на выбранной в настройках облачной модели. Инструменты одобряются автоматически, чтобы задача могла продолжаться после закрытия {{editor}}."
+		},
+		"runningCloudTasks": {
+			"heading": "Работает в облаке",
+			"statusUnknown": "Статус не подтверждён",
+			"statusProvisioning": "Запуск песочницы",
+			"statusWorking": "Работает"
+		}
 	}
 }

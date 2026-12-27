@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react"
 import { beforeEach, describe, expect, it, vi } from "vitest"
+import "../../i18n"
 import { CloudTaskBadge } from "./CloudTaskBadge"
 
 const mocks = vi.hoisted(() => ({

@@ -1,5 +1,6 @@
 import { CheckIcon, CloudIcon, GitBranchIcon, LoaderCircleIcon, LogInIcon, PlayIcon, RefreshCcwIcon } from "lucide-react"
 import type { ReactNode } from "react"
+import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
@@ -32,15 +33,17 @@ export function CloudOnboardingCard({
 	/** How the copy names the editor, e.g. "PyCharm" or "your IDE". */
 	editor: string
 }) {
+	const { t } = useTranslation()
+
 	if (variant === "error") {
 		return (
 			<div className="flex flex-col gap-2 py-1 text-xs">
-				<div className="font-medium text-foreground">Could not reach Cline Cloud</div>
-				<div className="text-description">{errorMessage || "Check your connection and try again."}</div>
+				<div className="font-medium text-foreground">{t("cloud.onboarding.errorTitle")}</div>
+				<div className="text-description">{errorMessage || t("cloud.onboarding.errorFallback")}</div>
 				<div>
 					<Button disabled={checking} onClick={onRefresh} size="sm" variant="secondary">
 						<RefreshCcwIcon className={cn("size-3", checking && "animate-spin")} />
-						Retry
+						{t("cloud.onboarding.retry")}
 					</Button>
 				</div>
 			</div>
@@ -55,42 +58,44 @@ export function CloudOnboardingCard({
 			<div className="flex flex-col gap-1">
 				<div className="text-sm font-medium text-foreground">
 					{isSignedOut
-						? "Run Cline in the cloud"
+						? t("cloud.onboarding.headingSignedOut")
 						: isNoRepositories
-							? "Give Cline access to a repository"
-							: "Connect GitHub to get started"}
+							? t("cloud.onboarding.headingNoRepositories")
+							: t("cloud.onboarding.headingConnect")}
 				</div>
-				<p className="m-0 text-xs leading-relaxed text-description">
-					Cloud sessions run in an isolated sandbox on Cline's infrastructure. Cline clones your repository, works on a
-					branch, and keeps going after you close {editor}.
-				</p>
+				<p className="m-0 text-xs leading-relaxed text-description">{t("cloud.onboarding.description", { editor })}</p>
 			</div>
 
 			<ol className="m-0 flex list-none flex-col gap-1.5 p-0">
 				{isSignedOut ? (
-					<Step icon={<LogInIcon className="size-3" />} index={1} title="Sign in to Cline" />
+					<Step icon={<LogInIcon className="size-3" />} index={1} title={t("cloud.onboarding.stepSignIn")} />
 				) : (
-					<Step done={isNoRepositories} icon={<CloudIcon className="size-3" />} index={1} title="Connect GitHub" />
+					<Step
+						done={isNoRepositories}
+						icon={<CloudIcon className="size-3" />}
+						index={1}
+						title={t("cloud.onboarding.stepConnect")}
+					/>
 				)}
 				<Step
 					active={isNoRepositories}
 					icon={<GitBranchIcon className="size-3" />}
 					index={2}
-					title="Choose the repositories Cline may access"
+					title={t("cloud.onboarding.stepChooseRepos")}
 				/>
-				<Step icon={<PlayIcon className="size-3" />} index={3} title="Pick a repo and branch, then start a task" />
+				<Step icon={<PlayIcon className="size-3" />} index={3} title={t("cloud.onboarding.stepStart")} />
 			</ol>
 
 			<div className="flex flex-wrap items-center gap-2">
 				{isSignedOut ? (
 					<Button onClick={onSignIn} size="sm">
 						<LogInIcon className="size-3" />
-						Sign in to Cline
+						{t("cloud.onboarding.signInButton")}
 					</Button>
 				) : (
 					<Button onClick={onConnect} size="sm">
 						<CloudIcon className="size-3" />
-						{isNoRepositories ? "Manage repository access" : "Connect GitHub"}
+						{isNoRepositories ? t("cloud.onboarding.manageAccess") : t("cloud.onboarding.connect")}
 					</Button>
 				)}
 				{!isSignedOut && (
@@ -98,14 +103,16 @@ export function CloudOnboardingCard({
 						{waiting || checking ? (
 							<>
 								<LoaderCircleIcon className="size-3 animate-spin" />
-								{isNoRepositories ? "Waiting for repository access…" : "Waiting for GitHub…"}
+								{isNoRepositories
+									? t("cloud.onboarding.waitingRepositories")
+									: t("cloud.onboarding.waitingGitHub")}
 							</>
 						) : (
 							<button
 								className="cursor-pointer border-0 bg-transparent p-0 text-xs text-link hover:underline"
 								onClick={onRefresh}
 								type="button">
-								I've done this, check again
+								{t("cloud.onboarding.checkAgain")}
 							</button>
 						)}
 					</span>

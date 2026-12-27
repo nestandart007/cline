@@ -1,12 +1,14 @@
 import { type CurrentCloudTaskInfo, formatRepoLabel, isPersistedCloudSessionId } from "@shared/cloud/cloud-sessions"
 import { StringRequest } from "@shared/proto/cline/common"
 import { CloudIcon, ExternalLinkIcon, LoaderCircleIcon } from "lucide-react"
+import { useTranslation } from "react-i18next"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { useResolvedCloudStatuses } from "@/hooks/useResolvedCloudStatuses"
 import { CloudServiceClient } from "@/services/grpc-client"
 
 /** Task-header marker for a task running in Cline Cloud; click opens the session in the dashboard. */
 export function CloudTaskBadge({ cloudTask }: { cloudTask: CurrentCloudTaskInfo }) {
+	const { t } = useTranslation()
 	const resolvedStatuses = useResolvedCloudStatuses([
 		{ id: cloudTask.sessionId, executionTarget: "cloud", cloudStatus: cloudTask.status },
 	])
@@ -15,7 +17,7 @@ export function CloudTaskBadge({ cloudTask }: { cloudTask: CurrentCloudTaskInfo 
 	const unconfirmed = status === "unknown"
 	const canOpenDashboard = isPersistedCloudSessionId(cloudTask.sessionId)
 	const repo = formatRepoLabel(cloudTask.repoUrl)
-	const where = repo ? ` on ${repo}${cloudTask.branch ? ` (${cloudTask.branch})` : ""}` : ""
+	const where = repo ? t("cloud.taskBadge.where", { value: `${repo}${cloudTask.branch ? ` (${cloudTask.branch})` : ""}` }) : ""
 	return (
 		<Tooltip>
 			<TooltipTrigger asChild>
@@ -34,16 +36,13 @@ export function CloudTaskBadge({ cloudTask }: { cloudTask: CurrentCloudTaskInfo 
 					) : (
 						<CloudIcon className="size-3 shrink-0" />
 					)}
-					<span className="truncate">{repo || "Cloud"}</span>
+					<span className="truncate">{repo || t("cloud.taskBadge.cloud")}</span>
 					{canOpenDashboard && <ExternalLinkIcon className="size-2.5 shrink-0 opacity-70" />}
 				</button>
 			</TooltipTrigger>
 			<TooltipContent className="text-xs" side="bottom">
-				{unconfirmed ? "Cline Cloud status could not be confirmed" : "Running in Cline Cloud"}
-				{where}.
-				{canOpenDashboard
-					? " Click to open in the dashboard."
-					: " The dashboard link will be available when provisioning finishes."}
+				{unconfirmed ? t("cloud.taskBadge.unconfirmed") : t("cloud.taskBadge.runningInCloud")}
+				{where}.{canOpenDashboard ? t("cloud.taskBadge.openHint") : t("cloud.taskBadge.provisioningHint")}
 			</TooltipContent>
 		</Tooltip>
 	)

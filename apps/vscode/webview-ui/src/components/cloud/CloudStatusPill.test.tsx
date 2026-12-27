@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
+import "../../i18n"
 import { CloudStatusPill, isCloudStatusActive } from "./CloudStatusPill"
 
 describe("cloud outcome labels", () => {

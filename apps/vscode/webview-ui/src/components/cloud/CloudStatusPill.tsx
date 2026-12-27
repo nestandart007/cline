@@ -1,30 +1,31 @@
 import type { CloudSessionStatus } from "@shared/cloud/cloud-sessions"
 import { CloudIcon, LoaderCircleIcon } from "lucide-react"
+import { useTranslation } from "react-i18next"
 import { cn } from "@/lib/utils"
 
+// Values are i18n keys (cloud.statusPill.*), translated at render time.
 const LABELS: Record<CloudSessionStatus, string> = {
-	provisioning: "Starting",
-	running: "Running",
-	idle: "Cloud",
-	completed: "Done",
-	failed: "Failed",
-	cancelled: "Cancelled",
-	unknown: "Unconfirmed",
-	expired: "Archived",
+	provisioning: "cloud.statusPill.provisioning",
+	running: "cloud.statusPill.running",
+	idle: "cloud.statusPill.idle",
+	completed: "cloud.statusPill.completed",
+	failed: "cloud.statusPill.failed",
+	cancelled: "cloud.statusPill.cancelled",
+	unknown: "cloud.statusPill.unknown",
+	expired: "cloud.statusPill.expired",
 }
 
 const TITLES: Partial<Record<CloudSessionStatus, string>> = {
-	unknown: "Cloud session: status could not be confirmed",
-	expired:
-		"Cloud session: the sandbox was retired after 24 hours without activity; open it to see whether a conversation was saved",
+	unknown: "cloud.statusPill.titleUnknown",
+	expired: "cloud.statusPill.titleExpired",
 }
 
 export function isCloudStatusActive(status: string | undefined): boolean {
 	return status === "provisioning" || status === "running"
 }
 
-function labelFor(status: string | undefined): string {
-	return status && status in LABELS ? LABELS[status as CloudSessionStatus] : "Cloud"
+function labelKeyFor(status: string | undefined): string {
+	return status && status in LABELS ? LABELS[status as CloudSessionStatus] : LABELS.idle
 }
 
 /**
@@ -33,8 +34,13 @@ function labelFor(status: string | undefined): string {
  * shown as Unconfirmed rather than as a check that never ends.
  */
 export function CloudStatusPill({ status, className }: { status: string | undefined; className?: string }) {
+	const { t } = useTranslation()
 	const active = isCloudStatusActive(status)
-	const label = labelFor(status)
+	const label = t(labelKeyFor(status))
+	const title =
+		status && TITLES[status as CloudSessionStatus]
+			? t(TITLES[status as CloudSessionStatus])
+			: t("cloud.statusPill.titleDefault", { status: label.toLowerCase() })
 	return (
 		<span
 			className={cn(
@@ -44,7 +50,7 @@ export function CloudStatusPill({ status, className }: { status: string | undefi
 				!active && status !== "failed" && "bg-badge-background text-badge-foreground",
 				className,
 			)}
-			title={(status && TITLES[status as CloudSessionStatus]) || `Cloud session: ${label.toLowerCase()}`}>
+			title={title}>
 			{active ? <LoaderCircleIcon className="size-2.5 animate-spin" /> : <CloudIcon className="size-2.5" />}
 			{label}
 		</span>
