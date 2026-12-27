@@ -850,6 +850,15 @@
 			"noCheckpointPart1": "No checkpoint is available for this message. Enable Checkpoints in ",
 			"settingsLink": "Settings",
 			"noCheckpointPart2": " to create checkpoints for future messages."
+		},
+		"welcome": {
+			"tryClinePass": "Try ClinePass",
+			"clinePassDesc": "A monthly subscription for the latest open-weights models, at much lower cost than paying for direct API access.",
+			"getClinePass": "Get ClinePass",
+			"switchToClinePass": "Switch to ClinePass provider to access subscription.",
+			"currentWorktree": "Current:",
+			"detachedHead": "detached HEAD",
+			"worktreesTooltip": "View and manage git worktrees. Great for running parallel Cline tasks."
 		}
 	},
 	"history": {

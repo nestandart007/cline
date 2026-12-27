@@ -850,6 +850,15 @@
 			"noCheckpointPart1": "Для этого сообщения нет контрольной точки. Включите контрольные точки в ",
 			"settingsLink": "настройках",
 			"noCheckpointPart2": ", чтобы создавать контрольные точки для будущих сообщений."
+		},
+		"welcome": {
+			"tryClinePass": "Попробуйте ClinePass",
+			"clinePassDesc": "Ежемесячная подписка на актуальные модели с открытыми весами по значительно более низкой цене, чем оплата прямого доступа к API.",
+			"getClinePass": "Получить ClinePass",
+			"switchToClinePass": "Переключитесь на провайдера ClinePass, чтобы пользоваться подпиской.",
+			"currentWorktree": "Текущая:",
+			"detachedHead": "detached HEAD",
+			"worktreesTooltip": "Просматривайте и управляйте git worktrees. Отлично подходит для параллельных задач Cline."
 		}
 	},
 	"history": {
