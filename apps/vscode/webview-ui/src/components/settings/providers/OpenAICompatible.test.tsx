@@ -1,3 +1,4 @@
+import "@/i18n"
 import { ApiFormat } from "@shared/proto/cline/models"
 import { act, fireEvent, render, screen } from "@testing-library/react"
 import type { ChangeEventHandler, ReactNode } from "react"

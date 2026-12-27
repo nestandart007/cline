@@ -175,6 +175,28 @@
 				"helpText": "Sign in with your ChatGPT Plus or Pro subscription to use GPT-5 models without an API key.",
 				"signInButton": "Sign in to OpenAI Codex"
 			},
+			"openAiCompatible": {
+				"enterBaseUrl": "Enter base URL...",
+				"enterModelId": "Enter Model ID...",
+				"customModelId": "Custom Model ID",
+				"customHeaders": "Custom Headers",
+				"addHeader": "Add Header",
+				"headerName": "Header name",
+				"headerValue": "Header value",
+				"remove": "Remove",
+				"azureApiVersionLabel": "Set Azure API version",
+				"azureApiVersionDefault": "Default: {{version}}",
+				"azureIdentity": "Use Azure Identity Authentication",
+				"modelConfiguration": "Model Configuration",
+				"supportsImages": "Supports Images",
+				"contextWindowSize": "Context Window Size",
+				"maxOutputTokens": "Max Output Tokens",
+				"notSet": "not set",
+				"inputPrice": "Input Price / 1M tokens",
+				"outputPrice": "Output Price / 1M tokens",
+				"temperature": "Temperature",
+				"mustBeValidNumber": "{{label}} must be a valid number."
+			},
 			"qwen": {
 				"apiLineLabel": "Alibaba API Line",
 				"apiLineHelp": "Please select the appropriate API interface based on your location. If you are in China, choose the China API interface. Otherwise, choose the International API interface."

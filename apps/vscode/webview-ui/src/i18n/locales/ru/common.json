@@ -175,6 +175,28 @@
 				"helpText": "Войдите по подписке ChatGPT Plus или Pro, чтобы использовать модели GPT-5 без API-ключа.",
 				"signInButton": "Войти в OpenAI Codex"
 			},
+			"openAiCompatible": {
+				"enterBaseUrl": "Введите базовый URL...",
+				"enterModelId": "Введите ID модели...",
+				"customModelId": "Свой ID модели",
+				"customHeaders": "Пользовательские заголовки",
+				"addHeader": "Добавить заголовок",
+				"headerName": "Имя заголовка",
+				"headerValue": "Значение заголовка",
+				"remove": "Удалить",
+				"azureApiVersionLabel": "Укажите версию Azure API",
+				"azureApiVersionDefault": "По умолчанию: {{version}}",
+				"azureIdentity": "Использовать аутентификацию Azure Identity",
+				"modelConfiguration": "Конфигурация модели",
+				"supportsImages": "Поддержка изображений",
+				"contextWindowSize": "Размер контекстного окна",
+				"maxOutputTokens": "Макс. выходных токенов",
+				"notSet": "не задано",
+				"inputPrice": "Цена входных токенов / 1M токенов",
+				"outputPrice": "Цена выходных токенов / 1M токенов",
+				"temperature": "Температура",
+				"mustBeValidNumber": "{{label}} должно быть корректным числом."
+			},
 			"qwen": {
 				"apiLineLabel": "Линия API Alibaba",
 				"apiLineHelp": "Выберите подходящий интерфейс API в зависимости от вашего расположения. Если вы находитесь в Китае, выберите интерфейс China API. В противном случае выберите интерфейс International API."
