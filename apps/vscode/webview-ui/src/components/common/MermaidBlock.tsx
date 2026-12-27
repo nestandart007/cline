@@ -156,7 +156,7 @@ export default function MermaidBlock({ code }: MermaidBlockProps) {
 
 	return (
 		<MermaidBlockContainer>
-			{isLoading && <LoadingMessage>Generating mermaid diagram...</LoadingMessage>}
+			{isLoading && <LoadingMessage>{t("ui.mermaid.generating")}</LoadingMessage>}
 			<ButtonContainer>
 				<StyledVSCodeButton aria-label={t("ui.copyCode")} onClick={handleCopyCode} title={t("ui.copyCode")}>
 					<span className="codicon codicon-copy" />

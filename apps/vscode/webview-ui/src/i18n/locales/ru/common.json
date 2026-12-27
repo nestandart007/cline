@@ -1429,6 +1429,15 @@
 			"followLinkedIn": "Подписывайтесь на нас в LinkedIn",
 			"supportClinePart1": "Поддержите Cline,",
 			"starringOnGitHub": "поставив нам звезду на GitHub"
+		},
+		"mermaid": {
+			"generating": "Генерация mermaid-диаграммы..."
+		},
+		"unsafeImage": {
+			"blockedTitle": "Внешнее изображение заблокировано до подтверждения",
+			"source": "Источник:",
+			"alt": "Альт:",
+			"loadImage": "Загрузить изображение"
 		}
 	}
 }

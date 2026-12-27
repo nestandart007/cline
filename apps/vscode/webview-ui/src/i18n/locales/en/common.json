@@ -1419,6 +1419,15 @@
 			"followLinkedIn": "Follow us on LinkedIn",
 			"supportClinePart1": "Please support Cline by",
 			"starringOnGitHub": "starring us on GitHub"
+		},
+		"mermaid": {
+			"generating": "Generating mermaid diagram..."
+		},
+		"unsafeImage": {
+			"blockedTitle": "External image blocked pending consent",
+			"source": "Source:",
+			"alt": "Alt:",
+			"loadImage": "Load image"
 		}
 	}
 }
