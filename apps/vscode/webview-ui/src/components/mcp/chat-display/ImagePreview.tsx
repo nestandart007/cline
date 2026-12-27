@@ -1,6 +1,7 @@
 import { StringRequest } from "@shared/proto/cline/common"
 import DOMPurify from "dompurify"
 import React from "react"
+import { useTranslation, WithTranslation, withTranslation } from "react-i18next"
 import ChatErrorBoundary from "@/components/chat/ChatErrorBoundary"
 import { FileServiceClient, WebServiceClient } from "@/services/grpc-client"
 import { checkIfImageUrl, formatUrlForOpening, getSafeHostname } from "./utils/mcpRichUtil"
@@ -11,7 +12,7 @@ interface ImagePreviewProps {
 
 // Use a class component to ensure complete isolation between instances
 class ImagePreview extends React.Component<
-	ImagePreviewProps,
+	ImagePreviewProps & WithTranslation,
 	{
 		loading: boolean
 		error: string | null
@@ -149,6 +150,7 @@ class ImagePreview extends React.Component<
 
 	render() {
 		const { url } = this.props
+		const { t } = this.props
 		const { loading, error, fetchStartTime } = this.state
 
 		// Calculate elapsed time for loading state
@@ -190,13 +192,16 @@ class ImagePreview extends React.Component<
 								}
 							`}
 						</style>
-						Loading image from {getSafeHostname(url)}...
+						{t("mcp.imagePreview.loadingFrom", { host: getSafeHostname(url) })}
 					</div>
 					{elapsedSeconds > 3 && (
 						<div style={{ fontSize: "11px", color: "var(--vscode-descriptionForeground)" }}>
 							{elapsedSeconds > 60
-								? `Waiting for ${Math.floor(elapsedSeconds / 60)}m ${elapsedSeconds % 60}s...`
-								: `Waiting for ${elapsedSeconds}s...`}
+								? t("mcp.waitingMinutes", {
+										minutes: Math.floor(elapsedSeconds / 60),
+										seconds: elapsedSeconds % 60,
+									})
+								: t("mcp.waitingSeconds", { seconds: elapsedSeconds })}
 						</div>
 					)}
 					{/* Hidden image that we'll use to detect load/error events */}
@@ -244,10 +249,10 @@ class ImagePreview extends React.Component<
 						borderRadius: "4px",
 						color: "var(--vscode-errorForeground)",
 					}}>
-					<div style={{ fontWeight: "bold" }}>Failed to load image</div>
+					<div style={{ fontWeight: "bold" }}>{t("mcp.imagePreview.failedToLoad")}</div>
 					<div style={{ fontSize: "12px", marginTop: "4px" }}>{getSafeHostname(url)}</div>
 					<div style={{ fontSize: "11px", marginTop: "8px", color: "var(--vscode-textLink-foreground)" }}>
-						Click to open in browser
+						{t("mcp.clickToOpenInBrowser")}
 					</div>
 				</div>
 			)
@@ -282,7 +287,7 @@ class ImagePreview extends React.Component<
 				{/\.svg(\?.*)?$/i.test(url) ? (
 					// Special handling for SVG images
 					<object
-						aria-label={`SVG from ${getSafeHostname(url)}`}
+						aria-label={t("mcp.imagePreview.altSvg", { host: getSafeHostname(url) })}
 						data={DOMPurify.sanitize(url)}
 						style={{
 							width: "100%",
@@ -292,7 +297,7 @@ class ImagePreview extends React.Component<
 						type="image/svg+xml">
 						{/* Fallback if object tag fails */}
 						<img
-							alt={`SVG from ${getSafeHostname(url)}`}
+							alt={t("mcp.imagePreview.altSvg", { host: getSafeHostname(url) })}
 							src={DOMPurify.sanitize(url)}
 							style={{
 								width: "100%",
@@ -303,7 +308,7 @@ class ImagePreview extends React.Component<
 					</object>
 				) : (
 					<img
-						alt={`Image from ${getSafeHostname(url)}`}
+						alt={t("mcp.imagePreview.altImage", { host: getSafeHostname(url) })}
 						loading="eager"
 						src={DOMPurify.sanitize(url)}
 						style={{
@@ -319,15 +324,18 @@ class ImagePreview extends React.Component<
 }
 
 // Create a wrapper component that memoizes the ImagePreview to prevent unnecessary re-renders
+const TranslatedImagePreview = withTranslation()(ImagePreview)
+
 const MemoizedImagePreview = React.memo(
-	(props: ImagePreviewProps) => <ImagePreview {...props} />,
+	(props: ImagePreviewProps) => <TranslatedImagePreview {...props} />,
 	(prevProps, nextProps) => prevProps.url === nextProps.url, // Only re-render if URL changes
 )
 
 // Wrap the ImagePreview component with an error boundary
 const ImagePreviewWithErrorBoundary: React.FC<ImagePreviewProps> = (props) => {
+	const { t } = useTranslation()
 	return (
-		<ChatErrorBoundary errorTitle="Something went wrong displaying this image">
+		<ChatErrorBoundary errorTitle={t("mcp.imagePreview.boundaryError")}>
 			<MemoizedImagePreview {...props} />
 		</ChatErrorBoundary>
 	)

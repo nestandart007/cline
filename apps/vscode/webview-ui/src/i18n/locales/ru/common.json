@@ -614,6 +614,27 @@
 			"displayPlain": "Простой текст",
 			"displayRich": "Богатое отображение",
 			"displayMarkdown": "Markdown"
-		}
+		},
+		"imagePreview": {
+			"loadingFrom": "Загрузка изображения с {{host}}...",
+			"failedToLoad": "Не удалось загрузить изображение",
+			"altImage": "Изображение с {{host}}",
+			"altSvg": "SVG с {{host}}",
+			"boundaryError": "Что-то пошло не так при отображении этого изображения"
+		},
+		"linkPreview": {
+			"loadingPreview": "Загрузка превью {{host}}...",
+			"unableToLoad": "Не удалось загрузить превью",
+			"timedOut": "Время запроса превью истекло",
+			"networkError": "Ошибка сети при загрузке превью",
+			"fetchFailed": "Не удалось получить данные Open Graph",
+			"unknownError": "Произошла неизвестная ошибка",
+			"noTitle": "Без заголовка",
+			"noDescription": "Описание отсутствует",
+			"boundaryError": "Что-то пошло не так при отображении превью ссылки"
+		},
+		"waitingMinutes": "Ожидание {{minutes}}м {{seconds}}с...",
+		"waitingSeconds": "Ожидание {{seconds}}с...",
+		"clickToOpenInBrowser": "Нажмите, чтобы открыть в браузере"
 	}
 }

@@ -1,6 +1,7 @@
 import { StringRequest } from "@shared/proto/cline/common"
 import DOMPurify from "dompurify"
 import React from "react"
+import { useTranslation, WithTranslation, withTranslation } from "react-i18next"
 import ChatErrorBoundary from "@/components/chat/ChatErrorBoundary"
 import { WebServiceClient } from "@/services/grpc-client"
 import { getSafeHostname, normalizeRelativeUrl } from "./utils/mcpRichUtil"
@@ -37,7 +38,7 @@ interface LinkPreviewState {
 type ErrorType = "timeout" | "network" | "general" | null
 
 // Use a class component to ensure complete isolation between instances
-class LinkPreview extends React.Component<LinkPreviewProps, LinkPreviewState> {
+class LinkPreview extends React.Component<LinkPreviewProps & WithTranslation, LinkPreviewState> {
 	private messageListener: ((event: MessageEvent) => void) | null = null
 	private timeoutId: NodeJS.Timeout | null = null
 	private heartbeatId: NodeJS.Timeout | null = null
@@ -104,6 +105,7 @@ class LinkPreview extends React.Component<LinkPreviewProps, LinkPreviewState> {
 	}
 
 	private async fetchOpenGraphData() {
+		const { t } = this.props
 		try {
 			// Record fetch start time
 			const startTime = Date.now()
@@ -135,7 +137,7 @@ class LinkPreview extends React.Component<LinkPreviewProps, LinkPreviewState> {
 			} else {
 				this.setState({
 					error: "network",
-					errorMessage: "Failed to fetch Open Graph data",
+					errorMessage: t("mcp.linkPreview.fetchFailed"),
 					loading: false,
 					hasCompletedFetch: true,
 				})
@@ -155,7 +157,7 @@ class LinkPreview extends React.Component<LinkPreviewProps, LinkPreviewState> {
 		} catch (err) {
 			this.setState({
 				error: "general",
-				errorMessage: err instanceof Error ? err.message : "Unknown error occurred",
+				errorMessage: err instanceof Error ? err.message : t("mcp.linkPreview.unknownError"),
 				loading: false,
 				hasCompletedFetch: true, // Mark as completed on error
 			})
@@ -165,6 +167,7 @@ class LinkPreview extends React.Component<LinkPreviewProps, LinkPreviewState> {
 
 	render() {
 		const { url } = this.props
+		const { t } = this.props
 		const { loading, error, errorMessage, ogData, fetchStartTime } = this.state
 
 		// Calculate elapsed time for loading state
@@ -205,13 +208,16 @@ class LinkPreview extends React.Component<LinkPreviewProps, LinkPreviewState> {
 								}
 							`}
 						</style>
-						Loading preview for {getSafeHostname(url)}...
+						{t("mcp.linkPreview.loadingPreview", { host: getSafeHostname(url) })}
 					</div>
 					{elapsedSeconds > 5 && (
 						<div style={{ fontSize: "11px", color: "var(--vscode-descriptionForeground)" }}>
 							{elapsedSeconds > 60
-								? `Waiting for ${Math.floor(elapsedSeconds / 60)}m ${elapsedSeconds % 60}s...`
-								: `Waiting for ${elapsedSeconds}s...`}
+								? t("mcp.waitingMinutes", {
+										minutes: Math.floor(elapsedSeconds / 60),
+										seconds: elapsedSeconds % 60,
+									})
+								: t("mcp.waitingSeconds", { seconds: elapsedSeconds })}
 						</div>
 					)}
 				</div>
@@ -220,12 +226,12 @@ class LinkPreview extends React.Component<LinkPreviewProps, LinkPreviewState> {
 
 		// Handle different error states with specific messages
 		if (error) {
-			let errorDisplay = "Unable to load preview"
+			let errorDisplay = t("mcp.linkPreview.unableToLoad")
 
 			if (error === "timeout") {
-				errorDisplay = "Preview request timed out"
+				errorDisplay = t("mcp.linkPreview.timedOut")
 			} else if (error === "network") {
-				errorDisplay = "Network error loading preview"
+				errorDisplay = t("mcp.linkPreview.networkError")
 			}
 
 			return (
@@ -255,7 +261,7 @@ class LinkPreview extends React.Component<LinkPreviewProps, LinkPreviewState> {
 					<div style={{ fontSize: "12px", marginTop: "4px" }}>{getSafeHostname(url)}</div>
 					{errorMessage && <div style={{ fontSize: "11px", marginTop: "4px", opacity: 0.8 }}>{errorMessage}</div>}
 					<div style={{ fontSize: "11px", marginTop: "8px", color: "var(--vscode-textLink-foreground)" }}>
-						Click to open in browser
+						{t("mcp.clickToOpenInBrowser")}
 					</div>
 				</div>
 			)
@@ -264,7 +270,7 @@ class LinkPreview extends React.Component<LinkPreviewProps, LinkPreviewState> {
 		// Create a fallback object if ogData is null
 		const data = ogData || {
 			title: getSafeHostname(url),
-			description: "No description available",
+			description: t("mcp.linkPreview.noDescription"),
 			siteName: getSafeHostname(url),
 			url: url,
 		}
@@ -348,7 +354,7 @@ class LinkPreview extends React.Component<LinkPreviewProps, LinkPreviewState> {
 								overflow: "hidden",
 								textOverflow: "ellipsis",
 							}}>
-							{data.title || "No title"}
+							{data.title || t("mcp.linkPreview.noTitle")}
 						</div>
 
 						<div
@@ -385,7 +391,7 @@ class LinkPreview extends React.Component<LinkPreviewProps, LinkPreviewState> {
 								WebkitBoxOrient: "vertical",
 								textOverflow: "ellipsis",
 							}}>
-							{data.description || "No description available"}
+							{data.description || t("mcp.linkPreview.noDescription")}
 						</div>
 					</div>
 				</div>
@@ -395,15 +401,18 @@ class LinkPreview extends React.Component<LinkPreviewProps, LinkPreviewState> {
 }
 
 // Create a wrapper component that memoizes the LinkPreview to prevent unnecessary re-renders
+const TranslatedLinkPreview = withTranslation()(LinkPreview)
+
 const MemoizedLinkPreview = React.memo(
-	(props: LinkPreviewProps) => <LinkPreview {...props} />,
+	(props: LinkPreviewProps) => <TranslatedLinkPreview {...props} />,
 	(prevProps, nextProps) => prevProps.url === nextProps.url, // Only re-render if URL changes
 )
 
 // Wrap the LinkPreview component with an error boundary
 const LinkPreviewWithErrorBoundary: React.FC<LinkPreviewProps> = (props) => {
+	const { t } = useTranslation()
 	return (
-		<ChatErrorBoundary errorTitle="Something went wrong displaying this link preview">
+		<ChatErrorBoundary errorTitle={t("mcp.linkPreview.boundaryError")}>
 			<MemoizedLinkPreview {...props} />
 		</ChatErrorBoundary>
 	)

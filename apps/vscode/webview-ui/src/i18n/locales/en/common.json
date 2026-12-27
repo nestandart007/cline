@@ -610,6 +610,27 @@
 			"displayPlain": "Plain Text",
 			"displayRich": "Rich Display",
 			"displayMarkdown": "Markdown"
-		}
+		},
+		"imagePreview": {
+			"loadingFrom": "Loading image from {{host}}...",
+			"failedToLoad": "Failed to load image",
+			"altImage": "Image from {{host}}",
+			"altSvg": "SVG from {{host}}",
+			"boundaryError": "Something went wrong displaying this image"
+		},
+		"linkPreview": {
+			"loadingPreview": "Loading preview for {{host}}...",
+			"unableToLoad": "Unable to load preview",
+			"timedOut": "Preview request timed out",
+			"networkError": "Network error loading preview",
+			"fetchFailed": "Failed to fetch Open Graph data",
+			"unknownError": "Unknown error occurred",
+			"noTitle": "No title",
+			"noDescription": "No description available",
+			"boundaryError": "Something went wrong displaying this link preview"
+		},
+		"waitingMinutes": "Waiting for {{minutes}}m {{seconds}}s...",
+		"waitingSeconds": "Waiting for {{seconds}}s...",
+		"clickToOpenInBrowser": "Click to open in browser"
 	}
 }
