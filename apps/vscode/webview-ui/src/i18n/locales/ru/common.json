@@ -920,6 +920,43 @@
 		},
 		"subagent": {
 			"statusUnavailable": "Обновление статуса субагента недоступно."
+		},
+		"reportBug": {
+			"bugReport": "Отчёт об ошибке",
+			"whatHappened": "Что произошло?",
+			"stepsToReproduce": "Шаги для воспроизведения",
+			"apiRequestOutput": "Релевантный вывод API-запроса",
+			"providerModel": "Провайдер/модель",
+			"operatingSystem": "Операционная система",
+			"systemInfo": "Системная информация",
+			"clineVersion": "Версия Cline",
+			"additionalContext": "Дополнительный контекст"
+		},
+		"serversToggle": {
+			"manage": "Управление MCP-серверами",
+			"hide": "Скрыть MCP-серверы",
+			"show": "Показать MCP-серверы",
+			"title": "MCP-серверы",
+			"goToSettings": "Перейти к настройкам MCP-сервера"
+		},
+		"orgClinePass": {
+			"title": "Аккаунт организации не может использовать ClinePass",
+			"message": "Аккаунты организаций не могут использовать подписки ClinePass.",
+			"switching": "Переключение...",
+			"switched": "Переключено на личный аккаунт",
+			"switchToPersonal": "Переключиться на личный аккаунт",
+			"retryAfterSwitching": "Повторите запрос после переключения.",
+			"switchFailed": "Не удалось переключить аккаунт. Используйте /accounts, чтобы переключиться на личный аккаунт."
+		},
+		"creditLimit": {
+			"outOfCredits": "У вас закончились кредиты.",
+			"currentBalance": "Текущий баланс:",
+			"totalSpent": "Всего потрачено:",
+			"totalPromotions": "Всего промоакций:",
+			"buyCredits": "Купить кредиты",
+			"chooseAnotherProvider": "Выберите другого провайдера, чтобы продолжить.",
+			"openSettings": "Открыть настройки",
+			"retryRequest": "Повторить запрос"
 		}
 	},
 	"history": {

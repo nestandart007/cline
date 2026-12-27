@@ -920,6 +920,43 @@
 		},
 		"subagent": {
 			"statusUnavailable": "Subagent status update unavailable."
+		},
+		"reportBug": {
+			"bugReport": "Bug Report",
+			"whatHappened": "What Happened?",
+			"stepsToReproduce": "Steps to Reproduce",
+			"apiRequestOutput": "Relevant API Request Output",
+			"providerModel": "Provider/Model",
+			"operatingSystem": "Operating System",
+			"systemInfo": "System Info",
+			"clineVersion": "Cline Version",
+			"additionalContext": "Additional Context"
+		},
+		"serversToggle": {
+			"manage": "Manage MCP Servers",
+			"hide": "Hide MCP Servers",
+			"show": "Show MCP Servers",
+			"title": "MCP Servers",
+			"goToSettings": "Go to MCP server settings"
+		},
+		"orgClinePass": {
+			"title": "Organization account cannot use ClinePass",
+			"message": "Organization accounts cannot use ClinePass subscriptions.",
+			"switching": "Switching...",
+			"switched": "Switched to personal account",
+			"switchToPersonal": "Switch to personal account",
+			"retryAfterSwitching": "Retry the request after switching.",
+			"switchFailed": "Failed to switch account. Use /accounts to switch to your personal account."
+		},
+		"creditLimit": {
+			"outOfCredits": "You have run out of credits.",
+			"currentBalance": "Current Balance:",
+			"totalSpent": "Total Spent:",
+			"totalPromotions": "Total Promotions:",
+			"buyCredits": "Buy Credits",
+			"chooseAnotherProvider": "Choose another provider to continue.",
+			"openSettings": "Open settings",
+			"retryRequest": "Retry Request"
 		}
 	},
 	"history": {

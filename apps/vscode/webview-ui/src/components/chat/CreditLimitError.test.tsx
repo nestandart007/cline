@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react"
+import "@/i18n"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import CreditLimitError from "./CreditLimitError"
 
