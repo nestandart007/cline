@@ -927,7 +927,10 @@
 			"screenshotAlt": "Скриншот браузера",
 			"cursorAlt": "курсор",
 			"usingBrowser": "Cline использует браузер:",
-			"wantsToUseBrowser": "Cline хочет использовать браузер:"
+			"wantsToUseBrowser": "Cline хочет использовать браузер:",
+			"stepOf": "Шаг {{current}} из {{total}}",
+			"previous": "Назад",
+			"next": "Вперёд"
 		},
 		"rowHeaders": {
 			"error": "Ошибка",

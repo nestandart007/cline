@@ -927,7 +927,10 @@
 			"screenshotAlt": "Browser screenshot",
 			"cursorAlt": "cursor",
 			"usingBrowser": "Cline is using the browser:",
-			"wantsToUseBrowser": "Cline wants to use the browser:"
+			"wantsToUseBrowser": "Cline wants to use the browser:",
+			"stepOf": "Step {{current}} of {{total}}",
+			"previous": "Previous",
+			"next": "Next"
 		},
 		"rowHeaders": {
 			"error": "Error",
