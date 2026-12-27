@@ -302,7 +302,10 @@
 				"selectedNotInList": "Selected model “{{modelId}}” is not in the current list.",
 				"customModelIdLabel": "Custom model ID",
 				"enterCustomModelId": "Enter custom model ID",
-				"useCustomModel": "Use custom model"
+				"useCustomModel": "Use custom model",
+				"searchPlaceholder": "Search and select a model...",
+				"searchModelsPlaceholder": "Search models...",
+				"modelSuggestions": "Model suggestions"
 			},
 			"moonshot": {
 				"entrypoint": "Moonshot Entrypoint"

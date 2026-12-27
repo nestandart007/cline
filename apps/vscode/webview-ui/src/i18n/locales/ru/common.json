@@ -302,7 +302,10 @@
 				"selectedNotInList": "Выбранная модель «{{modelId}}» отсутствует в текущем списке.",
 				"customModelIdLabel": "Свой ID модели",
 				"enterCustomModelId": "Введите свой ID модели",
-				"useCustomModel": "Использовать свою модель"
+				"useCustomModel": "Использовать свою модель",
+				"searchPlaceholder": "Поиск и выбор модели...",
+				"searchModelsPlaceholder": "Поиск моделей...",
+				"modelSuggestions": "Предложения моделей"
 			},
 			"moonshot": {
 				"entrypoint": "Точка входа Moonshot"
