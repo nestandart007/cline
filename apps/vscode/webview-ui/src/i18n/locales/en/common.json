@@ -237,8 +237,8 @@
 			"useCustomBaseUrl": "Use custom base URL",
 			"customBaseUrlOptional": "Custom Base URL (optional)",
 			"selectModel": "Select a model...",
-			"useCustomModelId": "Use custom model ID\u2026",
-			"loadingModels": "Loading models\u2026",
+			"useCustomModelId": "Use custom model ID…",
+			"loadingModels": "Loading models…",
 			"noModelsFound": "No models found",
 			"modelListStale": "Model list may be stale for the current provider configuration.",
 			"baseUrl": "Base URL",
@@ -484,9 +484,9 @@
 			},
 			"vsCodeLm": {
 				"languageModel": "Language Model",
-				"emptyHelpBefore": "Uses models contributed by other extensions through the VS Code Language Model API. The most common source is GitHub Copilot \u2014 install the",
+				"emptyHelpBefore": "Uses models contributed by other extensions through the VS Code Language Model API. The most common source is GitHub Copilot — install the",
 				"copilotExtensionLink": "Copilot extension",
-				"emptyHelpMiddle": "and enable models in Copilot settings \u2014 but any extension that registers a language model provider will appear here.",
+				"emptyHelpMiddle": "and enable models in Copilot settings — but any extension that registers a language model provider will appear here.",
 				"refreshModelList": "Refresh the model list",
 				"emptyHelpAfter": "after enabling models."
 			},
@@ -859,6 +859,17 @@
 			"currentWorktree": "Current:",
 			"detachedHead": "detached HEAD",
 			"worktreesTooltip": "View and manage git worktrees. Great for running parallel Cline tasks."
+		},
+		"shellIntegration": {
+			"unavailableTitle": "Shell Integration Unavailable",
+			"warnBody1": "Cline may have trouble viewing the command's output. Please update VSCode (",
+			"warnBody2": " → \"Update\") and make sure you're using a supported shell: zsh, bash, fish, or PowerShell (",
+			"warnBody3": " → \"Terminal: Select Default Profile\").",
+			"stillHavingTrouble": "Still having trouble?",
+			"issuesTitle": "Shell integration issues",
+			"issuesBody": "Since you're experiencing repeated shell integration issues, we recommend switching to Background Terminal mode for better reliability.",
+			"bgEnabled": "Background Terminal Enabled",
+			"bgEnable": "Enable Background Terminal (Recommended)"
 		}
 	},
 	"history": {

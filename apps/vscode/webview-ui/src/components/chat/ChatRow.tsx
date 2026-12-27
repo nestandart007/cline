@@ -33,6 +33,7 @@ import {
 	TriangleAlertIcon,
 } from "lucide-react"
 import { MouseEvent, memo, useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useTranslation } from "react-i18next"
 import { useSize } from "react-use"
 import { isOptionsAskActive } from "@/components/chat/chat-view/shared/buttonConfig"
 import { canRestoreWorkspaceFromMessage } from "@/components/chat/chat-view/utils/messageUtils"
@@ -162,6 +163,7 @@ export const ChatRowContent = memo(
 			turnState,
 			currentCloudTask,
 		} = useExtensionState()
+		const { t } = useTranslation()
 		// Cloud tasks edit files inside the sandbox: there is no local editor to
 		// preview in, so diffs render inline, and no local workspace to checkpoint.
 		const backgroundEditEnabled = backgroundEditSetting || !!currentCloudTask
@@ -984,17 +986,18 @@ export const ChatRowContent = memo(
 							<div className="flex flex-col bg-warning/20 p-2 rounded-xs border border-error">
 								<div className="flex items-center mb-1">
 									<TriangleAlertIcon className="mr-2 size-2 stroke-3 text-error" />
-									<span className="font-medium text-foreground">Shell Integration Unavailable</span>
+									<span className="font-medium text-foreground">
+										{t("chat.shellIntegration.unavailableTitle")}
+									</span>
 								</div>
 								<div className="text-foreground opacity-80">
-									Cline may have trouble viewing the command's output. Please update VSCode (
-									<code>CMD/CTRL + Shift + P</code> → "Update") and make sure you're using a supported shell:
-									zsh, bash, fish, or PowerShell (<code>CMD/CTRL + Shift + P</code> → "Terminal: Select Default
-									Profile").
+									{t("chat.shellIntegration.warnBody1")}
+									<code>CMD/CTRL + Shift + P</code> {t("chat.shellIntegration.warnBody2")}
+									<code>CMD/CTRL + Shift + P</code> {t("chat.shellIntegration.warnBody3")}
 									<a
 										className="px-1"
 										href="https://github.com/cline/cline/wiki/Troubleshooting-%E2%80%90-Shell-Integration-Unavailable">
-										Still having trouble?
+										{t("chat.shellIntegration.stillHavingTrouble")}
 									</a>
 								</div>
 							</div>
@@ -1012,12 +1015,9 @@ export const ChatRowContent = memo(
 							<div className="p-2 bg-link/10 border border-link/30 rounded-xs">
 								<div className="flex items-center mb-1">
 									<LightbulbIcon className="mr-1.5 size-2 text-link" />
-									<span className="font-medium text-foreground">Shell integration issues</span>
+									<span className="font-medium text-foreground">{t("chat.shellIntegration.issuesTitle")}</span>
 								</div>
-								<div className="text-foreground opacity-90 mb-2">
-									Since you're experiencing repeated shell integration issues, we recommend switching to
-									Background Terminal mode for better reliability.
-								</div>
+								<div className="text-foreground opacity-90 mb-2">{t("chat.shellIntegration.issuesBody")}</div>
 								<button
 									className={cn(
 										"bg-button-background text-button-foreground border-0 rounded-xs py-1.5 px-3 text-[12px] flex items-center gap-1.5 cursor-pointer hover:bg-button-hover",
@@ -1036,8 +1036,8 @@ export const ChatRowContent = memo(
 									}}>
 									<SettingsIcon className="size-2" />
 									{isBackgroundModeEnabled
-										? "Background Terminal Enabled"
-										: "Enable Background Terminal (Recommended)"}
+										? t("chat.shellIntegration.bgEnabled")
+										: t("chat.shellIntegration.bgEnable")}
 								</button>
 							</div>
 						)
