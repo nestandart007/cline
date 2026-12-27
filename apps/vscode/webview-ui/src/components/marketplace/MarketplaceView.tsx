@@ -18,7 +18,8 @@ import {
 	SparklesIcon,
 	Trash2Icon,
 } from "lucide-react"
-import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
+import { useTranslation } from "react-i18next"
 import { Switch } from "@/components/ui/switch"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 import { MarketplaceServiceClient, McpServiceClient } from "@/services/grpc-client"
@@ -38,56 +39,48 @@ type MarketplaceViewProps = {
 
 type PrimitiveConfig = {
 	type: PrimitiveType
-	label: string
-	singular: string
-	plural: string
-	title: string
-	description: ReactNode
+	labelKey: string
+	pluralKey: string
+	titleKey: string
+	descriptionStartKey: string
+	descriptionEndKey: string
+	linkText: string
+	linkHref: string
 	icon: LucideIcon
 }
 
 const PRIMITIVES: PrimitiveConfig[] = [
 	{
 		type: "skill",
-		label: "Skills",
-		singular: "skill",
-		plural: "skills",
-		title: "Skills",
-		description: (
-			<>
-				Reusable instruction sets that Cline loads on demand for specific tasks, without staying in context for unrelated
-				work. Browse more at <VSCodeLink href="https://agentskills.io/">Agent Skills</VSCodeLink>.
-			</>
-		),
+		labelKey: "marketplace.skillsTab",
+		pluralKey: "marketplace.skillsPlural",
+		titleKey: "marketplace.skillsTitle",
+		descriptionStartKey: "marketplace.skillsDescriptionStart",
+		descriptionEndKey: "marketplace.skillsDescriptionEnd",
+		linkText: "Agent Skills",
+		linkHref: "https://agentskills.io/",
 		icon: SparklesIcon,
 	},
 	{
 		type: "mcp",
-		label: "MCP",
-		singular: "MCP server",
-		plural: "MCP servers",
-		title: "MCP Servers",
-		description: (
-			<>
-				Connect Cline to external APIs, local tools, and hosted services through{" "}
-				<VSCodeLink href="https://modelcontextprotocol.io/">MCP</VSCodeLink> servers.
-			</>
-		),
+		labelKey: "marketplace.mcpTab",
+		pluralKey: "marketplace.mcpPlural",
+		titleKey: "marketplace.mcpTitle",
+		descriptionStartKey: "marketplace.mcpDescriptionStart",
+		descriptionEndKey: "marketplace.mcpDescriptionEnd",
+		linkText: "MCP",
+		linkHref: "https://modelcontextprotocol.io/",
 		icon: PlugIcon,
 	},
 	{
 		type: "plugin",
-		label: "Plugins",
-		singular: "plugin",
-		plural: "plugins",
-		title: "Plugins",
-		description: (
-			<>
-				<VSCodeLink href="https://docs.cline.bot/sdk/plugins">Plugins</VSCodeLink> are extensions for capabilities more
-				complex than a single MCP server or skill, including custom tools, hooks, rules, slash commands, or bundled
-				skills.
-			</>
-		),
+		labelKey: "marketplace.pluginsTab",
+		pluralKey: "marketplace.pluginsPlural",
+		titleKey: "marketplace.pluginsTitle",
+		descriptionStartKey: "marketplace.pluginsDescriptionStart",
+		descriptionEndKey: "marketplace.pluginsDescriptionEnd",
+		linkText: "Plugins",
+		linkHref: "https://docs.cline.bot/sdk/plugins",
 		icon: PuzzleIcon,
 	},
 ]
@@ -98,9 +91,9 @@ const HIDDEN_PRIMITIVE_TYPES: ReadonlySet<PrimitiveType> = new Set(["plugin"])
 
 const VISIBLE_PRIMITIVES = PRIMITIVES.filter((primitive) => !HIDDEN_PRIMITIVE_TYPES.has(primitive.type))
 
-const MARKETPLACE_SECTIONS: Array<{ type: MarketplaceSectionType; label: string }> = [
-	{ type: "installed", label: "Installed" },
-	{ type: "marketplace", label: "Marketplace" },
+const MARKETPLACE_SECTIONS: Array<{ type: MarketplaceSectionType; labelKey: string }> = [
+	{ type: "installed", labelKey: "marketplace.installedTab" },
+	{ type: "marketplace", labelKey: "marketplace.marketplaceTab" },
 ]
 
 function isVisiblePrimitiveType(value: string): value is PrimitiveType {
@@ -119,20 +112,11 @@ function getPrimitive(type: PrimitiveType): PrimitiveConfig {
 	return PRIMITIVES.find((primitive) => primitive.type === type) ?? PRIMITIVES[0]
 }
 
-function sourceLabel(entry: MarketplaceLocalInstalledEntry): string | undefined {
-	if (entry.source === "global") return "Global"
-	if (entry.source === "workspace") return "Workspace"
-	if (entry.source === "remote") return "Remote"
+function sourceLabelKey(entry: MarketplaceLocalInstalledEntry): string | undefined {
+	if (entry.source === "global") return "marketplace.sourceGlobal"
+	if (entry.source === "workspace") return "marketplace.sourceWorkspace"
+	if (entry.source === "remote") return "marketplace.sourceRemote"
 	return undefined
-}
-
-function setupSummary(entry: MarketplaceEntry): string | undefined {
-	const env = entry.install?.env ?? []
-	if (env.length === 0 && !entry.install?.notes) return undefined
-	const required = env.filter((item) => item.required).map((item) => item.name)
-	if (required.length > 0) return `Requires ${required.join(", ")}`
-	if (env.length > 0) return `Uses ${env.map((item) => item.name).join(", ")}`
-	return entry.install?.notes
 }
 
 function tagId(label: string): string {
@@ -706,18 +690,21 @@ const MarketplaceCatalogSection = ({
 	filters: React.ReactNode
 	search: React.ReactNode
 	showHeader?: boolean
-}) => (
-	<section className="marketplace-section">
-		{showHeader && (
-			<div className="marketplace-section-header">
-				<h3 className="marketplace-section-title">Marketplace</h3>
-			</div>
-		)}
-		{search}
-		{filters}
-		{count > 0 ? <div className="marketplace-list">{children}</div> : <div className="marketplace-empty">{empty}</div>}
-	</section>
-)
+}) => {
+	const { t } = useTranslation()
+	return (
+		<section className="marketplace-section">
+			{showHeader && (
+				<div className="marketplace-section-header">
+					<h3 className="marketplace-section-title">{t("marketplace.marketplaceTab")}</h3>
+				</div>
+			)}
+			{search}
+			{filters}
+			{count > 0 ? <div className="marketplace-list">{children}</div> : <div className="marketplace-empty">{empty}</div>}
+		</section>
+	)
+}
 
 const TagFilters = ({
 	counts,
@@ -762,6 +749,7 @@ const McpManagementPanel = ({
 	showServerList?: boolean
 }) => {
 	const { mcpServers, navigateToSettings, remoteConfigSettings } = useExtensionState()
+	const { t } = useTranslation()
 	const [showAddRemote, setShowAddRemote] = useState(false)
 	const showRemoteServers = remoteConfigSettings?.blockPersonalRemoteMCPServers !== true
 	const hasRemoteMCPServers = remoteConfigSettings?.remoteMCPServers && remoteConfigSettings.remoteMCPServers.length > 0
@@ -770,7 +758,7 @@ const McpManagementPanel = ({
 		<section className="marketplace-section">
 			{showHeader && (
 				<div className="marketplace-section-header">
-					<h3 className="marketplace-section-title">Installed MCP Servers</h3>
+					<h3 className="marketplace-section-title">{t("marketplace.installedMcpServers")}</h3>
 				</div>
 			)}
 			{(showServerList || hasRemoteMCPServers) && (
@@ -778,7 +766,7 @@ const McpManagementPanel = ({
 					{hasRemoteMCPServers && (
 						<div className="marketplace-mcp-managed">
 							<span className="codicon codicon-lock" />
-							<span>Your organization manages some MCP servers</span>
+							<span>{t("marketplace.orgManagesServers")}</span>
 						</div>
 					)}
 					{showServerList && (
@@ -796,7 +784,7 @@ const McpManagementPanel = ({
 				{showRemoteServers && !showAddRemote && (
 					<VSCodeButton appearance="primary" onClick={() => setShowAddRemote(true)}>
 						<span className="codicon codicon-add" style={{ marginRight: "6px" }} />
-						Add Remote Server
+						{t("marketplace.addRemoteServer")}
 					</VSCodeButton>
 				)}
 				{showRemoteServers && showAddRemote && (
@@ -816,10 +804,10 @@ const McpManagementPanel = ({
 						})
 					}}>
 					<span className="codicon codicon-server" style={{ marginRight: "6px" }} />
-					Edit Configuration
+					{t("marketplace.editConfiguration")}
 				</VSCodeButton>
 				<div className="marketplace-mcp-advanced">
-					<VSCodeLink onClick={() => navigateToSettings("features")}>Advanced MCP Settings</VSCodeLink>
+					<VSCodeLink onClick={() => navigateToSettings("features")}>{t("marketplace.advancedMcpSettings")}</VSCodeLink>
 				</div>
 			</div>
 		</section>
@@ -839,8 +827,11 @@ const LocalInstalledRow = ({
 	toggling: boolean
 	uninstalling: boolean
 }) => {
-	const origin = sourceLabel(entry)
+	const { t } = useTranslation()
+	const originKey = sourceLabelKey(entry)
 	const canUninstall = !(entry.type === "skill" && entry.path?.startsWith("remote:"))
+	const toggleLabel = t(entry.enabled ? "marketplace.disableName" : "marketplace.enableName", { name: entry.name || entry.id })
+	const uninstallLabel = t("marketplace.uninstallName", { name: entry.name || entry.id })
 	return (
 		<div className="marketplace-row">
 			<div className="marketplace-row-main">
@@ -849,26 +840,24 @@ const LocalInstalledRow = ({
 				</div>
 				{entry.description && <div className="marketplace-row-description">{entry.description}</div>}
 				<div className="marketplace-row-meta">
-					{origin && <span className="marketplace-pill">{origin}</span>}
+					{originKey && <span className="marketplace-pill">{t(originKey)}</span>}
 					{entry.path && <span className="marketplace-path">{entry.path}</span>}
 				</div>
 			</div>
 			<div className="marketplace-action">
 				<Switch
-					aria-label={`${entry.enabled ? "Disable" : "Enable"} ${entry.name || entry.id}`}
+					aria-label={toggleLabel}
 					checked={entry.enabled}
 					disabled={toggling}
 					onClick={() => onToggle(entry, !entry.enabled)}
-					title={`${entry.enabled ? "Disable" : "Enable"} ${entry.name || entry.id}`}
+					title={toggleLabel}
 				/>
 				<button
-					aria-label={`Uninstall ${entry.name || entry.id}`}
+					aria-label={uninstallLabel}
 					className="marketplace-icon-button marketplace-icon-button-danger"
 					disabled={uninstalling || !canUninstall}
 					onClick={() => onUninstall(entry)}
-					title={
-						canUninstall ? `Uninstall ${entry.name || entry.id}` : "Remote-managed skills cannot be uninstalled here"
-					}
+					title={canUninstall ? uninstallLabel : t("marketplace.remoteManagedCannotUninstall")}
 					type="button">
 					{uninstalling ? (
 						<LoaderCircleIcon aria-hidden className="marketplace-icon-spin" />
@@ -896,8 +885,9 @@ const InstalledMarketplaceRow = ({
 	togglingLocalId: string | null
 	uninstalling: boolean
 }) => {
+	const { t } = useTranslation()
 	const primaryLocalEntry = matchedLocalEntries[0]
-	const label = `Uninstall ${entry.name || entry.id}`
+	const label = t("marketplace.uninstallName", { name: entry.name || entry.id })
 	return (
 		<div className="marketplace-row">
 			<div className="marketplace-row-main">
@@ -909,12 +899,12 @@ const InstalledMarketplaceRow = ({
 					<div className="marketplace-row-description">{entry.description || entry.tagline}</div>
 				)}
 				<div className="marketplace-row-meta">
-					<span className="marketplace-pill">Marketplace</span>
+					<span className="marketplace-pill">{t("marketplace.marketplaceTab")}</span>
 					{matchedLocalEntries.map((localEntry) => {
-						const origin = sourceLabel(localEntry)
+						const originKey = sourceLabelKey(localEntry)
 						return (
 							<span className="contents" key={localEntryKey(localEntry)}>
-								{origin && <span className="marketplace-pill">{origin}</span>}
+								{originKey && <span className="marketplace-pill">{t(originKey)}</span>}
 								{localEntry.path && <span className="marketplace-path">{localEntry.path}</span>}
 							</span>
 						)
@@ -924,11 +914,15 @@ const InstalledMarketplaceRow = ({
 			<div className="marketplace-action">
 				{primaryLocalEntry && (
 					<Switch
-						aria-label={`${primaryLocalEntry.enabled ? "Disable" : "Enable"} ${entry.name || entry.id}`}
+						aria-label={t(primaryLocalEntry.enabled ? "marketplace.disableName" : "marketplace.enableName", {
+							name: entry.name || entry.id,
+						})}
 						checked={primaryLocalEntry.enabled}
 						disabled={togglingLocalId === localEntryKey(primaryLocalEntry)}
 						onClick={() => onToggle(primaryLocalEntry, !primaryLocalEntry.enabled)}
-						title={`${primaryLocalEntry.enabled ? "Disable" : "Enable"} ${entry.name || entry.id}`}
+						title={t(primaryLocalEntry.enabled ? "marketplace.disableName" : "marketplace.enableName", {
+							name: entry.name || entry.id,
+						})}
 					/>
 				)}
 				<button
@@ -958,9 +952,17 @@ const CatalogEntryRow = ({
 	installing: boolean
 	onInstall: (entry: MarketplaceEntry) => void
 }) => {
-	const summary = setupSummary(entry)
+	const { t } = useTranslation()
+	const env = entry.install?.env ?? []
+	const required = env.filter((item) => item.required).map((item) => item.name)
+	const summary =
+		required.length > 0
+			? t("marketplace.requiresEnv", { names: required.join(", ") })
+			: env.length > 0
+				? t("marketplace.usesEnv", { names: env.map((item) => item.name).join(", ") })
+				: entry.install?.notes
 	const canInstall = installArgs(entry).length > 0 && !installing
-	const label = `Install ${entry.name || entry.id}`
+	const label = t("marketplace.installName", { name: entry.name || entry.id })
 	return (
 		<div className="marketplace-row">
 			<div className="marketplace-row-main">
@@ -996,6 +998,7 @@ const CatalogEntryRow = ({
 
 const MarketplaceView = ({ initialType = "skill", onDone }: MarketplaceViewProps) => {
 	const { environment, remoteConfigSettings } = useExtensionState()
+	const { t } = useTranslation()
 	const [activeType, setActiveType] = useState<PrimitiveType>(initialType)
 	const [activeSection, setActiveSection] = useState<MarketplaceSectionType>("installed")
 	const [catalogEntries, setCatalogEntries] = useState<MarketplaceEntry[]>([])
@@ -1224,14 +1227,14 @@ const MarketplaceView = ({ initialType = "skill", onDone }: MarketplaceViewProps
 	return (
 		<Tab className="marketplace-view">
 			<MarketplaceStyles />
-			<ViewHeader environment={environment} onDone={onDone} title="Customize" />
+			<ViewHeader environment={environment} onDone={onDone} title={t("marketplace.customize")} />
 
 			<div className="marketplace-shell">
 				<TabList className="marketplace-nav" onValueChange={handleTabChange} value={activeType}>
 					{VISIBLE_PRIMITIVES.map((item) => (
 						<TabTrigger className="marketplace-tab" key={item.type} value={item.type}>
 							<item.icon aria-hidden className="h-4 w-4 shrink-0" />
-							<span className="marketplace-tab-label">{item.label}</span>
+							<span className="marketplace-tab-label">{t(item.labelKey)}</span>
 						</TabTrigger>
 					))}
 				</TabList>
@@ -1239,7 +1242,7 @@ const MarketplaceView = ({ initialType = "skill", onDone }: MarketplaceViewProps
 				<TabContent className="marketplace-content">
 					<div className="marketplace-inner">
 						<TabList
-							aria-label={`${primitive.title} sections`}
+							aria-label={t("marketplace.sectionsAriaLabel", { title: t(primitive.titleKey) })}
 							className="marketplace-subnav"
 							onValueChange={handleSectionTabChange}
 							value={currentSection}>
@@ -1249,18 +1252,22 @@ const MarketplaceView = ({ initialType = "skill", onDone }: MarketplaceViewProps
 									disabled={mcpMarketplaceDisabled && section.type === "marketplace"}
 									key={section.type}
 									value={section.type}>
-									{section.label}
+									{t(section.labelKey)}
 								</TabTrigger>
 							))}
 						</TabList>
 
-						<div className="marketplace-primitive-description">{primitive.description}</div>
+						<div className="marketplace-primitive-description">
+							{t(primitive.descriptionStartKey)}
+							<VSCodeLink href={primitive.linkHref}>{primitive.linkText}</VSCodeLink>
+							{t(primitive.descriptionEndKey)}
+						</div>
 						{error && <div className="marketplace-error">{error}</div>}
 
 						{loading ? (
 							<div className="marketplace-loading">
 								<VSCodeProgressRing />
-								<span>Loading {primitive.plural}</span>
+								<span>{t("marketplace.loading", { plural: t(primitive.pluralKey) })}</span>
 							</div>
 						) : (
 							<>
@@ -1274,9 +1281,9 @@ const MarketplaceView = ({ initialType = "skill", onDone }: MarketplaceViewProps
 									) : (
 										<Section
 											count={installedCatalogEntries.length + localOnlyInstalledEntries.length}
-											empty={`No installed ${primitive.plural}.`}
+											empty={t("marketplace.noneInstalled", { plural: t(primitive.pluralKey) })}
 											showHeader={false}
-											title={`Installed ${primitive.title}`}>
+											title={t("marketplace.installedTitle", { title: t(primitive.titleKey) })}>
 											{installedCatalogEntries.map((entry) => (
 												<InstalledMarketplaceRow
 													entry={entry}
@@ -1308,8 +1315,8 @@ const MarketplaceView = ({ initialType = "skill", onDone }: MarketplaceViewProps
 										count={visibleCatalogEntries.length}
 										empty={
 											query || selectedTag
-												? `No ${primitive.plural} match your search.`
-												: `No marketplace ${primitive.plural}.`
+												? t("marketplace.noSearchResults", { plural: t(primitive.pluralKey) })
+												: t("marketplace.noMarketplaceEntries", { plural: t(primitive.pluralKey) })
 										}
 										filters={
 											<TagFilters
@@ -1322,14 +1329,18 @@ const MarketplaceView = ({ initialType = "skill", onDone }: MarketplaceViewProps
 										search={
 											<div className="marketplace-search">
 												<VSCodeTextField
-													aria-label={`Search ${primitive.title}`}
+													aria-label={t("marketplace.searchAriaLabel", {
+														title: t(primitive.titleKey),
+													})}
 													onInput={(event) => setQuery((event.target as HTMLInputElement).value)}
-													placeholder={`Search ${primitive.plural}`}
+													placeholder={t("marketplace.searchPlaceholder", {
+														plural: t(primitive.pluralKey),
+													})}
 													value={query}>
 													<span className="codicon codicon-search" slot="start" />
 													{query && (
 														<button
-															aria-label="Clear search"
+															aria-label={t("marketplace.clearSearch")}
 															className="codicon codicon-close marketplace-clear-search"
 															onClick={() => setQuery("")}
 															slot="end"
