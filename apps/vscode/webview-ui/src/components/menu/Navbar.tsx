@@ -1,5 +1,6 @@
 import { HistoryIcon, PlusIcon, PuzzleIcon, SettingsIcon, UserCircleIcon } from "lucide-react"
 import { useMemo } from "react"
+import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { useExtensionState } from "../../context/ExtensionStateContext"
@@ -11,13 +12,14 @@ interface NavbarProps {
 export const Navbar = ({ startNewTask }: NavbarProps) => {
 	const { navigateToHistory, navigateToSettings, navigateToAccount, navigateToMarketplace, navigateToChat } =
 		useExtensionState()
+	const { t } = useTranslation()
 
 	const SETTINGS_TABS = useMemo(
 		() => [
 			{
 				id: "chat",
-				name: "Chat",
-				tooltip: "New Task",
+				name: t("menu.newTask"),
+				tooltip: t("menu.newTask"),
 				icon: PlusIcon,
 				navigate: async () => {
 					try {
@@ -31,34 +33,34 @@ export const Navbar = ({ startNewTask }: NavbarProps) => {
 			},
 			{
 				id: "customize",
-				name: "Customize",
-				tooltip: "Customize",
+				name: t("menu.customize"),
+				tooltip: t("menu.customize"),
 				icon: PuzzleIcon,
 				navigate: navigateToMarketplace,
 			},
 			{
 				id: "history",
-				name: "History",
-				tooltip: "History",
+				name: t("menu.history"),
+				tooltip: t("menu.history"),
 				icon: HistoryIcon,
 				navigate: navigateToHistory,
 			},
 			{
 				id: "account",
-				name: "Account",
-				tooltip: "Account",
+				name: t("menu.account"),
+				tooltip: t("menu.account"),
 				icon: UserCircleIcon,
 				navigate: navigateToAccount,
 			},
 			{
 				id: "settings",
-				name: "Settings",
-				tooltip: "Settings",
+				name: t("menu.settings"),
+				tooltip: t("menu.settings"),
 				icon: SettingsIcon,
 				navigate: navigateToSettings,
 			},
 		],
-		[navigateToAccount, navigateToChat, navigateToHistory, navigateToMarketplace, navigateToSettings, startNewTask],
+		[navigateToAccount, navigateToChat, navigateToHistory, navigateToMarketplace, navigateToSettings, startNewTask, t],
 	)
 
 	return (

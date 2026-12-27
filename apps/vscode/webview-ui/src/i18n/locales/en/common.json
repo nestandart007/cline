@@ -52,5 +52,23 @@
 		"title": "Do you trust the files in this folder?",
 		"description": "Cline automatically loads rules, skills, hooks, and plugins from this folder, and can read, edit, and run its files. Only continue if you trust where it came from.",
 		"trust": "Trust folder"
+	},
+	"browser": {
+		"connectionInfoTitle": "Browser connection info",
+		"connectionHeading": "Browser Connection",
+		"status": "Status:",
+		"connected": "Connected",
+		"disconnected": "Disconnected",
+		"type": "Type:",
+		"remote": "Remote",
+		"local": "Local",
+		"remoteHost": "Remote Host:"
+	},
+	"menu": {
+		"newTask": "New Task",
+		"customize": "Customize",
+		"history": "History",
+		"account": "Account",
+		"settings": "Settings"
 	}
 }
