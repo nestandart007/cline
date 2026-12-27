@@ -830,7 +830,8 @@
 			"noResultsFound": "Ничего не найдено",
 			"gitCommits": "Git-коммиты",
 			"addFile": "Добавить файл",
-			"addFolder": "Добавить папку"
+			"addFolder": "Добавить папку",
+			"contextMentions": "Упоминания контекста"
 		},
 		"hooks": {
 			"label": "Хук:",
@@ -854,7 +855,8 @@
 			"settingsLink": "настройках",
 			"noCheckpointPart2": ", чтобы создавать контрольные точки для будущих сообщений.",
 			"editRegenerate": "Редактировать и сгенерировать заново отсюда",
-			"rewindKeepEdits": "Откатить диалог, сохранив текущие правки кода"
+			"rewindKeepEdits": "Откатить диалог, сохранив текущие правки кода",
+			"editRegenerateAria": "Редактировать и перегенерировать из этого сообщения"
 		},
 		"welcome": {
 			"tryClinePass": "Попробуйте ClinePass",
@@ -918,10 +920,13 @@
 			"approvalWarning": "Модель определила, что эта команда требует явного одобрения."
 		},
 		"slashCommand": {
-			"noMatching": "Подходящие команды не найдены"
+			"noMatching": "Подходящие команды не найдены",
+			"slashCommands": "Слэш-команды"
 		},
 		"subagent": {
-			"statusUnavailable": "Обновление статуса субагента недоступно."
+			"statusUnavailable": "Обновление статуса субагента недоступно.",
+			"showFullPrompt": "Показать полный промпт субагента",
+			"showMore": "Показать больше"
 		},
 		"reportBug": {
 			"bugReport": "Отчёт об ошибке",
@@ -969,6 +974,16 @@
 			"clineignorePart1": "Cline пытался получить доступ к",
 			"clineignorePart2": "который заблокирован",
 			"clineignoreFilePart": "файлом."
+		},
+		"quoteButton": {
+			"quoteSelection": "Цитировать выделение",
+			"quoteSelectionTitle": "Цитировать выделение в ответе"
+		},
+		"quotedPreview": {
+			"dismissQuote": "Убрать цитату"
+		},
+		"queuedPrompts": {
+			"cancelMessage": "Отменить сообщение в очереди"
 		}
 	},
 	"history": {
@@ -1377,6 +1392,10 @@
 		"clickToOpenInBrowser": "Нажмите, чтобы открыть в браузере"
 	},
 	"ui": {
-		"dialogClose": "Закрыть"
+		"dialogClose": "Закрыть",
+		"alert": {
+			"dismiss": "Скрыть"
+		},
+		"copyCode": "Копировать код"
 	}
 }

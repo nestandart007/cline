@@ -258,7 +258,7 @@ const ContextMenu: React.FC<ContextMenuProps> = ({
 						? `context-menu-item-${selectedIndex}`
 						: undefined
 				}
-				aria-label="Context mentions"
+				aria-label={t("chat.contextMenu.contextMentions")}
 				ref={menuRef}
 				role="listbox"
 				style={{

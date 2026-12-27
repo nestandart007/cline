@@ -830,7 +830,8 @@
 			"noResultsFound": "No results found",
 			"gitCommits": "Git Commits",
 			"addFile": "Add File",
-			"addFolder": "Add Folder"
+			"addFolder": "Add Folder",
+			"contextMentions": "Context mentions"
 		},
 		"hooks": {
 			"label": "Hook:",
@@ -854,7 +855,8 @@
 			"settingsLink": "Settings",
 			"noCheckpointPart2": " to create checkpoints for future messages.",
 			"editRegenerate": "Edit and regenerate from here",
-			"rewindKeepEdits": "Rewind conversation, keep current code edits"
+			"rewindKeepEdits": "Rewind conversation, keep current code edits",
+			"editRegenerateAria": "Edit and regenerate from this message"
 		},
 		"welcome": {
 			"tryClinePass": "Try ClinePass",
@@ -918,10 +920,13 @@
 			"approvalWarning": "The model has determined this command requires explicit approval."
 		},
 		"slashCommand": {
-			"noMatching": "No matching commands found"
+			"noMatching": "No matching commands found",
+			"slashCommands": "Slash commands"
 		},
 		"subagent": {
-			"statusUnavailable": "Subagent status update unavailable."
+			"statusUnavailable": "Subagent status update unavailable.",
+			"showFullPrompt": "Show full subagent prompt",
+			"showMore": "Show more"
 		},
 		"reportBug": {
 			"bugReport": "Bug Report",
@@ -969,6 +974,16 @@
 			"clineignorePart1": "Cline tried to access",
 			"clineignorePart2": "which is blocked by the",
 			"clineignoreFilePart": "file."
+		},
+		"quoteButton": {
+			"quoteSelection": "Quote selection",
+			"quoteSelectionTitle": "Quote selection in reply"
+		},
+		"quotedPreview": {
+			"dismissQuote": "Dismiss quote"
+		},
+		"queuedPrompts": {
+			"cancelMessage": "Cancel queued message"
 		}
 	},
 	"history": {
@@ -1373,6 +1388,10 @@
 		"clickToOpenInBrowser": "Click to open in browser"
 	},
 	"ui": {
-		"dialogClose": "Close"
+		"dialogClose": "Close",
+		"alert": {
+			"dismiss": "Dismiss"
+		},
+		"copyCode": "Copy Code"
 	}
 }

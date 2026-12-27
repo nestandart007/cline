@@ -179,13 +179,13 @@ const UserMessage: React.FC<UserMessageProps> = ({ text, images, files, messageT
 				wordWrap: "break-word",
 			}}
 			tabIndex={messageTs && !isEditing ? 0 : undefined}
-			title={messageTs && !isEditing ? "Edit and regenerate from here" : undefined}>
+			title={messageTs && !isEditing ? t("chat.userMessage.editRegenerate") : undefined}>
 			{messageTs && !isEditing && (
 				<Tooltip>
 					<TooltipContent side="left">{t("chat.userMessage.editRegenerate")}</TooltipContent>
 					<TooltipTrigger asChild>
 						<button
-							aria-label="Edit and regenerate from this message"
+							aria-label={t("chat.userMessage.editRegenerateAria")}
 							className="absolute right-1.5 top-1.5 opacity-0 group-hover:opacity-80 hover:opacity-100 bg-transparent border-0 text-badge-foreground cursor-pointer p-1"
 							onClick={(event) => {
 								event.stopPropagation()

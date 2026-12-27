@@ -1,6 +1,7 @@
 import type { QueuedPrompt } from "@shared/ExtensionMessage"
 import { StringRequest } from "@shared/proto/cline/common"
 import { useState } from "react"
+import { useTranslation } from "react-i18next"
 import { TaskServiceClient } from "@/services/grpc-client"
 
 function truncatePrompt(prompt: string): string {
@@ -32,6 +33,7 @@ interface QueuedPromptsProps {
 }
 
 export function QueuedPrompts({ items = [] }: QueuedPromptsProps) {
+	const { t } = useTranslation()
 	const [cancellingIds, setCancellingIds] = useState<Set<string>>(() => new Set())
 
 	if (items.length === 0) {
@@ -86,7 +88,7 @@ export function QueuedPrompts({ items = [] }: QueuedPromptsProps) {
 								</span>
 							)}
 							<button
-								aria-label="Cancel queued message"
+								aria-label={t("chat.queuedPrompts.cancelMessage")}
 								className="-my-1.5 flex size-5 shrink-0 items-center justify-center rounded-[3px] text-description hover:bg-toolbar-hover-background hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
 								disabled={isCancelling}
 								onClick={() => cancelQueuedPrompt(item.id)}

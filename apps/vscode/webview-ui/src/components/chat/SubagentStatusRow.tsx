@@ -121,6 +121,7 @@ function parseSubagentRowData(message: ClineMessage): SubagentRowData | null {
 }
 
 function SubagentPromptText({ prompt, isExpanded, onShowMore }: SubagentPromptTextProps) {
+	const { t } = useTranslation()
 	const promptRef = useRef<HTMLDivElement | null>(null)
 	const [showMoreVisible, setShowMoreVisible] = useState(false)
 
@@ -161,7 +162,7 @@ function SubagentPromptText({ prompt, isExpanded, onShowMore }: SubagentPromptTe
 			</div>
 			{!isExpanded && showMoreVisible && (
 				<button
-					aria-label="Show full subagent prompt"
+					aria-label={t("chat.subagent.showFullPrompt")}
 					className="absolute right-0 bottom-0 z-10 text-[11px] text-link border-0 px-1 py-[1px] cursor-pointer leading-none rounded-[2px]"
 					onClick={onShowMore}
 					style={{ backgroundColor: "var(--vscode-editor-background)" }}
@@ -171,7 +172,7 @@ function SubagentPromptText({ prompt, isExpanded, onShowMore }: SubagentPromptTe
 						className="pointer-events-none absolute inset-y-0 -left-[6px] w-[6px]"
 						style={{ background: "linear-gradient(to left, var(--vscode-editor-background), transparent)" }}
 					/>
-					Show more
+					{t("chat.subagent.showMore")}
 				</button>
 			)}
 		</div>
