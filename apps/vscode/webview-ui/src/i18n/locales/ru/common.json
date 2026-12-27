@@ -783,6 +783,27 @@
 		"chooseAnotherProvider": "Выберите другого провайдера, чтобы продолжить."
 	},
 	"chat": {
+		"buttons": {
+			"approve": "Одобрить",
+			"reject": "Отклонить",
+			"retry": "Повторить",
+			"save": "Сохранить",
+			"runCommand": "Выполнить команду",
+			"cancel": "Отмена",
+			"startNewTask": "Начать новую задачу",
+			"startNewTaskWithContext": "Начать новую задачу с контекстом",
+			"resumeTask": "Возобновить задачу",
+			"proceedAnyways": "Всё равно продолжить",
+			"proceedWhileRunning": "Продолжить во время выполнения",
+			"condenseConversation": "Сжать историю диалога",
+			"reportGithubIssue": "Сообщить о проблеме на GitHub"
+		},
+		"commandStatus": {
+			"executing": "Выполняется",
+			"pending": "Ожидание",
+			"completed": "Завершено",
+			"skipped": "Пропущено"
+		},
 		"taskHeader": {
 			"compactTask": "Компактировать задачу",
 			"copyText": "Копировать текст",

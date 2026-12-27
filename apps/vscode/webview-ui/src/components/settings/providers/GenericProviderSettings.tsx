@@ -131,7 +131,7 @@ export const GenericProviderSettings = ({
 			{baseUrlField && (
 				<BaseUrlField
 					initialValue={config?.baseUrl}
-					label={t(baseUrlField.label)}
+					label={baseUrlField.label ? t(baseUrlField.label) : undefined}
 					onBlur={handleInputBlur}
 					onChange={handleBaseUrlChange}
 					onClear={handleBaseUrlClear}

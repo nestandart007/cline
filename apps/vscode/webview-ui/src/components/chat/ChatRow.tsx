@@ -354,7 +354,7 @@ export const ChatRowContent = memo(
 				default:
 					return [null, null]
 			}
-		}, [type, isMcpServerResponding, message.text])
+		}, [type, isMcpServerResponding, message.text, t]) // `t` keeps row headers fresh on a live language switch
 
 		const tool = useMemo(() => {
 			if (message.ask === "tool" || message.say === "tool") {

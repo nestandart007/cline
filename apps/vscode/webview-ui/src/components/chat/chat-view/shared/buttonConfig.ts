@@ -1,6 +1,7 @@
 import { CLOUD_CREATION_UNCONFIRMED_ERROR_CODE } from "@shared/cloud/cloud-sessions"
 import type { ClineMessage, ClineSayTool, TurnState } from "@shared/ExtensionMessage"
 import type { Mode } from "@shared/storage/types"
+import i18n from "@/i18n"
 import { ClineError } from "../../../../../../src/services/error/ClineError"
 
 /**
@@ -221,6 +222,40 @@ export const BUTTON_CONFIGS: Record<string, ButtonConfig> = {
 }
 
 const errorTypes = ["api_req_failed", "mistake_limit_reached"]
+
+/**
+ * Maps the English button labels from `BUTTON_CONFIGS` to i18n keys.
+ *
+ * The config stays the English source of truth (it drives button identity and
+ * actions, and existing unit tests assert on the English literals), while the
+ * display layer resolves the label through this table. Unknown strings pass
+ * through unchanged. New button labels added to `BUTTON_CONFIGS` must be
+ * registered here, otherwise they will render untranslated.
+ */
+const BUTTON_LABEL_KEYS: Record<string, string> = {
+	Approve: "chat.buttons.approve",
+	Reject: "chat.buttons.reject",
+	Retry: "chat.buttons.retry",
+	Save: "chat.buttons.save",
+	"Run Command": "chat.buttons.runCommand",
+	Cancel: "chat.buttons.cancel",
+	"Start New Task": "chat.buttons.startNewTask",
+	"Start New Task with Context": "chat.buttons.startNewTaskWithContext",
+	"Resume Task": "chat.buttons.resumeTask",
+	"Proceed Anyways": "chat.buttons.proceedAnyways",
+	"Proceed While Running": "chat.buttons.proceedWhileRunning",
+	"Condense Conversation": "chat.buttons.condenseConversation",
+	"Report GitHub issue": "chat.buttons.reportGithubIssue",
+}
+
+/** Resolves a `BUTTON_CONFIGS` label to the active UI language. */
+export function localizeButtonText(text: string | undefined): string | undefined {
+	if (!text) {
+		return text
+	}
+	const key = BUTTON_LABEL_KEYS[text]
+	return key ? i18n.t(key) : text
+}
 
 /**
  * Determines button configuration based on message type and state

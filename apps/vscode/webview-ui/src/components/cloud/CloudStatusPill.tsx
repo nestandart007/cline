@@ -37,10 +37,8 @@ export function CloudStatusPill({ status, className }: { status: string | undefi
 	const { t } = useTranslation()
 	const active = isCloudStatusActive(status)
 	const label = t(labelKeyFor(status))
-	const title =
-		status && TITLES[status as CloudSessionStatus]
-			? t(TITLES[status as CloudSessionStatus])
-			: t("cloud.statusPill.titleDefault", { status: label.toLowerCase() })
+	const titleKey = status ? TITLES[status as CloudSessionStatus] : undefined
+	const title = titleKey ? t(titleKey) : t("cloud.statusPill.titleDefault", { status: label.toLowerCase() })
 	return (
 		<span
 			className={cn(

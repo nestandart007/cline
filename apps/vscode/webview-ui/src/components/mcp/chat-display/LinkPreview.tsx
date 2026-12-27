@@ -43,7 +43,7 @@ class LinkPreview extends React.Component<LinkPreviewProps & WithTranslation, Li
 	private timeoutId: NodeJS.Timeout | null = null
 	private heartbeatId: NodeJS.Timeout | null = null
 
-	constructor(props: LinkPreviewProps) {
+	constructor(props: LinkPreviewProps & WithTranslation) {
 		super(props)
 		this.state = {
 			loading: true,

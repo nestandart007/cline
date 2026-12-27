@@ -783,6 +783,27 @@
 		"chooseAnotherProvider": "Choose another provider to continue."
 	},
 	"chat": {
+		"buttons": {
+			"approve": "Approve",
+			"reject": "Reject",
+			"retry": "Retry",
+			"save": "Save",
+			"runCommand": "Run Command",
+			"cancel": "Cancel",
+			"startNewTask": "Start New Task",
+			"startNewTaskWithContext": "Start New Task with Context",
+			"resumeTask": "Resume Task",
+			"proceedAnyways": "Proceed Anyways",
+			"proceedWhileRunning": "Proceed While Running",
+			"condenseConversation": "Condense Conversation",
+			"reportGithubIssue": "Report GitHub issue"
+		},
+		"commandStatus": {
+			"executing": "Running",
+			"pending": "Pending",
+			"completed": "Completed",
+			"skipped": "Skipped"
+		},
 		"taskHeader": {
 			"compactTask": "Compact Task",
 			"copyText": "Copy Text",

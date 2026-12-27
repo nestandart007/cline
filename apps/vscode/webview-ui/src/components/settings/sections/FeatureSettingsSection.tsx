@@ -1,5 +1,5 @@
 import { UpdateSettingsRequest } from "@shared/proto/cline/state"
-import { memo, type ReactNode } from "react"
+import { memo } from "react"
 import { useTranslation } from "react-i18next"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -16,7 +16,7 @@ interface FeatureCheckboxProps {
 	checked: boolean | undefined
 	onChange: (checked: boolean) => void
 	label: string
-	description: ReactNode
+	description: string
 	disabled?: boolean
 	isRemoteLocked?: boolean
 	remoteTooltip?: string
@@ -27,7 +27,7 @@ interface FeatureCheckboxProps {
 interface FeatureToggle {
 	id: string
 	label: string
-	description: ReactNode
+	description: string
 	settingKey: keyof UpdateSettingsRequest
 	stateKey: string
 }

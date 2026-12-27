@@ -23,7 +23,7 @@ class ImagePreview extends React.Component<
 	private timeoutId: NodeJS.Timeout | null = null
 	private heartbeatId: NodeJS.Timeout | null = null
 
-	constructor(props: ImagePreviewProps) {
+	constructor(props: ImagePreviewProps & WithTranslation) {
 		super(props)
 		this.state = {
 			loading: true,

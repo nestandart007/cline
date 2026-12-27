@@ -1,5 +1,6 @@
 import type { QueuedPrompt } from "@shared/ExtensionMessage"
 import { StringRequest } from "@shared/proto/cline/common"
+import type { TFunction } from "i18next"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { TaskServiceClient } from "@/services/grpc-client"
@@ -9,14 +10,14 @@ function truncatePrompt(prompt: string): string {
 	return trimmed.length > 96 ? `${trimmed.slice(0, 96)}...` : trimmed
 }
 
-function attachmentLabel(count: number, t: (key: string, opts?: Record<string, unknown>) => string): string | undefined {
+function attachmentLabel(count: number, t: TFunction): string | undefined {
 	if (count <= 0) {
 		return undefined
 	}
 	return count === 1 ? t("chat.queuedPrompts.oneAttachment") : t("chat.queuedPrompts.nAttachments", { count })
 }
 
-function queueSummary(items: QueuedPrompt[], t: (key: string, opts?: Record<string, unknown>) => string): string {
+function queueSummary(items: QueuedPrompt[], t: TFunction): string {
 	const steerCount = items.filter((item) => item.delivery === "steer").length
 	const queueCount = items.length - steerCount
 	if (steerCount === 0) {

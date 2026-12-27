@@ -4,6 +4,7 @@ import { StringRequest } from "@shared/proto/cline/common"
 import { memo, useEffect, useRef } from "react"
 import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
+import i18n from "@/i18n"
 import { cn } from "@/lib/utils"
 import { FileServiceClient } from "@/services/grpc-client"
 import CodeBlock from "../common/CodeBlock"
@@ -23,6 +24,7 @@ export const CommandOutputContent = memo(
 		isContainerExpanded: boolean
 		onOutputChange?: () => void
 	}) => {
+		const { t } = useTranslation()
 		const outputLines = output.split("\n")
 		const lineCount = outputLines.length
 		const shouldAutoShow = lineCount <= 5
@@ -260,22 +262,22 @@ export const CommandOutputRow = memo(
 
 CommandOutputRow.displayName = "CommandOutputRow"
 
-const CommandStatusMap = {
-	executing: "Running",
-	pending: "Pending",
-	completed: "Completed",
-	skipped: "Skipped",
+const CommandStatusKeys = {
+	executing: "chat.commandStatus.executing",
+	pending: "chat.commandStatus.pending",
+	completed: "chat.commandStatus.completed",
+	skipped: "chat.commandStatus.skipped",
 }
 
 function getCommandStatusText(isExecuting: boolean, isPending: boolean, isCompleted: boolean): string {
 	if (isExecuting) {
-		return CommandStatusMap.executing
+		return i18n.t(CommandStatusKeys.executing)
 	}
 	if (isPending) {
-		return CommandStatusMap.pending
+		return i18n.t(CommandStatusKeys.pending)
 	}
 	if (isCompleted) {
-		return CommandStatusMap.completed
+		return i18n.t(CommandStatusKeys.completed)
 	}
-	return CommandStatusMap.skipped
+	return i18n.t(CommandStatusKeys.skipped)
 }

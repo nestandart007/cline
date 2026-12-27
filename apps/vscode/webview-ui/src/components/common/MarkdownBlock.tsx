@@ -120,6 +120,7 @@ MemoizedMarkdown.displayName = "MemoizedMarkdown"
  */
 const ActModeHighlight: React.FC = () => {
 	const { mode } = useExtensionState()
+	const { t } = useTranslation()
 
 	return (
 		<span

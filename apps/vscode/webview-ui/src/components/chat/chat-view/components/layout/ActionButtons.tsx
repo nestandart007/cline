@@ -3,8 +3,9 @@ import type { Mode } from "@shared/storage/types"
 import { VSCodeButton } from "@vscode/webview-ui-toolkit/react"
 import type React from "react"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useTranslation } from "react-i18next"
 import { useExtensionState } from "../../../../../context/ExtensionStateContext"
-import { type ButtonActionType, getButtonConfigFromState } from "../../shared/buttonConfig"
+import { type ButtonActionType, getButtonConfigFromState, localizeButtonText } from "../../shared/buttonConfig"
 import type { ButtonActionInvocation, ChatState, DraftSnapshot, MessageHandlers } from "../../types/chatTypes"
 
 function createActionInvocation(action: ButtonActionType, getDraftSnapshot: () => DraftSnapshot): ButtonActionInvocation {
@@ -32,6 +33,9 @@ interface ActionButtonsProps {
 export const ActionButtons: React.FC<ActionButtonsProps> = ({ task, messages, chatState, mode, messageHandlers }) => {
 	const { getDraftSnapshot, setSendingDisabled } = chatState
 	const { turnState, foregroundCommandRunning } = useExtensionState()
+	// Subscribe to language changes so button labels re-resolve on a live
+	// language switch (labels are English literals resolved via localizeButtonText).
+	useTranslation()
 
 	// Tracks the ask the user last acted on. Clicking a footer button latches this so the
 	// buttons disable immediately (and survive the trailing bookkeeping re-renders before the
@@ -139,7 +143,7 @@ export const ActionButtons: React.FC<ActionButtonsProps> = ({ task, messages, ch
 					className={secondaryText ? "flex-1 mr-[6px]" : "flex-2"}
 					disabled={!canInteract}
 					onClick={() => handleActionClick(createActionInvocation(primaryAction, getDraftSnapshot))}>
-					{primaryText}
+					{localizeButtonText(primaryText)}
 				</VSCodeButton>
 			)}
 			{secondaryText && secondaryAction && (
@@ -148,7 +152,7 @@ export const ActionButtons: React.FC<ActionButtonsProps> = ({ task, messages, ch
 					className={primaryText ? "flex-1" : "flex-2"}
 					disabled={!canInteract}
 					onClick={() => handleActionClick(createActionInvocation(secondaryAction, getDraftSnapshot))}>
-					{secondaryText}
+					{localizeButtonText(secondaryText)}
 				</VSCodeButton>
 			)}
 		</div>
