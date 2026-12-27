@@ -3,6 +3,7 @@ import { CommitModelSelectionRequest } from "@shared/proto/cline/models"
 import type { Mode } from "@shared/storage/types"
 import { VSCodeButton } from "@vscode/webview-ui-toolkit/react"
 import { useMemo, useState } from "react"
+import { useTranslation } from "react-i18next"
 import { getModeSpecificFields } from "@/components/settings/utils/providerUtils"
 import { useApiConfigurationHandlers } from "@/components/settings/utils/useApiConfigurationHandlers"
 import { useExtensionState } from "@/context/ExtensionStateContext"
@@ -53,6 +54,7 @@ const ClineFreeModelLimitError = ({ message }: ClineFreeModelLimitErrorProps) =>
 	const [isSwitching, setIsSwitching] = useState(false)
 	const [didSwitch, setDidSwitch] = useState(false)
 	const [switchError, setSwitchError] = useState<string | undefined>()
+	const { t } = useTranslation()
 
 	const resetTime = extractFreeModelLimitResetTime(message)
 	const currentMode: Mode = mode ?? "act"
@@ -115,7 +117,7 @@ const ClineFreeModelLimitError = ({ message }: ClineFreeModelLimitErrorProps) =>
 			setDidSwitch(true)
 		} catch (error) {
 			console.error("Failed to switch to the paid model:", error)
-			setSwitchError(`Failed to switch model. Select ${paidModelId} in API Configuration settings.`)
+			setSwitchError(t("chat.errors.switchModelFailed", { model: paidModelId }))
 		} finally {
 			setIsSwitching(false)
 		}
@@ -125,17 +127,17 @@ const ClineFreeModelLimitError = ({ message }: ClineFreeModelLimitErrorProps) =>
 		<div
 			className="p-2 border-none rounded-md mb-2 bg-(--vscode-textBlockQuote-background)"
 			data-testid="cline-free-model-limit-error">
-			<div className="text-error mb-2">Daily free model limit reached</div>
+			<div className="text-error mb-2">{t("chat.errors.freeModelLimitTitle")}</div>
 			<div className="text-(--vscode-descriptionForeground) text-xs wrap-anywhere">
-				You've reached today's free usage limit for this model.
+				{t("chat.errors.freeModelLimitDesc")}
 			</div>
 			<div className="text-(--vscode-descriptionForeground) text-xs mt-2">
-				{resetTime ? `Try again in ${resetTime}` : "Try again later"} or select another model.
+				{resetTime ? t("chat.errors.tryAgainIn", { time: resetTime }) : t("chat.errors.tryAgainLater")}
 			</div>
 			{paidModelId && (
 				<>
 					<div className="text-(--vscode-descriptionForeground) text-xs mt-2 wrap-anywhere">
-						Or switch to the paid version of this model ({paidModelId}) with usage-based billing.
+						{t("chat.errors.switchToPaidModel", { model: paidModelId })}
 					</div>
 					<VSCodeButton
 						appearance="primary"
@@ -143,14 +145,14 @@ const ClineFreeModelLimitError = ({ message }: ClineFreeModelLimitErrorProps) =>
 						disabled={isSwitching || didSwitch}
 						onClick={handleSwitchToPaidModel}>
 						{isSwitching
-							? "Switching..."
+							? t("chat.errors.switching")
 							: didSwitch
-								? "Switched to Usage-Based billing"
-								: "Switch to Usage-Based billing"}
+								? t("chat.errors.switchedToUsageBased")
+								: t("chat.errors.switchToUsageBased")}
 					</VSCodeButton>
 					{didSwitch && (
 						<div className="text-(--vscode-descriptionForeground) text-xs mt-2">
-							Retry the request after switching.
+							{t("chat.errors.retryAfterSwitch")}
 						</div>
 					)}
 					{switchError && <div className="text-error text-xs mt-2">{switchError}</div>}

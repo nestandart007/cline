@@ -1,3 +1,4 @@
+import "@/i18n"
 import { CLINE_PROVIDER_REMOVED_MESSAGE, clineProviderRemovedMessage } from "@shared/cline-provider-stage"
 import type { ClineMessage } from "@shared/ExtensionMessage"
 import { fireEvent, render, screen, waitFor } from "@testing-library/react"

@@ -795,6 +795,39 @@
 			"noTokenUsageData": "No token usage data available",
 			"scrollTitle": "Click to scroll to your message",
 			"scrollToMessageAria": "Scroll to your message: {{text}}"
+		},
+		"errors": {
+			"freeModelLimitTitle": "Daily free model limit reached",
+			"freeModelLimitDesc": "You've reached today's free usage limit for this model.",
+			"tryAgainIn": "Try again in {{time}} or select another model.",
+			"tryAgainLater": "Try again later or select another model.",
+			"switchToPaidModel": "Or switch to the paid version of this model ({{model}}) with usage-based billing.",
+			"switching": "Switching...",
+			"switchedToUsageBased": "Switched to Usage-Based billing",
+			"switchToUsageBased": "Switch to Usage-Based billing",
+			"retryAfterSwitch": "Retry the request after switching.",
+			"switchModelFailed": "Failed to switch model. Select {{model}} in API Configuration settings.",
+			"switchProviderFailed": "Failed to switch provider. Select Cline Usage-Billing in API Configuration settings.",
+			"freePromotionEnded": "Free model promotion ended",
+			"freePromotionEndedDesc": "The free promotion for this model has ended and it is no longer available.",
+			"selectAnotherModel": "Select another model to continue.",
+			"selectAModel": "Select a Model",
+			"clinePassLimitReached": "ClinePass limit reached",
+			"switchToUsageBasedQuestion": "Would you like to switch to Usage-Based billing and retry with the Cline provider?",
+			"spendLimitReached": "{{amount}} {{period}} limit has been reached.",
+			"usage": "Usage",
+			"periodUsage": "{{period}} usage",
+			"resets": "Resets:",
+			"orgLimits": "Limits set by your organization.",
+			"sending": "Sending…",
+			"requestSent": "Request Sent",
+			"requestIncrease": "Request Increase"
+		},
+		"contextMenu": {
+			"problems": "Problems",
+			"terminal": "Terminal",
+			"pasteUrl": "Paste URL to fetch contents",
+			"noResultsFound": "No results found"
 		}
 	},
 	"history": {
