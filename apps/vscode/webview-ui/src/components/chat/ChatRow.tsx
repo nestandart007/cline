@@ -920,7 +920,7 @@ export const ChatRowContent = memo(
 									reasoningContent={message.text}
 									showChevron={!isReasoningStreaming || hasReasoningText}
 									showTitle={true}
-									title={isReasoningStreaming ? "Thinking..." : "Thinking"}
+									title={isReasoningStreaming ? t("chat.thinking.streaming") : t("chat.thinking.idle")}
 								/>
 								{isReasoningStreaming && showFeatureTips === true && <FeatureTip />}
 							</div>

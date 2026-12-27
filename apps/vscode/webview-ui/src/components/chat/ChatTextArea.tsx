@@ -1708,7 +1708,11 @@ const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 										onClick={handleModelButtonClick}
 										role="button"
 										tabIndex={0}
-										title={opensLocalModels ? "Open Local Models" : "Open API Settings"}>
+										title={
+											opensLocalModels
+												? t("chat.chatTextArea.openLocalModels")
+												: t("chat.chatTextArea.openApiSettings")
+										}>
 										<ModelButtonContent className="text-xs">{modelDisplayName}</ModelButtonContent>
 									</ModelDisplayButton>
 								</ModelButtonWrapper>

@@ -812,7 +812,9 @@
 			"cacheReads": "Чтения из кэша",
 			"noTokenUsageData": "Нет данных об использовании токенов",
 			"scrollTitle": "Нажмите, чтобы прокрутить к вашему сообщению",
-			"scrollToMessageAria": "Прокрутить к вашему сообщению: {{text}}"
+			"scrollToMessageAria": "Прокрутить к вашему сообщению: {{text}}",
+			"collapse": "Свернуть заголовок задачи",
+			"expand": "Развернуть заголовок задачи"
 		},
 		"errors": {
 			"freeModelLimitTitle": "Достигнут дневной лимит бесплатной модели",
@@ -938,7 +940,9 @@
 			"dimensionError": "Размеры изображения превышают 7500px",
 			"unsupportedFiles": "Файлы, отличные от изображений, сейчас отключены",
 			"addContext": "Добавить контекст",
-			"addFilesImages": "Добавить файлы и изображения"
+			"addFilesImages": "Добавить файлы и изображения",
+			"openLocalModels": "Открыть локальные модели",
+			"openApiSettings": "Открыть настройки API"
 		},
 		"commandOutput": {
 			"approvalWarning": "Модель определила, что эта команда требует явного одобрения."
@@ -950,7 +954,9 @@
 		"subagent": {
 			"statusUnavailable": "Обновление статуса субагента недоступно.",
 			"showFullPrompt": "Показать полный промпт субагента",
-			"showMore": "Показать больше"
+			"showMore": "Показать больше",
+			"hideOutput": "Скрыть вывод субагента",
+			"showOutput": "Показать вывод субагента"
 		},
 		"reportBug": {
 			"bugReport": "Отчёт об ошибке",
@@ -1097,6 +1103,22 @@
 			"nSearches_few": "выполнено {{count}} поиска",
 			"nSearches_many": "выполнено {{count}} поисков",
 			"nSearches_other": "выполнено {{count}} поиска"
+		},
+		"thinking": {
+			"streaming": "Размышление...",
+			"idle": "Размышление"
+		},
+		"searchResults": {
+			"collapse": "Свернуть результаты поиска",
+			"expand": "Развернуть результаты поиска"
+		},
+		"codeBlock": {
+			"collapse": "Свернуть блок кода",
+			"expand": "Развернуть блок кода"
+		},
+		"markdown": {
+			"toggleToActMode": "Нажмите, чтобы переключить в режим Act",
+			"alreadyActMode": "Уже в режиме Act"
 		}
 	},
 	"history": {

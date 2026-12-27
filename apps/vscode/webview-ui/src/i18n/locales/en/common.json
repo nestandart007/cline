@@ -812,7 +812,9 @@
 			"cacheReads": "Cache Reads",
 			"noTokenUsageData": "No token usage data available",
 			"scrollTitle": "Click to scroll to your message",
-			"scrollToMessageAria": "Scroll to your message: {{text}}"
+			"scrollToMessageAria": "Scroll to your message: {{text}}",
+			"collapse": "Collapse task header",
+			"expand": "Expand task header"
 		},
 		"errors": {
 			"freeModelLimitTitle": "Daily free model limit reached",
@@ -938,7 +940,9 @@
 			"dimensionError": "Image dimensions exceed 7500px",
 			"unsupportedFiles": "Files other than images are currently disabled",
 			"addContext": "Add Context",
-			"addFilesImages": "Add Files & Images"
+			"addFilesImages": "Add Files & Images",
+			"openLocalModels": "Open Local Models",
+			"openApiSettings": "Open API Settings"
 		},
 		"commandOutput": {
 			"approvalWarning": "The model has determined this command requires explicit approval."
@@ -950,7 +954,9 @@
 		"subagent": {
 			"statusUnavailable": "Subagent status update unavailable.",
 			"showFullPrompt": "Show full subagent prompt",
-			"showMore": "Show more"
+			"showMore": "Show more",
+			"hideOutput": "Hide subagent output",
+			"showOutput": "Show subagent output"
 		},
 		"reportBug": {
 			"bugReport": "Bug Report",
@@ -1083,6 +1089,22 @@
 			"nDefinitions_other": "{{count}} definitions",
 			"nSearches_one": "performed {{count}} search",
 			"nSearches_other": "performed {{count}} searches"
+		},
+		"thinking": {
+			"streaming": "Thinking...",
+			"idle": "Thinking"
+		},
+		"searchResults": {
+			"collapse": "Collapse search results",
+			"expand": "Expand search results"
+		},
+		"codeBlock": {
+			"collapse": "Collapse code block",
+			"expand": "Expand code block"
+		},
+		"markdown": {
+			"toggleToActMode": "Click to toggle to Act Mode",
+			"alreadyActMode": "Already in Act Mode"
 		}
 	},
 	"history": {
