@@ -983,7 +983,24 @@
 			"dismissQuote": "Убрать цитату"
 		},
 		"queuedPrompts": {
-			"cancelMessage": "Отменить сообщение в очереди"
+			"cancelMessage": "Отменить сообщение в очереди",
+			"steer": "Steer",
+			"oneAttachment": "1 вложение",
+			"nAttachments_one": "{{count}} вложение",
+			"nAttachments_few": "{{count}} вложения",
+			"nAttachments_many": "{{count}} вложений",
+			"nAttachments_other": "{{count}} вложения",
+			"queuedMessage": "Сообщение в очереди",
+			"nQueuedMessages_one": "{{count}} сообщение в очереди",
+			"nQueuedMessages_few": "{{count}} сообщения в очереди",
+			"nQueuedMessages_many": "{{count}} сообщений в очереди",
+			"nQueuedMessages_other": "{{count}} сообщения в очереди",
+			"steeringMessage": "Управляющее сообщение",
+			"nSteeringMessages_one": "{{count}} управляющее сообщение",
+			"nSteeringMessages_few": "{{count}} управляющих сообщения",
+			"nSteeringMessages_many": "{{count}} управляющих сообщений",
+			"nSteeringMessages_other": "{{count}} управляющих сообщения",
+			"queuedSteeringMixed": "{{queued}} в очереди, {{steering}} управления"
 		}
 	},
 	"history": {
@@ -1396,6 +1413,22 @@
 		"alert": {
 			"dismiss": "Скрыть"
 		},
-		"copyCode": "Копировать код"
+		"copyCode": "Копировать код",
+		"banner": {
+			"announcements": "Объявления",
+			"dismissBanner": "Скрыть баннер",
+			"previousBanner": "Предыдущий баннер",
+			"nextBanner": "Следующий баннер"
+		},
+		"whatsNew": {
+			"newInVersion": "Новое в v",
+			"followX": "Подписывайтесь на нас в X",
+			"joinDiscord": "Присоединяйтесь к нашему Discord",
+			"starGitHub": "Поставьте нам звезду на GitHub",
+			"joinSubreddit": "Присоединяйтесь к нашему субреддиту",
+			"followLinkedIn": "Подписывайтесь на нас в LinkedIn",
+			"supportClinePart1": "Поддержите Cline,",
+			"starringOnGitHub": "поставив нам звезду на GitHub"
+		}
 	}
 }

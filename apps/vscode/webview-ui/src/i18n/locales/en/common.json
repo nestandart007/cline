@@ -983,7 +983,18 @@
 			"dismissQuote": "Dismiss quote"
 		},
 		"queuedPrompts": {
-			"cancelMessage": "Cancel queued message"
+			"cancelMessage": "Cancel queued message",
+			"steer": "Steer",
+			"oneAttachment": "1 attachment",
+			"nAttachments_one": "{{count}} attachment",
+			"nAttachments_other": "{{count}} attachments",
+			"queuedMessage": "Queued message",
+			"nQueuedMessages_one": "{{count}} queued message",
+			"nQueuedMessages_other": "{{count}} queued messages",
+			"steeringMessage": "Steering message",
+			"nSteeringMessages_one": "{{count}} steering message",
+			"nSteeringMessages_other": "{{count}} steering messages",
+			"queuedSteeringMixed": "{{queued}} queued, {{steering}} steering"
 		}
 	},
 	"history": {
@@ -1392,6 +1403,22 @@
 		"alert": {
 			"dismiss": "Dismiss"
 		},
-		"copyCode": "Copy Code"
+		"copyCode": "Copy Code",
+		"banner": {
+			"announcements": "Announcements",
+			"dismissBanner": "Dismiss banner",
+			"previousBanner": "Previous banner",
+			"nextBanner": "Next banner"
+		},
+		"whatsNew": {
+			"newInVersion": "New in v",
+			"followX": "Follow us on X",
+			"joinDiscord": "Join our Discord",
+			"starGitHub": "Star us on GitHub",
+			"joinSubreddit": "Join our subreddit",
+			"followLinkedIn": "Follow us on LinkedIn",
+			"supportClinePart1": "Please support Cline by",
+			"starringOnGitHub": "starring us on GitHub"
+		}
 	}
 }
