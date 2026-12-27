@@ -1476,5 +1476,9 @@
 		"thumbnails": {
 			"imageUnsupported": "The selected model doesn't support images, so this image will be ignored."
 		}
+	},
+	"auth": {
+		"completeSignIn": "Complete sign-in in your browser.",
+		"signInFailed": "Unable to start sign-in. Please try again."
 	}
 }
