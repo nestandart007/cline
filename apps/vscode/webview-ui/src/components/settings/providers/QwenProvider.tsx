@@ -110,7 +110,7 @@ export const QwenProvider = ({ showModelOptions, isPopup, currentMode }: QwenPro
 					{selectedModelInfo.supportsReasoning === true && (
 						<ReasoningEffortSelector
 							currentMode={currentMode}
-							description="Use None to disable extended thinking. Higher effort improves depth, but uses more tokens."
+							description={t("settings.providers.extendedThinkingDesc")}
 							onEffortChange={(effort) => {
 								void write(reasoningEffortPatch(effort)).catch((err) =>
 									console.error("Failed to update Qwen reasoning effort:", err),
