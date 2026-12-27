@@ -13,5 +13,44 @@
 			"telemetryCheckbox": "Allow error and usage reporting",
 			"telemetryDescription": "Help improve Cline by sending usage data and error reports. Reports don't include your code or prompts, except for requests to the Cline and ClinePass providers. See our <0>telemetry overview</0> and <1>privacy policy</1> for more details."
 		}
+	},
+	"welcome": {
+		"greeting": "Hi, I'm Cline",
+		"intro": "I can do all kinds of tasks thanks to breakthroughs in <0>Claude 4.6 Sonnet's</0> agentic coding capabilities and access to tools that let me create & edit files, explore complex projects, use a browser, and execute terminal commands <1>(with your permission, of course)</1>. I can even use MCP to create new tools and extend my own capabilities.",
+		"signUpHint": "Sign up for an account to get started for free, or use an API key that provides access to models like Claude Sonnet.",
+		"getStarted": "Get Started for Free",
+		"useApiKey": "Use your own API key",
+		"letsGo": "Let's go!",
+		"home": {
+			"heading": "What can I do for you?",
+			"takeATour": "Take a Tour"
+		},
+		"quickWins": {
+			"headingPrefix": "Quick ",
+			"headingHighlight": "[Wins]",
+			"headingSuffix": " with Cline",
+			"tasks": {
+				"nextjsNotetakingApp": {
+					"title": "Build a Next.js App",
+					"description": "Create a beautiful notetaking app with Next.js and Tailwind",
+					"prompt": "Make a beautiful Next.js notetaking app, using Tailwind CSS for styling. Set up the basic structure and a simple UI for adding and viewing notes."
+				},
+				"terminalCliTool": {
+					"title": "Craft a CLI Tool",
+					"description": "Develop a powerful terminal CLI to automate a cool task",
+					"prompt": "Make a terminal CLI tool using Node.js that organizes files in a directory by type, size, or date. It should have options to sort files into folders, show file statistics, find duplicates, and clean up empty directories. Include colorful output and progress indicators."
+				},
+				"snakeGame": {
+					"title": "Develop a Game",
+					"description": "Code a classic Snake game that runs in the browser.",
+					"prompt": "Make a classic Snake game using HTML, CSS, and JavaScript. The game should be playable in the browser, with keyboard controls for the snake, a scoring system, and a game over state."
+				}
+			}
+		}
+	},
+	"workspaceTrust": {
+		"title": "Do you trust the files in this folder?",
+		"description": "Cline automatically loads rules, skills, hooks, and plugins from this folder, and can read, edit, and run its files. Only continue if you trust where it came from.",
+		"trust": "Trust folder"
 	}
 }
