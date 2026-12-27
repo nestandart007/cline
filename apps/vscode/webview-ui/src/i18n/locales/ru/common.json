@@ -16,6 +16,13 @@
 			"debug": "Отладка",
 			"debugTools": "Инструменты отладки"
 		},
+		"accountInfo": {
+			"viewBillingUsage": "Тарифы и использование"
+		},
+		"modelDescription": {
+			"seeMore": "Подробнее",
+			"seeLess": "Свернуть"
+		},
 		"uiLanguage": {
 			"title": "Язык интерфейса",
 			"description": "Язык, который используется в интерфейсе Cline."
