@@ -494,6 +494,10 @@
 				"entrypointLabel": "Z AI Entrypoint",
 				"entrypointHelp": "Please select the appropriate API entrypoint based on your location. If you are in China, choose open.bigmodel.cn. Otherwise, choose api.z.ai."
 			}
+		},
+		"remoteConfig": {
+			"updateFailed": "Failed to update managed configuration",
+			"loadFailed": "Failed to load managed configuration"
 		}
 	},
 	"welcome": {
@@ -831,7 +835,12 @@
 			"gitCommits": "Git Commits",
 			"addFile": "Add File",
 			"addFolder": "Add Folder",
-			"contextMentions": "Context mentions"
+			"contextMentions": "Context mentions",
+			"workingChanges": "Working changes",
+			"workingChangesDesc": "Current uncommitted changes",
+			"searchRepoHistory": "Search repository history",
+			"commitLabel": "Commit {{hash}}",
+			"commitHash": "Git commit hash"
 		},
 		"hooks": {
 			"label": "Hook:",

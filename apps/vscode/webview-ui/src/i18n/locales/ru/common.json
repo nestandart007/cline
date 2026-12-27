@@ -494,6 +494,10 @@
 				"entrypointLabel": "Точка входа Z AI",
 				"entrypointHelp": "Выберите подходящую точку входа API в зависимости от вашего расположения. Если вы находитесь в Китае, выберите open.bigmodel.cn. В противном случае выберите api.z.ai."
 			}
+		},
+		"remoteConfig": {
+			"updateFailed": "Не удалось обновить управляемую конфигурацию",
+			"loadFailed": "Не удалось загрузить управляемую конфигурацию"
 		}
 	},
 	"welcome": {
@@ -831,7 +835,12 @@
 			"gitCommits": "Git-коммиты",
 			"addFile": "Добавить файл",
 			"addFolder": "Добавить папку",
-			"contextMentions": "Упоминания контекста"
+			"contextMentions": "Упоминания контекста",
+			"workingChanges": "Текущие изменения",
+			"workingChangesDesc": "Текущие незакоммиченные изменения",
+			"searchRepoHistory": "Поиск по истории репозитория",
+			"commitLabel": "Коммит {{hash}}",
+			"commitHash": "Хеш Git-коммита"
 		},
 		"hooks": {
 			"label": "Хук:",
