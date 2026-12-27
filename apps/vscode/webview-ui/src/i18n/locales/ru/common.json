@@ -1259,6 +1259,15 @@
 		"searchableSelect": {
 			"noMatches": "Нет совпадений",
 			"search": "Поиск…"
+		},
+		"provisioning": {
+			"startSandbox": "Запуск песочницы",
+			"cloneRepo": "Клонирование репозитория",
+			"startAgent": "Запуск агента",
+			"wakeSandbox": "Пробуждение песочницы",
+			"title": "Облачная песочница",
+			"resumingTitle": "Возобновление облачной песочницы",
+			"settingUpTitle": "Настройка облачной песочницы"
 		}
 	},
 	"clineRules": {

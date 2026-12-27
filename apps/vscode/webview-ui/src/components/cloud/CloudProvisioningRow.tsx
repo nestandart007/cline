@@ -1,15 +1,16 @@
 import type { ClineCloudProvisioningInfo, ClineMessage } from "@shared/ExtensionMessage"
 import { CheckIcon, CloudIcon, GitBranchIcon, LoaderCircleIcon } from "lucide-react"
+import { useTranslation } from "react-i18next"
 import { cn } from "@/lib/utils"
 
 type Step = { phase: ClineCloudProvisioningInfo["phase"]; label: string }
 
 const START_STEPS: Step[] = [
-	{ phase: "starting", label: "Start sandbox" },
-	{ phase: "cloning_repo", label: "Clone repository" },
-	{ phase: "agent_starting", label: "Start agent" },
+	{ phase: "starting", label: "cloud.provisioning.startSandbox" },
+	{ phase: "cloning_repo", label: "cloud.provisioning.cloneRepo" },
+	{ phase: "agent_starting", label: "cloud.provisioning.startAgent" },
 ]
-const RESUME_STEPS: Step[] = [{ phase: "resuming", label: "Wake up sandbox" }]
+const RESUME_STEPS: Step[] = [{ phase: "resuming", label: "cloud.provisioning.wakeSandbox" }]
 
 function parseInfo(text: string | undefined): ClineCloudProvisioningInfo | undefined {
 	try {
@@ -26,6 +27,7 @@ function parseInfo(text: string | undefined): ClineCloudProvisioningInfo | undef
  * follows it, the card collapses to its header.
  */
 export const CloudProvisioningRow = ({ message, active }: { message: ClineMessage; active: boolean }) => {
+	const { t } = useTranslation()
 	const info = parseInfo(message.text)
 	if (!info) {
 		// Virtuoso cannot handle zero-height items; render a spacer instead of null.
@@ -34,7 +36,11 @@ export const CloudProvisioningRow = ({ message, active }: { message: ClineMessag
 
 	const steps = info.phase === "resuming" ? RESUME_STEPS : START_STEPS
 	const current = steps.findIndex((step) => step.phase === info.phase)
-	const title = !active ? "Cloud sandbox" : info.phase === "resuming" ? "Resuming cloud sandbox" : "Setting up cloud sandbox"
+	const title = !active
+		? t("cloud.provisioning.title")
+		: info.phase === "resuming"
+			? t("cloud.provisioning.resumingTitle")
+			: t("cloud.provisioning.settingUpTitle")
 
 	return (
 		<div className="flex flex-col gap-2.5 rounded-sm border border-description/20 bg-text-block-background/40 px-3 py-2.5">
@@ -77,10 +83,10 @@ export const CloudProvisioningRow = ({ message, active }: { message: ClineMessag
 									<span
 										aria-live="polite"
 										className="animate-shimmer bg-linear-90 from-foreground to-description bg-[length:200%_100%] bg-clip-text text-transparent">
-										{step.label}
+										{t(step.label)}
 									</span>
 								) : (
-									<span className={cn(done ? "text-description" : "text-description/60")}>{step.label}</span>
+									<span className={cn(done ? "text-description" : "text-description/60")}>{t(step.label)}</span>
 								)}
 							</li>
 						)

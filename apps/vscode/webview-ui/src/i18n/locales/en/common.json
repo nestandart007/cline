@@ -1249,6 +1249,15 @@
 		"searchableSelect": {
 			"noMatches": "No matches",
 			"search": "Search…"
+		},
+		"provisioning": {
+			"startSandbox": "Start sandbox",
+			"cloneRepo": "Clone repository",
+			"startAgent": "Start agent",
+			"wakeSandbox": "Wake up sandbox",
+			"title": "Cloud sandbox",
+			"resumingTitle": "Resuming cloud sandbox",
+			"settingUpTitle": "Setting up cloud sandbox"
 		}
 	},
 	"clineRules": {
