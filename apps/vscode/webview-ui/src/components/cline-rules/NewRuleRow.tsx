@@ -1,6 +1,7 @@
 import { CreateHookRequest, CreateSkillRequest, RuleFileRequest } from "@shared/proto/index.cline"
 import { PlusIcon } from "lucide-react"
 import { useEffect, useMemo, useRef, useState } from "react"
+import { useTranslation } from "react-i18next"
 import { useClickAway } from "react-use"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -15,17 +16,18 @@ interface NewRuleRowProps {
 }
 
 const HOOK_TYPES = [
-	{ name: "TaskStart", description: "Executes when a new task begins" },
-	{ name: "TaskResume", description: "Executes when a task is resumed" },
-	{ name: "TaskCancel", description: "Executes when a task is cancelled" },
-	{ name: "TaskComplete", description: "Executes when a task completes" },
-	{ name: "PreToolUse", description: "Executes before any tool is used" },
-	{ name: "PostToolUse", description: "Executes after any tool is used" },
-	{ name: "UserPromptSubmit", description: "Executes when user submits a prompt" },
-	{ name: "PreCompact", description: "Executes before conversation compaction" },
+	{ name: "TaskStart", descriptionKey: "clineRules.hookTypeTaskStart" },
+	{ name: "TaskResume", descriptionKey: "clineRules.hookTypeTaskResume" },
+	{ name: "TaskCancel", descriptionKey: "clineRules.hookTypeTaskCancel" },
+	{ name: "TaskComplete", descriptionKey: "clineRules.hookTypeTaskComplete" },
+	{ name: "PreToolUse", descriptionKey: "clineRules.hookTypePreToolUse" },
+	{ name: "PostToolUse", descriptionKey: "clineRules.hookTypePostToolUse" },
+	{ name: "UserPromptSubmit", descriptionKey: "clineRules.hookTypeUserPromptSubmit" },
+	{ name: "PreCompact", descriptionKey: "clineRules.hookTypePreCompact" },
 ]
 
 const NewRuleRow: React.FC<NewRuleRowProps> = ({ isGlobal, ruleType, existingHooks = [], workspaceName }) => {
+	const { t } = useTranslation()
 	const [isExpanded, setIsExpanded] = useState(false)
 	const [filename, setFilename] = useState("")
 	const inputRef = useRef<HTMLInputElement>(null)
@@ -93,7 +95,7 @@ const NewRuleRow: React.FC<NewRuleRowProps> = ({ isGlobal, ruleType, existingHoo
 			if (ruleType === "skill") {
 				// Validate skill name - only allow alphanumeric, dashes, underscores
 				if (!/^[a-zA-Z0-9_-]+$/.test(trimmedFilename)) {
-					setError("Skill name can only contain letters, numbers, dashes, and underscores")
+					setError(t("clineRules.skillNameError"))
 					return
 				}
 
@@ -108,7 +110,7 @@ const NewRuleRow: React.FC<NewRuleRowProps> = ({ isGlobal, ruleType, existingHoo
 					setError(null)
 					setIsExpanded(false)
 				} catch (err) {
-					setError(err instanceof Error ? err.message : "Failed to create skill")
+					setError(err instanceof Error ? err.message : t("clineRules.failedToCreateSkill"))
 				}
 				return
 			}
@@ -116,7 +118,7 @@ const NewRuleRow: React.FC<NewRuleRowProps> = ({ isGlobal, ruleType, existingHoo
 			const extension = getExtension(trimmedFilename)
 
 			if (!isValidExtension(extension)) {
-				setError("Only .md, .txt, or no file extension allowed")
+				setError(t("clineRules.extensionError"))
 				return
 			}
 
@@ -172,11 +174,10 @@ const NewRuleRow: React.FC<NewRuleRowProps> = ({ isGlobal, ruleType, existingHoo
 					{ruleType === "hook" ? (
 						<>
 							<label className="sr-only" htmlFor="hook-type-select">
-								Select hook type to create
+								{t("clineRules.selectHookType")}
 							</label>
 							<span className="sr-only" id="hook-select-description">
-								Choose a hook type to create. Hooks execute at specific points in Cline's lifecycle. Available:{" "}
-								{availableHookTypes.map((h) => h.name).join(", ")}
+								{t("clineRules.hookSelectDescription")} {availableHookTypes.map((h) => h.name).join(", ")}
 							</span>
 							{/* Controlled with a constant empty value so the trigger
 							    resets to the placeholder after each hook is created. */}
@@ -186,16 +187,20 @@ const NewRuleRow: React.FC<NewRuleRowProps> = ({ isGlobal, ruleType, existingHoo
 								value="">
 								<SelectTrigger
 									aria-describedby="hook-select-description"
-									aria-label="Select hook type to create"
+									aria-label={t("clineRules.selectHookType")}
 									className="flex-1 data-[size=default]:h-5 min-h-0 border-0 bg-transparent px-2 py-0 rounded shadow-none italic text-input-foreground data-[placeholder]:text-input-foreground cursor-pointer focus-visible:ring-0"
 									id="hook-type-select">
 									<SelectValue
-										placeholder={availableHookTypes.length === 0 ? "All hooks created" : "New hook..."}
+										placeholder={
+											availableHookTypes.length === 0
+												? t("clineRules.allHooksCreated")
+												: t("clineRules.newHook")
+										}
 									/>
 								</SelectTrigger>
 								<SelectContent container={dropdownContainer ?? undefined}>
 									{availableHookTypes.map((hook) => (
-										<SelectItem key={hook.name} title={hook.description} value={hook.name}>
+										<SelectItem key={hook.name} title={t(hook.descriptionKey)} value={hook.name}>
 											{hook.name}
 										</SelectItem>
 									))}
@@ -215,15 +220,15 @@ const NewRuleRow: React.FC<NewRuleRowProps> = ({ isGlobal, ruleType, existingHoo
 								placeholder={
 									isExpanded
 										? ruleType === "workflow"
-											? "workflow-name (.md, .txt, or no extension)"
+											? t("clineRules.workflowNamePlaceholder")
 											: ruleType === "skill"
-												? "skill-name (letters, numbers, dashes, underscores)"
-												: "rule-name (.md, .txt, or no extension)"
+												? t("clineRules.skillNamePlaceholder")
+												: t("clineRules.ruleNamePlaceholder")
 										: ruleType === "workflow"
-											? "New workflow file..."
+											? t("clineRules.newWorkflowFile")
 											: ruleType === "skill"
-												? "New skill..."
-												: "New rule file..."
+												? t("clineRules.newSkill")
+												: t("clineRules.newRuleFile")
 								}
 								ref={inputRef}
 								type="text"
@@ -234,13 +239,13 @@ const NewRuleRow: React.FC<NewRuleRowProps> = ({ isGlobal, ruleType, existingHoo
 								aria-label={
 									isExpanded
 										? ruleType === "skill"
-											? "Create skill"
-											: "Create file"
+											? t("clineRules.createSkill")
+											: t("clineRules.createFile")
 										: ruleType === "workflow"
-											? "New workflow file..."
+											? t("clineRules.newWorkflowFile")
 											: ruleType === "skill"
-												? "New skill..."
-												: "New rule file..."
+												? t("clineRules.newSkill")
+												: t("clineRules.newRuleFile")
 								}
 								className="mx-0.5"
 								onClick={(e) => {
@@ -250,7 +255,13 @@ const NewRuleRow: React.FC<NewRuleRowProps> = ({ isGlobal, ruleType, existingHoo
 									}
 								}}
 								size="icon"
-								title={isExpanded ? (ruleType === "skill" ? "Create skill" : "Create file") : "New file"}
+								title={
+									isExpanded
+										? ruleType === "skill"
+											? t("clineRules.createSkill")
+											: t("clineRules.createFile")
+										: t("clineRules.newFile")
+								}
 								type={isExpanded ? "submit" : "button"}
 								variant="icon">
 								<PlusIcon />
