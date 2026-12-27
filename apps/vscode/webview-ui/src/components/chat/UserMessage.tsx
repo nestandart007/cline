@@ -134,7 +134,7 @@ const UserMessage: React.FC<UserMessageProps> = ({ text, images, files, messageT
 			setSavingMode(undefined)
 		} catch (error) {
 			console.error("Failed to edit and regenerate message:", error)
-			setErrorMessage(error instanceof Error ? error.message : "Failed to edit and regenerate message")
+			setErrorMessage(error instanceof Error ? error.message : t("chat.userMessage.editFailed"))
 			setSavingMode(undefined)
 		}
 	}

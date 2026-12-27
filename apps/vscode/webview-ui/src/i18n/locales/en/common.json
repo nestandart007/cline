@@ -879,7 +879,8 @@
 			"noCheckpointPart2": " to create checkpoints for future messages.",
 			"editRegenerate": "Edit and regenerate from here",
 			"rewindKeepEdits": "Rewind conversation, keep current code edits",
-			"editRegenerateAria": "Edit and regenerate from this message"
+			"editRegenerateAria": "Edit and regenerate from this message",
+			"editFailed": "Failed to edit and regenerate message"
 		},
 		"welcome": {
 			"tryClinePass": "Try ClinePass",
@@ -1038,6 +1039,19 @@
 		},
 		"mcpToolCall": {
 			"arguments": "Arguments"
+		},
+		"featureTip": {
+			"tip1": "Add a .clinerules file to your project root to give Cline project-specific instructions.",
+			"tip2": "Switch to Plan Mode to discuss and plan an approach before Cline takes action.",
+			"tip3": "Use @ in the chat input to add files, folders, or URLs as context for your task.",
+			"tip4": "Set up MCP Servers to give Cline access to external tools and APIs.",
+			"tip5": "Cline creates checkpoints after changes — you can always restore to a previous state.",
+			"tip6": "Use /compact to condense long conversations and free up context window space.",
+			"tip7": "Enable auto-approve for read-only tools like file reads to speed up exploration.",
+			"tip8": "Use the quote button to select text from Cline's response and reference it in your reply.",
+			"tip9": "You can drag and drop images into the chat to share screenshots with Cline.",
+			"tip10": "You can disable these tips in Settings → Features → \"Feature Tips\".",
+			"tipLabel": "Tip:"
 		}
 	},
 	"history": {
@@ -1153,7 +1167,9 @@
 			"deleting": "Deleting...",
 			"delete": "Delete",
 			"deleteFailed": "Failed to delete worktree"
-		}
+		},
+		"mergeFailed": "Failed to merge worktree",
+		"createTaskFailed": "Failed to create task for Cline"
 	},
 	"cloud": {
 		"githubCard": {
@@ -1229,6 +1245,10 @@
 			"statusUnknown": "Status unconfirmed",
 			"statusProvisioning": "Starting sandbox",
 			"statusWorking": "Working"
+		},
+		"searchableSelect": {
+			"noMatches": "No matches",
+			"search": "Search…"
 		}
 	},
 	"clineRules": {
@@ -1475,7 +1495,8 @@
 		"copyCodeLower": "Copy code",
 		"thumbnails": {
 			"imageUnsupported": "The selected model doesn't support images, so this image will be ignored."
-		}
+		},
+		"loading": "Loading…"
 	},
 	"auth": {
 		"completeSignIn": "Complete sign-in in your browser.",

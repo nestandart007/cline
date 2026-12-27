@@ -1,5 +1,6 @@
 import { CheckIcon, ChevronDownIcon, LoaderCircleIcon } from "lucide-react"
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react"
+import { useTranslation } from "react-i18next"
 import { Input } from "@/components/ui/input"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
@@ -20,7 +21,7 @@ export function SearchableSelect({
 	icon,
 	loading,
 	disabled,
-	emptyText = "No matches",
+	emptyText,
 	className,
 	ariaLabel,
 }: {
@@ -37,6 +38,7 @@ export function SearchableSelect({
 	className?: string
 	ariaLabel: string
 }) {
+	const { t } = useTranslation()
 	const [open, setOpen] = useState(false)
 	const [query, setQuery] = useState("")
 	const lastEmittedQuery = useRef("")
@@ -102,12 +104,14 @@ export function SearchableSelect({
 					autoFocus
 					className="mb-1 h-7 px-2 py-1 text-xs"
 					onChange={(event) => setQuery(event.target.value)}
-					placeholder={`Search…`}
+					placeholder={t("cloud.searchableSelect.search")}
 					value={query}
 				/>
 				<div className="max-h-56 overflow-y-auto">
 					{filtered.length === 0 ? (
-						<div className="px-2 py-2 text-xs text-description">{loading ? "Loading…" : emptyText}</div>
+						<div className="px-2 py-2 text-xs text-description">
+							{loading ? t("ui.loading") : (emptyText ?? t("cloud.searchableSelect.noMatches"))}
+						</div>
 					) : (
 						filtered.map((option) => (
 							<button
